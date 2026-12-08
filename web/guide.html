@@ -3,12 +3,13 @@
 <title>Guide · strings@iiserb internal</title><meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">strings@iiserb<small>internal</small></a><nav class="tabs" aria-label="Sections"><a href="index.html">Home</a><a href="tasks.html">Tasks</a><a href="minutes.html">Minutes</a><a href="calendars.html">Calendars</a><a href="reports.html">Reports</a><a href="guide.html" aria-current="page">Guide</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">strings@iiserb<small>internal</small></a><nav class="tabs" aria-label="Sections"><a href="index.html">Home</a><a href="worldvolume.html">Worldvolume</a><a href="calendars.html">Calendars</a><a href="reports.html">Reports</a><a href="guide.html" aria-current="page">Guide</a></nav></div></header>
 <section class="pagehead"><div class="wrap"><h1>Guide</h1><p>How tasks, reports and minutes work in the group.</p></div></section>
-<section class="band"><div class="wrap prose"><p>Shared workspace of the strings group at IISER Bhopal. Every task lives here as an <strong>issue</strong>, and every report lives in <strong><code>reports/</code></strong>. Everyone in the group can see all tasks and reports, so you can read each other's notes, summaries and calculations.</p>
+<section class="band"><div class="wrap prose"><p>The shared workspace of the strings group at IISER Bhopal. Everyone in the group can see everyone's Worldvolume, actions and reports, so you can read each other's notes, summaries and calculations. Arnab's feedback on your work comes to you privately by email.</p>
 <h2>The internal website</h2>
-<p>Everything here is also on the <strong><a href="https://strings-iiserb-internal.aiassitantforarnabrudra.workers.dev">internal website</a></strong>: tasks, minutes (with the PDFs), calendars and reports. Only group members can open it. Enter your IISER email, and type the code that's emailed to you. If your address isn't accepted, ask Arnab to add it.</p>
+<p>Everything here is also on the <strong><a href="https://strings-iiserb-internal.aiassitantforarnabrudra.workers.dev">internal website</a></strong>: the dashboard, each student's Worldvolume with PDFs and actions, the calendars and the reports. Only group members can open it. Enter your IISER email and type the code that's emailed to you. If your address isn't accepted, ask Arnab to add it.</p>
 <h2>How it works</h2>
+<p>Your <strong>Worldvolume</strong> is the record of your work with Arnab: the minutes of every meeting, and the actions that come out of them.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -18,39 +19,42 @@
 </thead>
 <tbody>
 <tr>
-<td>1. Task assigned</td>
-<td>Arnab assigns a task. PointlessClaude opens an issue from the <strong>Task</strong> form, assigns it to you, puts the deadline on the strings@iiserbTasks calendar, and emails you the link.</td>
+<td>1. Meeting</td>
+<td>After each meeting, add a Worldvolume entry: <strong>＋ Add entry</strong> on your card on the website. It already lists your open actions.</td>
 </tr>
 <tr>
-<td>2. Working on it</td>
-<td>Add the <code>in-progress</code> label, or drag the card to <strong>In progress</strong> on the Progresslog board. Post questions and updates as comments. A reminder arrives 2 days before the due date.</td>
+<td>2. Actions</td>
+<td>Each <code>@KEY to …</code> line becomes a tracked action with a number (<code>#21</code>). Add <code>due 20 Dec</code> for a deadline and <code>report</code> if a write-up is needed. Actions with a deadline go on the Deadlines calendar and you're invited.</td>
 </tr>
 <tr>
-<td>3. Report</td>
-<td>Submit your report in one of the three ways below. The issue gets the <code>review</code> label, and Arnab is notified.</td>
+<td>3. Reminders</td>
+<td>Actions with a deadline get a reminder 2 days before, and a nudge every few days when overdue. Actions without one stay open until you mark them done.</td>
 </tr>
 <tr>
-<td>4. Review</td>
-<td>Arnab approves it, or asks for changes. <strong>Feedback is private:</strong> the details come to you by email, and the issue only shows <code>approved</code> or <code>changes-requested</code>.</td>
+<td>4. Done</td>
+<td>In your next entry, write <code>Done #21</code>. For a <code>report</code> action, hand in the report too (see below).</td>
 </tr>
 <tr>
-<td>5. Done</td>
-<td>When approved, the issue is closed, the card moves to <strong>Done</strong>, and the calendar entry is ticked off.</td>
+<td>5. Approval</td>
+<td>Arnab approves it, or asks for changes. <strong>His feedback is private:</strong> the details come to you by email, and GitHub only shows <code>approved</code> or <code>changes-requested</code>.</td>
+</tr>
+<tr>
+<td>6. Closed</td>
+<td>When approved, the action closes everywhere: website, GitHub and calendar.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Only Arnab approves and closes tasks.</p>
-<h2>Submitting a report</h2>
+<p>Only Arnab approves and closes actions. When he assigns something outside a meeting, it appears in your Worldvolume as a short note written by him.</p>
+<p>The full guide to writing entries is in <a href="https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/blob/main/minutes/README.md">the Worldvolume guide</a>.</p>
+<h2>Handing in a report</h2>
 <ol>
-<li><strong>On GitHub:</strong> copy <code>reports/_template.md</code> into your folder, e.g. <code>reports/rahul-shaw/2026-12-15-jc-slides.md</code>, fill it in, and add any PDFs or notebooks beside it. Mention the issue number (<code>#12</code>) in the report.</li>
-<li><strong>On the issue:</strong> drag the PDF or file into a comment on the issue.</li>
-<li><strong>By email:</strong> reply to your "Task assigned" email with the report attached. PointlessClaude files it in your folder and links it on the issue.</li>
+<li><strong>On GitHub:</strong> copy <code>reports/_template.md</code> into your folder, e.g. <code>reports/rahul-shaw/2026-12-15-jc-slides.md</code>, fill it in, and add any PDFs or notebooks beside it. Mention the action number (<code>#21</code>) in the report.</li>
+<li><strong>On the action:</strong> drag the PDF into a comment on the action's issue.</li>
+<li><strong>By email:</strong> reply to the email about the action with the report attached. PointlessClaude files it in your folder and links it on the action.</li>
 </ol>
-<h2>Meeting minutes</h2>
-<p>Every student keeps minutes of their meetings with Arnab in <strong><code>minutes/&lt;first-last&gt;/</code></strong>, in the group's LaTeX format. You write one date-wise file, and GitHub builds both PDFs, by date and by topic, each time you push. See <a href="https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/blob/main/minutes/README.md"><code>minutes/README.md</code></a>.</p>
 <h2>Naming</h2>
 <ul>
-<li>Folders: <code>reports/&lt;first-last&gt;/</code></li>
+<li>Report folders: <code>reports/&lt;first-last&gt;/</code></li>
 <li>Files: <code>YYYY-MM-DD-short-title.md</code> (or <code>.pdf</code>, <code>.ipynb</code>, <code>.tex</code>)</li>
 </ul>
 <h2>Labels</h2>
@@ -63,32 +67,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>reading</code></td>
-<td>Papers or notes to read and summarise</td>
+<td><code>action</code></td>
+<td>An action from a Worldvolume entry</td>
 </tr>
 <tr>
-<td><code>calculation</code></td>
-<td>Analytic or numerical work</td>
-</tr>
-<tr>
-<td><code>writing</code></td>
-<td>Drafts, sections, referee reports</td>
-</tr>
-<tr>
-<td><code>talk</code></td>
-<td>Journal club, seminar or conference slides</td>
-</tr>
-<tr>
-<td><code>admin</code></td>
-<td>Bookings, forms, logistics</td>
-</tr>
-<tr>
-<td><code>in-progress</code></td>
-<td>Being worked on</td>
+<td><code>report</code></td>
+<td>The action needs a write-up</td>
 </tr>
 <tr>
 <td><code>review</code></td>
-<td>Report submitted, waiting for Arnab</td>
+<td>Marked done, waiting for Arnab's approval</td>
 </tr>
 <tr>
 <td><code>changes-requested</code></td>
@@ -99,20 +87,22 @@
 <td>Approved by Arnab</td>
 </tr>
 <tr>
-<td><code>blocked</code></td>
-<td>Waiting on someone or something</td>
+<td><code>in-progress</code> · <code>blocked</code></td>
+<td>Optional, if you want to show it</td>
+</tr>
+<tr>
+<td><code>minutes</code></td>
+<td>A Worldvolume form (closed automatically once it's added)</td>
 </tr>
 </tbody>
 </table></div>
-<h2>Board</h2>
-<p>The <strong>Progresslog</strong> project has four columns: <strong>To do → In progress → Review → Done</strong>. New issues land in To do, and closed issues move to Done automatically. Drag your own card to In progress and Review as you go. The labels show the same status.</p>
 <h2>Links</h2>
 <ul>
-<li>Group website: https://aiassitantforarnabrudra.github.io/strings-iiserb</li>
+<li>Public website: https://aiassitantforarnabrudra.github.io/strings-iiserb</li>
 <li>Group list: strings_iiserb@googlegroups.com</li>
 <li>Secretary: aiassitantforarnabrudra@gmail.com</li>
 </ul></div></section>
-<footer><div class="wrap"><span>strings@iiserb · IISER Bhopal · members only</span><span>Updated 09 Dec 2026, 00:25 IST · <a href="https://aiassitantforarnabrudra.github.io/strings-iiserb">Public site</a> · <a href="https://github.com/aiassitantforarnabrudra/strings-iiserb-internal">Repository</a></span></div></footer>
+<footer><div class="wrap"><span>strings@iiserb · IISER Bhopal · members only</span><span>Updated 09 Dec 2026, 00:36 IST · <a href="https://aiassitantforarnabrudra.github.io/strings-iiserb">Public site</a> · <a href="https://github.com/aiassitantforarnabrudra/strings-iiserb-internal">Repository</a></span></div></footer>
 <script>document.querySelector('.tabs [aria-current]')?.scrollIntoView({inline:'center',block:'nearest'})</script>
 
 </body></html>

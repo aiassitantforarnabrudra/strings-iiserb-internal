@@ -1,9 +1,13 @@
-name: Minutes from the form
+name: Worldvolume from the form
 
-# When someone submits the "Minutes" form (an issue labelled "minutes"),
-# turn it into a meeting block in the student's -bydate.tex, rebuild both
-# PDFs, commit, and close the issue with links. If something is wrong,
-# comment what to fix and leave the issue open: editing it runs this again.
+# When someone submits the "Worldvolume" form (an issue labelled "minutes"):
+# 1. turn it into a meeting block in the student's -bydate.tex,
+# 2. check that it compiles,
+# 3. open one tracked task (issue) per action and number them in the text;
+#    mark "Done #N" for Arnab's approval and note "Carried over #N",
+# 4. rebuild both PDFs, commit, and close the form with a summary.
+# If something is wrong, it comments what to fix and leaves the issue open:
+# editing it runs this again (no actions are opened until it compiles).
 on:
   issues:
     types: [opened, edited, reopened]
@@ -17,15 +21,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  add-minutes:
+  add-entry:
     if: >-
       github.event.issue.state == 'open' &&
       contains(github.event.issue.labels.*.name, 'minutes')
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ISSUE: ${{ github.event.issue.number }}
       ISSUE_BODY: ${{ github.event.issue.body }}
+      SOURCE_ISSUE: ${{ github.event.issue.number }}
+      PLAN: /tmp/minutes_plan.json
+      SUMMARY: /tmp/minutes_summary.md
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,15 +47,15 @@ jobs:
           code=$?
           set -e
           if [ $code -ne 0 ]; then
-            { echo "Couldn't add these minutes yet:"; echo; echo "> $(cat /tmp/err.txt)"; echo;
+            { echo "Couldn't add this entry yet:"; echo; echo "> $(tail -1 /tmp/err.txt)"; echo;
               echo "Edit this issue to fix it (⋯ → Edit), and I'll try again."; } > /tmp/comment.md
             gh issue comment "$ISSUE" --body-file /tmp/comment.md
             gh issue edit "$ISSUE" --add-label needs-fix || true
             exit 1
           fi
           tail -1 /tmp/out.txt
-          echo "file=$(tail -1 /tmp/out.txt | python3 -c 'import json,sys;print(json.load(sys.stdin)["file"])')" >> "$GITHUB_OUTPUT"
-          echo "date=$(tail -1 /tmp/out.txt | python3 -c 'import json,sys;print(json.load(sys.stdin)["date"])')" >> "$GITHUB_OUTPUT"
+          echo "file=$(python3 -c 'import json;print(json.load(open("/tmp/minutes_plan.json"))["file"])')" >> "$GITHUB_OUTPUT"
+          echo "date=$(python3 -c 'import json;print(json.load(open("/tmp/minutes_plan.json"))["date"])')" >> "$GITHUB_OUTPUT"
 
       - name: Install LaTeX
         run: |
@@ -56,40 +64,44 @@ jobs:
             texlive-latex-base texlive-latex-recommended texlive-latex-extra \
             texlive-fonts-recommended latexmk
 
-      - name: Build both PDFs
-        id: build
+      - name: Check it compiles
         run: |
-          f="${{ steps.convert.outputs.file }}"
-          dir=$(dirname "$f"); bydate=$(basename "$f"); bytopic="${bydate%-bydate.tex}-bytopic.tex"
-          cd "$dir"
-          set +e
-          for t in "$bydate" "$bytopic"; do
-            [ -e "$t" ] || continue
-            latexmk -pdf -interaction=nonstopmode -halt-on-error "$t" > "/tmp/$t.log" 2>&1
-            if [ $? -ne 0 ]; then
-              { echo "The minutes were converted, but LaTeX couldn't compile \`$t\`. Usually it's an unbalanced \`{\` or \`$\`. The end of the log:";
-                echo; echo '```'; grep -A3 '^!' "/tmp/$t.log" | head -20; echo '```'; echo;
-                echo "Edit this issue to fix it, and I'll try again."; } > /tmp/comment.md
-              gh issue comment "$ISSUE" --body-file /tmp/comment.md
-              gh issue edit "$ISSUE" --add-label needs-fix || true
-              exit 1
-            fi
-            latexmk -c "$t" >/dev/null 2>&1
-          done
+          if ! bash tools/compile_minutes.sh "${{ steps.convert.outputs.file }}" > /tmp/latex.txt; then
+            { echo "The entry was converted, but LaTeX couldn't compile it. Usually it's an unbalanced \`{\` or \`$\`:";
+              echo; echo '```'; cat /tmp/latex.txt; echo '```'; echo;
+              echo "Edit this issue to fix it, and I'll try again."; } > /tmp/comment.md
+            gh issue comment "$ISSUE" --body-file /tmp/comment.md
+            gh issue edit "$ISSUE" --add-label needs-fix || true
+            exit 1
+          fi
 
-      - name: Commit and close the issue
+      - name: Open the actions and update earlier ones
+        run: python3 tools/minutes_apply.py
+
+      - name: Rebuild both PDFs with the action numbers
+        run: bash tools/compile_minutes.sh "${{ steps.convert.outputs.file }}"
+
+      - name: Rebuild the internal sites
+        # changes made by this workflow don't trigger the site workflow, so build here
+        run: |
+          pip install --quiet markdown
+          python3 tools/build_site.py
+          python3 tools/build_web.py
+
+      - name: Commit and close the form
         run: |
           f="${{ steps.convert.outputs.file }}"; dir=$(dirname "$f")
           git config user.name "PointlessClaude"
           git config user.email "aiassitantforarnabrudra@gmail.com"
-          git add "$dir"/*.tex "$dir"/*.pdf
-          git commit -m "Minutes ${{ steps.convert.outputs.date }} ($(basename "$dir")), from #$ISSUE"
+          git add "$dir"/*.tex "$dir"/*.pdf README.md site web _redirects
+          git commit -m "Worldvolume ${{ steps.convert.outputs.date }} ($(basename "$dir")), from #$ISSUE"
           git pull --rebase --autostash -X theirs
           git push
           base="https://github.com/${{ github.repository }}/blob/main/$dir"
           pdf1="$base/$(basename "${f%.tex}").pdf"; pdf2="$base/$(basename "${f%-bydate.tex}")-bytopic.pdf"
-          { echo "Added the minutes of **${{ steps.convert.outputs.date }}** to \`$f\`.";
-            echo; echo "- [Date-wise PDF]($pdf1)"; echo "- [Topic-wise PDF]($pdf2)"; } > /tmp/comment.md
+          { echo "Added the entry of **${{ steps.convert.outputs.date }}** to \`$f\`."; echo;
+            cat /tmp/minutes_summary.md; echo;
+            echo "- [Date-wise PDF]($pdf1)"; echo "- [Topic-wise PDF]($pdf2)"; } > /tmp/comment.md
           gh issue comment "$ISSUE" --body-file /tmp/comment.md
           gh issue edit "$ISSUE" --remove-label needs-fix || true
           gh issue close "$ISSUE" --reason completed

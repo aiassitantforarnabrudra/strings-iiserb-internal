@@ -109,11 +109,51 @@ def latexify(text):
     return re.sub(r"\s+", " ", s).strip()
 
 
+ACTION = re.compile(r"@([A-Z]{1,4})\s+to\s+(.+?)(?=\s*(?:@[A-Z]{1,4}\s+to\s)|$)")
+DUE = re.compile(r"(?i)[,;]?\s*\b(?:due|by)\s+(\d{4}-\d{2}-\d{2}|\d{1,2}\s+[A-Za-z]{3,9}(?:\s+\d{4})?|\d{1,2}/\d{1,2}/\d{4})")
+REPORT = re.compile(r"(?i)[,;]?\s*\(?\breport\b\)?")
+ACTIONS, REFS = [], []   # filled while converting; written to the plan file
+
+
+def due_date(s, year):
+    s = s.strip()
+    for fmt in ("%Y-%m-%d", "%d %b %Y", "%d %B %Y", "%d/%m/%Y"):
+        for cand in (s, f"{s} {year}"):
+            try:
+                return dt.datetime.strptime(cand, fmt).date()
+            except ValueError:
+                pass
+    fail(f"I couldn't read the due date '{s}'. Write it like 'due 20 Dec' or 'due 2026-12-20'.")
+
+
+def take_actions(body, tags, year):
+    """Find '@KEY to ...' actions (with optional 'due <date>' and 'report') and
+    '#N' references. Actions are replaced by a placeholder the apply step numbers."""
+    for kind, pat in (("done", r"(?i)\bdone\b"), ("carried", r"(?i)\bcarried over\b")):
+        if re.search(pat, body):
+            for n in re.findall(r"#(\d+)", body):
+                REFS.append({"n": int(n), "kind": kind})
+            break
+
+    def one(m):
+        key, text = m.group(1), m.group(2)
+        due = DUE.search(text)
+        d = due_date(due.group(1), year) if due else None
+        text = DUE.sub("", text)
+        report = bool(REPORT.search(text))
+        text = REPORT.sub("", text).strip(" ,;.")
+        k = len(ACTIONS)
+        ACTIONS.append({"k": k, "key": key, "text": text, "due": d.isoformat() if d else None,
+                        "report": report, "topics": tags or ""})
+        return f"@{key} to {text} ACTIONPH{k}X"
+    return ACTION.sub(one, body)
+
+
 TAGS = re.compile(r"^\s*(T\d+(?:\s*[,/ ]\s*T\d+)*)\s*[:.\-–]?\s*(.*)$")
 KEYRES = re.compile(r"(?i)^(.*?)\bkey result\s*(?:\(([^)]*)\))?\s*:\s*(.*)$")
 
 
-def convert_points(lines):
+def convert_points(lines, year=None):
     """Return (new_topics, points). Each point: (tags or None, oneoff title, latex)."""
     new_topics, points = [], []
     for raw in lines:
@@ -139,6 +179,7 @@ def convert_points(lines):
                 title, body = m2.group(1).strip(), m2.group(2)
             else:
                 title, body = "General", line.strip()
+        body = take_actions(body, tags, year or dt.date.today().year)
         k = KEYRES.match(body)
         if k:
             before, label, res = k.groups()
@@ -189,7 +230,7 @@ def main():
     cancelled = "[x]" in f.get("cancelled?", "").lower()
     lines = f.get("points", "").split("\n")
 
-    if re.search(r"\\begin\{meeting\}\{\s*" + re.escape(date) + r"\s*\}", tex) or \
+    if author != "AR" and re.search(r"\\begin\{meeting\}\{\s*" + re.escape(date) + r"\s*\}", tex) or \
        re.search(r"\\cancelled\{\s*" + re.escape(date) + r"\s*\}", tex):
         fail(f"{tex_path.name} already has a meeting on {date}. Edit that block in the file instead, or check the date.")
 
@@ -199,7 +240,7 @@ def main():
         block.append(f"\\cancelled{{{date}}}" + (f"[{reason}]" if reason else ""))
         npoints = 0
     else:
-        new_topics, points = convert_points(lines)
+        new_topics, points = convert_points(lines, int(date.split()[-1]))
         if not points and not new_topics:
             fail("There are no points. Write one point per line, starting with its topic, e.g. T1 Done: ...")
         declared = set(re.findall(r"\\topic\{\s*(T\d+)\s*\}", tex))
@@ -237,7 +278,10 @@ def main():
         fail(f"{tex_path.name} has no \\end{{document}}.")
     tex = tex[:idx].rstrip("\n") + "\n" + insert + "\n" + tex[idx:]
     tex_path.write_text(tex, encoding="utf-8")
-    print(json.dumps({"file": str(tex_path.relative_to(ROOT)), "date": date, "points": npoints, "cancelled": cancelled}))
+    plan = {"file": str(tex_path.relative_to(ROOT)), "date": date, "points": npoints, "cancelled": cancelled,
+            "student": student, "people": keys, "author": author, "actions": ACTIONS, "refs": REFS}
+    pathlib.Path(os.environ.get("PLAN", "/tmp/minutes_plan.json")).write_text(json.dumps(plan, indent=1))
+    print(json.dumps({k: plan[k] for k in ("file", "date", "points", "cancelled")}))
 
 
 if __name__ == "__main__":

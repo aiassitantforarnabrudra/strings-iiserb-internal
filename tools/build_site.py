@@ -19,7 +19,7 @@ GH = f"https://github.com/{REPO}"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 TODAY = dt.datetime.now(IST).date()
 
-# Everyone the site knows about. Add new students here (and to the Minutes form).
+# Everyone the site knows about. Add new students here (and to the Worldvolume form).
 MEMBERS = [
     # name, github, folder slug, role
     ("Rahul Shaw", "rahulssw", "rahul-shaw", "PhD"),
@@ -28,6 +28,7 @@ MEMBERS = [
     ("Chiranjeeb Mahato", "chiranjeebverse", "chiranjeeb-mahato", "Student"),
 ]
 BY_LOGIN = {g.lower(): n for n, g, _, _ in MEMBERS if g}
+TASKS = []
 
 CALENDARS = [
     ("Talks and journal clubs", "strings@iiserbEvents",
@@ -43,7 +44,7 @@ CALENDARS = [
 PUBLIC_SITE = "https://aiassitantforarnabrudra.github.io/strings-iiserb"
 INTERNAL_SITE = "https://strings-iiserb-internal.aiassitantforarnabrudra.workers.dev"
 
-PAGES = [("Home", "README.md"), ("Tasks", "site/tasks.md"), ("Minutes", "site/minutes.md"),
+PAGES = [("Home", "README.md"), ("Actions", "site/tasks.md"), ("Worldvolume", "site/minutes.md"),
          ("Calendars", "site/calendars.md"), ("Reports", "site/reports.md"), ("Guide", "site/guide.md")]
 
 
@@ -76,12 +77,12 @@ def fmt(d):
 
 def parse_date(s):
     s = (s or "").strip().strip("*_ ")
-    for f in ("%Y-%m-%d", "%d %b %Y", "%d %B %Y", "%d/%m/%Y", "%d-%m-%Y", "%d %b", "%d %B", "%b %d %Y", "%B %d, %Y"):
-        try:
-            d = dt.datetime.strptime(s, f).date()
-            return d.replace(year=TODAY.year) if "%Y" not in f else d
-        except ValueError:
-            pass
+    for f in ("%Y-%m-%d", "%d %b %Y", "%d %B %Y", "%d/%m/%Y", "%d-%m-%Y", "%b %d %Y", "%B %d, %Y"):
+        for cand in (s, f"{s} {TODAY.year}"):
+            try:
+                return dt.datetime.strptime(cand, f).date()
+            except ValueError:
+                pass
     return None
 
 
@@ -153,7 +154,7 @@ def tasks_from(issues):
         elif closed:
             st = ("⚪", "Closed")
         elif "review" in labels:
-            st = ("🟣", "In review")
+            st = ("🟣", "Awaiting approval")
         elif "changes-requested" in labels:
             st = ("🟠", "Changes requested")
         elif due and due < TODAY:
@@ -162,11 +163,16 @@ def tasks_from(issues):
             st = ("🟡", "Due today" if due == TODAY else f"Due in {(due - TODAY).days} d")
         elif "in-progress" in labels:
             st = ("🔵", "In progress")
+        elif not due:
+            st = ("⚪", "Open, no deadline")
         else:
-            st = ("⚪", "To do")
+            st = ("⚪", "Open")
         closed_at = dt.datetime.fromisoformat(i["closed_at"].replace("Z", "+00:00")).date() if i.get("closed_at") else None
+        frm = form_field(body, "From the Worldvolume")
         tasks.append(dict(n=i["number"], title=re.sub(r"(?i)^\[task\]\s*", "", i["title"]), who=who or "Unassigned",
-                          due=due, closed=closed, closed_at=closed_at, st=st, url=i["html_url"], labels=labels))
+                          due=due, closed=closed, closed_at=closed_at, st=st, url=i["html_url"], labels=labels,
+                          topic=form_field(body, "Topic"), report="report" in labels,
+                          from_date=(re.search(r",\s*(\d{1,2} \w{3} \d{4})", frm) or [None, ""])[1]))
     return tasks
 
 
@@ -203,6 +209,16 @@ def minutes_info():
     return out
 
 
+def entry_url(name, tasks):
+    """The Worldvolume form, prefilled with the student and their open actions."""
+    lines = [f"{(t['topic'] + ' ') if re.match(r'^T\d', t['topic'] or '') else ''}Carried over #{t['n']}: {t['title']}"
+             for t in sorted(tasks, key=lambda t: t["n"]) if t["who"] == name and not t["closed"] and t["st"][1] != "Awaiting approval"]
+    fields = {"student": name, "title": f"[Worldvolume] {name.split()[0]} "}
+    if lines:
+        fields["points"] = "\n".join(lines) + "\n"
+    return form_url("minutes.yml", **fields)
+
+
 def form_url(template, **fields):
     q = {"template": template, **fields}
     return f"{GH}/issues/new?" + urllib.parse.urlencode(q)
@@ -213,7 +229,7 @@ def page_home(tasks, mins, reports):
     P = "README.md"
     open_t = [t for t in tasks if not t["closed"]]
     overdue = [t for t in open_t if t["st"][1].startswith("Overdue")]
-    review = [t for t in open_t if t["st"][1] == "In review"]
+    review = [t for t in open_t if t["st"][1] == "Awaiting approval"]
     week = [t for t in open_t if t["due"] and 0 <= (t["due"] - TODAY).days < 7]
     fresh = [m for m in mins if m.get("last") and (TODAY - m["last"]).days <= 7]
     L = head(P, "Group dashboard", f"Everything the group is working on, in one place. Updated {fmt(TODAY)}. "
@@ -222,12 +238,11 @@ def page_home(tasks, mins, reports):
           f'<td align="center"><h2>{len(open_t)}</h2>open tasks</td>',
           f'<td align="center"><h2>{len(week)}</h2>due this week</td>',
           f'<td align="center"><h2>{len(overdue)}</h2>overdue</td>',
-          f'<td align="center"><h2>{len(review)}</h2>waiting for review</td>',
-          f'<td align="center"><h2>{len(fresh)}</h2>minutes this week</td>',
+          f'<td align="center"><h2>{len(review)}</h2>awaiting approval</td>',
+          f'<td align="center"><h2>{len(fresh)}</h2>entries this week</td>',
           "</tr></table>", ""]
     L += ["## Quick actions", "",
-          f"[**＋ New minutes**]({form_url('minutes.yml')}) &nbsp;·&nbsp; "
-          f"[**＋ New task**]({form_url('task.yml')}) &nbsp;·&nbsp; "
+          f"[**＋ Add a Worldvolume entry**]({form_url('minutes.yml')}) &nbsp;·&nbsp; "
           f"[Report template](reports/_template.md) &nbsp;·&nbsp; "
           f"[How it works](site/guide.md)", ""]
     attn = sorted(overdue + review, key=lambda t: t["due"] or TODAY)
@@ -244,7 +259,7 @@ def page_home(tasks, mins, reports):
         L += [f"| {t['st'][0]} | [{md(t['title'])}]({t['url']}) | {md(t['who'])} | {fmt(t['due'])} |" for t in soon]
     else:
         L += ["No deadlines in the next two weeks."]
-    L += ["", "## Latest minutes", "", "| Student | Last meeting | Meetings | Open actions | |", "|---|---|---|---|---|"]
+    L += ["", "## Latest Worldvolume entries", "", "| Student | Last meeting | Meetings | Open actions | |", "|---|---|---|---|---|"]
     for m in mins:
         if not m["tex"]:
             continue
@@ -258,7 +273,7 @@ def page_home(tasks, mins, reports):
 def page_tasks(tasks):
     P = "site/tasks.md"
     L = head(P, "Tasks", "Open tasks per person, nearest deadline first. Click a task to open its issue.")
-    L += [f"[**＋ New task**]({form_url('task.yml')}) &nbsp;·&nbsp; "
+    L += ["Actions come from the Worldvolume entries: `@CM to …` in an entry opens one. "
           "🔴 overdue · 🟡 due within 2 days · 🔵 in progress · 🟣 in review · 🟠 changes requested · ⚪ to do · 🟢 done", ""]
     people = [n for n, *_ in MEMBERS] + sorted({t["who"] for t in tasks} - {n for n, *_ in MEMBERS})
     any_task = False
@@ -285,16 +300,16 @@ def page_tasks(tasks):
 
 def page_minutes(mins):
     P = "site/minutes.md"
-    L = head(P, "Minutes", "Each student's meeting minutes with Arnab: date-wise and topic-wise PDFs, the latest meeting's actions, and a button to add the next one.")
+    L = head(P, "Worldvolume", "Each student's record of meetings with Arnab: date-wise and topic-wise PDFs, and a button to add the next entry (it fills in your open actions).")
     for m in mins:
         L += [f"## {m['name']}", ""]
         if not m["tex"]:
             L += ["No minutes file yet. See the [guide](../minutes/README.md#new-student).", ""]
             continue
         base = f"../minutes/{m['slug']}/{m['stem']}"
-        add = form_url("minutes.yml", student=m["name"], title=f"[Minutes] {m['name'].split()[0]} ")
+        add = entry_url(m["name"], TASKS)
         L += [f"[**Date-wise PDF**]({base}-bydate.pdf) &nbsp;·&nbsp; [**Topic-wise PDF**]({base}-bytopic.pdf) &nbsp;·&nbsp; "
-              f"[Source]({base}-bydate.tex) &nbsp;·&nbsp; [**＋ Add minutes**]({add})", ""]
+              f"[Source]({base}-bydate.tex) &nbsp;·&nbsp; [**＋ Add entry**]({add})", ""]
         age = f", {(TODAY - m['last']).days} days ago" if m.get("last") else ""
         L += [f"**{m['n']}** meetings" + (f" ({m['cancelled']} cancelled)" if m["cancelled"] else "") +
               f" · last on **{m['last_raw'] or '–'}**{age}", ""]
@@ -355,7 +370,9 @@ def reports_index():
 
 
 def main():
+    global TASKS
     tasks = tasks_from(load_issues())
+    TASKS = tasks
     mins = minutes_info()
     reps = reports_index()
     for P, L in (page_home(tasks, mins, reps), page_tasks(tasks), page_minutes(mins), page_calendars(), page_reports(reps)):
