@@ -1,0 +1,63 @@
+name: Build minutes PDFs
+
+# Rebuilds the date-wise and topic-wise PDFs whenever someone changes
+# their minutes, and commits the PDFs back next to the .tex files.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "minutes/**.tex"
+      - "minutes/**.sty"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: minutes
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended latexmk
+
+      - name: Build every minutes file
+        run: |
+          status=0
+          for f in minutes/*/*-bydate.tex minutes/*/*-bytopic.tex; do
+            [ -e "$f" ] || continue
+            dir=$(dirname "$f"); name=$(basename "$f")
+            echo "::group::$f"
+            if (cd "$dir" && latexmk -pdf -interaction=nonstopmode -halt-on-error "$name"); then
+              echo "built $f"
+            else
+              echo "::error file=$f::Could not compile $f (see the log above)"
+              status=1
+            fi
+            (cd "$dir" && latexmk -c "$name" >/dev/null 2>&1 || true)
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: Commit the PDFs
+        if: always()
+        run: |
+          git config user.name "PointlessClaude"
+          git config user.email "aiassitantforarnabrudra@gmail.com"
+          git add minutes/*/*.pdf
+          if git diff --cached --quiet; then
+            echo "PDFs already up to date"
+          else
+            git commit -m "Rebuild minutes PDFs [skip ci]"
+            git pull --rebase --autostash
+            git push
+          fi

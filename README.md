@@ -20,6 +20,10 @@ Only Arnab approves and closes tasks.
 2. **On the issue:** drag the PDF or file into a comment on the issue.
 3. **By email:** reply to your "Task assigned" email with the report attached. PointlessClaude files it in your folder and links it on the issue.
 
+## Meeting minutes
+
+Every student keeps minutes of their meetings with Arnab in **`minutes/<first-last>/`**, in the group's LaTeX format. You write one date-wise file, and GitHub builds both PDFs, by date and by topic, each time you push. See [`minutes/README.md`](minutes/README.md).
+
 ## Naming
 
 - Folders: `reports/<first-last>/`
