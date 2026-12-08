@@ -10,14 +10,19 @@ Actions come from the Worldvolume entries: `@CM to …` in an entry opens one. �
 
 ## Test Student
 
-2 open · 0 done
+0 open · 2 done
 
-| | Task | Due | Status |
-|---|---|---|---|
-| 🟣 | [write the first test function](https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/4) | 20 Dec | Awaiting approval |
-| ⚪ | [write up the test results](https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/5) | – | Open, no deadline |
+
+<details><summary>Done</summary>
+
+| Task | Closed |
+|---|---|
+| [write up the test results](https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/5) | 8 Dec |
+| [write the first test function](https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/4) | 8 Dec |
+
+</details>
 
 
 ---
 
-<sub>Built automatically from this repository on 09 Dec 2026, 00:41 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
+<sub>Built automatically from this repository on 09 Dec 2026, 00:42 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
