@@ -11,6 +11,7 @@ body:
         - Rahul Shaw
         - Aakash Kumar
         - Biswajit Bhowmick
+        - Chiranjeeb Mahato
         - Someone else (name below)
     validations:
       required: true

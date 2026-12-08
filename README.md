@@ -1,55 +1,45 @@
-# strings@iiserb: internal (tasks and reports)
+<img src="site/assets/banner.svg" alt="strings@iiserb internal" width="100%">
 
-Shared workspace of the strings group at IISER Bhopal. Every task lives here as an **issue**, and every report lives in **`reports/`**. Everyone in the group can see all tasks and reports, so you can read each other's notes, summaries and calculations.
+<p align="center"><b>Home</b> &nbsp;·&nbsp; <a href="site/tasks.md">Tasks</a> &nbsp;·&nbsp; <a href="site/minutes.md">Minutes</a> &nbsp;·&nbsp; <a href="site/calendars.md">Calendars</a> &nbsp;·&nbsp; <a href="site/reports.md">Reports</a> &nbsp;·&nbsp; <a href="site/guide.md">Guide</a></p>
 
-## How it works
+# Group dashboard
 
-| Step | What happens |
-| --- | --- |
-| 1. Task assigned | Arnab assigns a task. PointlessClaude opens an issue from the **Task** form, assigns it to you, puts the deadline on the strings@iiserbTasks calendar, and emails you the link. |
-| 2. Working on it | Add the `in-progress` label, or drag the card to **In progress** on the Progresslog board. Post questions and updates as comments. A reminder arrives 2 days before the due date. |
-| 3. Report | Submit your report in one of the three ways below. The issue gets the `review` label, and Arnab is notified. |
-| 4. Review | Arnab approves it, or asks for changes. **Feedback is private:** the details come to you by email, and the issue only shows `approved` or `changes-requested`. |
-| 5. Done | When approved, the issue is closed, the card moves to **Done**, and the calendar entry is ticked off. |
+Everything the group is working on, in one place. Updated 8 Dec.
 
-Only Arnab approves and closes tasks.
+<table><tr>
+<td align="center"><h2>0</h2>open tasks</td>
+<td align="center"><h2>0</h2>due this week</td>
+<td align="center"><h2>0</h2>overdue</td>
+<td align="center"><h2>0</h2>waiting for review</td>
+<td align="center"><h2>0</h2>minutes this week</td>
+</tr></table>
 
-## Submitting a report
+## Quick actions
 
-1. **On GitHub:** copy `reports/_template.md` into your folder, e.g. `reports/rahul-shaw/2026-12-15-jc-slides.md`, fill it in, and add any PDFs or notebooks beside it. Mention the issue number (`#12`) in the report.
-2. **On the issue:** drag the PDF or file into a comment on the issue.
-3. **By email:** reply to your "Task assigned" email with the report attached. PointlessClaude files it in your folder and links it on the issue.
+[**＋ New minutes**](https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/new?template=minutes.yml) &nbsp;·&nbsp; [**＋ New task**](https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/new?template=task.yml) &nbsp;·&nbsp; [Report template](reports/_template.md) &nbsp;·&nbsp; [How it works](site/guide.md)
 
-## Meeting minutes
+## Needs attention
 
-Every student keeps minutes of their meetings with Arnab in **`minutes/<first-last>/`**, in the group's LaTeX format. You write one date-wise file, and GitHub builds both PDFs, by date and by topic, each time you push. See [`minutes/README.md`](minutes/README.md).
+Nothing overdue, and no reports waiting for review.
 
-## Naming
+## Coming up
 
-- Folders: `reports/<first-last>/`
-- Files: `YYYY-MM-DD-short-title.md` (or `.pdf`, `.ipynb`, `.tex`)
+No deadlines in the next two weeks.
 
-## Labels
+## Latest minutes
 
-| Label | Use |
-| --- | --- |
-| `reading` | Papers or notes to read and summarise |
-| `calculation` | Analytic or numerical work |
-| `writing` | Drafts, sections, referee reports |
-| `talk` | Journal club, seminar or conference slides |
-| `admin` | Bookings, forms, logistics |
-| `in-progress` | Being worked on |
-| `review` | Report submitted, waiting for Arnab |
-| `changes-requested` | Arnab asked for changes (details by email) |
-| `approved` | Approved by Arnab |
-| `blocked` | Waiting on someone or something |
+| Student | Last meeting | Meetings | Open actions | |
+|---|---|---|---|---|
+| Rahul Shaw | – | 0 | 0 | [PDF](minutes/rahul-shaw/RahulArnab-bydate.pdf) |
+| Biswajit Bhowmick | – | 0 | 0 | [PDF](minutes/biswajit-bhowmick/BiswajitArnab-bydate.pdf) |
+| Aakash Kumar | – | 0 | 0 | [PDF](minutes/aakash-kumar/AakashArnab-bydate.pdf) |
+| Chiranjeeb Mahato | 30 Oct 2026 (39 d ago) | 6 | 3 | [PDF](minutes/chiranjeeb-mahato/ChiranjeebArnab-bydate.pdf) |
 
-## Board
+## Calendars
 
-The **Progresslog** project has four columns: **To do → In progress → Review → Done**. New issues land in To do, and closed issues move to Done automatically. Drag your own card to In progress and Review as you go. The labels show the same status.
+[Talks and journal clubs](site/calendars.md#talks) &nbsp;·&nbsp; [Who's away](site/calendars.md#travel) &nbsp;·&nbsp; [Deadlines](site/calendars.md#tasks)
 
-## Links
 
-- Group website: https://aiassitantforarnabrudra.github.io/strings-iiserb
-- Group list: strings_iiserb@googlegroups.com
-- Secretary: aiassitantforarnabrudra@gmail.com
+---
+
+<sub>Built automatically from this repository on 08 Dec 2026, 20:09 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="strings@iiserb internal">
+  <rect width="1200" height="220" fill="#1d2427"/>
+  <g transform="translate(760 30)">
+    <rect x="0" y="0" width="5" height="160" rx="2.5" fill="#3a474b"/>
+    <rect x="395" y="0" width="5" height="160" rx="2.5" fill="#3a474b"/>
+    <g fill="none" stroke-linecap="round" stroke-width="3">
+      <g stroke="#eef2f1" opacity=".2">
+        <path d="M3 30 Q200 64 398 30"/>
+        <path d="M3 70 Q100 98 200 70 Q300 42 398 70"/>
+        <path d="M3 110 Q69 132 136 110 Q200 88 266 110 Q332 132 398 110"/>
+        <path d="M3 145 Q53 164 103 145 Q153 126 203 145 Q253 164 303 145 Q350 128 398 145"/>
+      </g>
+      <path stroke="#f0a63a" d="M3 30 Q200 -4 398 30"/>
+      <path stroke="#eef2f1" d="M3 70 Q100 42 200 70 Q300 98 398 70"/>
+      <path stroke="#eef2f1" d="M3 110 Q69 88 136 110 Q200 132 266 110 Q332 88 398 110"/>
+      <path stroke="#eef2f1" d="M3 145 Q53 126 103 145 Q153 164 203 145 Q253 126 303 145 Q350 162 398 145"/>
+    </g>
+  </g>
+  <text x="60" y="108" fill="#eef2f1" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="56" letter-spacing="-1">strings@iiserb</text>
+  <text x="62" y="150" fill="#b7c3c4" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24">Internal · tasks, minutes, calendars and reports</text>
+  <rect x="62" y="170" width="64" height="4" fill="#f0a63a"/>
+</svg>
