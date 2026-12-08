@@ -1,0 +1,57 @@
+name: Task
+description: A task for a member of the strings group
+title: "[Task] "
+labels: []
+body:
+  - type: dropdown
+    id: assignee
+    attributes:
+      label: Assigned to
+      options:
+        - Rahul Shaw
+        - Aakash Kumar
+        - Biswajit Bhowmick
+        - Someone else (name below)
+    validations:
+      required: true
+  - type: input
+    id: other
+    attributes:
+      label: Other assignee
+      description: Only if "Someone else" is selected above.
+  - type: input
+    id: due
+    attributes:
+      label: Due date
+      placeholder: "2026-12-20"
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What needs doing
+      description: The task in a few sentences, with any background.
+    validations:
+      required: true
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: Deliverable
+      description: What should the report contain? (e.g. a summary of the paper, a plot, slides, a draft section)
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Papers and links
+      description: arXiv numbers, notes, Overleaf links, data.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - Reading
+        - Calculation
+        - Writing
+        - Talk
+        - Admin
