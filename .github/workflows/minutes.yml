@@ -59,7 +59,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "PDFs already up to date"
           else
-            git commit -m "Rebuild minutes PDFs [skip ci]"
+            git commit -m "Rebuild minutes PDFs"
             git pull --rebase --autostash -X theirs
             git push
           fi

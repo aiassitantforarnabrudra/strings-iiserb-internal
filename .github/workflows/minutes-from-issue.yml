@@ -83,7 +83,7 @@ jobs:
           git config user.name "PointlessClaude"
           git config user.email "aiassitantforarnabrudra@gmail.com"
           git add "$dir"/*.tex "$dir"/*.pdf
-          git commit -m "Minutes ${{ steps.convert.outputs.date }} ($(basename "$dir")), from #$ISSUE [skip ci]"
+          git commit -m "Minutes ${{ steps.convert.outputs.date }} ($(basename "$dir")), from #$ISSUE"
           git pull --rebase --autostash -X theirs
           git push
           base="https://github.com/${{ github.repository }}/blob/main/$dir"

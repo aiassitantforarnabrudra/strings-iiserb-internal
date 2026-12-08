@@ -10,6 +10,8 @@ on:
       - "minutes/**.tex"
       - "reports/**"
       - "tools/build_site.py"
+      - "tools/build_web.py"
+      - "web/style.css"
       - "site/guide.md"
       - ".github/workflows/site.yml"
   issues:
@@ -36,15 +38,18 @@ jobs:
       - name: Build the pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 tools/build_site.py
+        run: |
+          pip install --quiet markdown
+          python3 tools/build_site.py
+          python3 tools/build_web.py
       - name: Commit if anything changed
         run: |
           git config user.name "PointlessClaude"
           git config user.email "aiassitantforarnabrudra@gmail.com"
-          git add README.md site
+          git add README.md site web _redirects
           # the footer's timestamp alone isn't a change worth committing
-          if git diff --cached -U0 | grep -E '^[+-][^+-]' | grep -vq 'Built automatically from this repository'; then
-            git commit -m "Update internal site [skip ci]"
+          if git diff --cached -U0 | grep -E '^[+-][^+-]' | grep -vEq 'Built automatically from this repository|Updated [0-9]+ [A-Z][a-z]+ [0-9]{4}, [0-9:]+ IST'; then
+            git commit -m "Update internal site"
             git pull --rebase --autostash -X theirs
             git push
           else
