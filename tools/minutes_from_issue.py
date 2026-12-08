@@ -36,10 +36,14 @@ def parse_form(body):
             fields[cur].append(line)
     out = {}
     for k, v in fields.items():
-        text = "\n".join(v).strip()
-        text = re.sub(r"^```[a-z]*\n?", "", text)
-        text = re.sub(r"\n?```$", "", text)
-        out[k] = "" if text.strip() == "_No response_" else text.strip("\n")
+        text = "\n".join(v)
+        fence = re.search(r"```[a-z]*\n(.*?)\n?```", text, re.S)
+        if fence:  # the Points box is rendered as a code block: keep only its inside
+            text = fence.group(1)
+        else:      # drop anything after a horizontal rule (e.g. a footer added to the issue)
+            text = re.split(r"\n\s*---\s*\n", "\n" + text + "\n")[0]
+        text = text.strip("\n")
+        out[k] = "" if text.strip() == "_No response_" else text
     return out
 
 
