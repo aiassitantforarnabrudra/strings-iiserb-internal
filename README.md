@@ -7,7 +7,7 @@ Private workspace of the strings group at IISER Bhopal. Every task lives here as
 | Step | What happens |
 | --- | --- |
 | 1. Task assigned | Arnab assigns a task. PointlessClaude opens an issue here from the **Task** form, assigns it to you, and puts the deadline on the strings@iiserbTasks calendar. You also get an email. |
-| 2. Working on it | Move the issue to **In progress** on the board, and post questions or updates as comments. |
+| 2. Working on it | Move the issue to **In progress** on the Progresslog board, and post questions or updates as comments. |
 | 3. Report | Submit your report in one of the three ways below. |
 | 4. Done | The issue is closed with a link to your report, and the calendar entry is ticked off. |
 
@@ -35,7 +35,7 @@ Private workspace of the strings group at IISER Bhopal. Every task lives here as
 
 ## Board
 
-The **Tasks** project has four columns: **To do → In progress → Review → Done**. Issues move to Review when a report is submitted, and to Done when Arnab closes them.
+The **Progresslog** project has four columns: **To do → In progress → Review → Done**. Issues move to Review when a report is submitted, and to Done when Arnab closes them.
 
 ## Links
 
