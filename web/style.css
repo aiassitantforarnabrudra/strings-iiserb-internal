@@ -118,3 +118,6 @@ details summary{cursor:pointer;font-size:14px;color:var(--mute);padding:6px 0;mi
 footer{background:var(--slate);color:var(--chalk2);padding:24px 0 32px;font-size:14px;margin-top:20px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.sumh{font-size:17px;margin:4px 0 10px}
+.mhead .btn{min-height:38px}

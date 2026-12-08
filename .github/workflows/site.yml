@@ -9,6 +9,7 @@ on:
     paths:
       - "minutes/**.tex"
       - "reports/**"
+      - "data/**"
       - "tools/build_site.py"
       - "tools/build_web.py"
       - "web/style.css"

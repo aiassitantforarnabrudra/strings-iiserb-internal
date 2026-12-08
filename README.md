@@ -1,6 +1,6 @@
 <img src="site/assets/banner.svg" alt="strings@iiserb internal" width="100%">
 
-<p align="center"><b>Home</b> &nbsp;·&nbsp; <a href="site/tasks.md">Actions</a> &nbsp;·&nbsp; <a href="site/minutes.md">Worldvolume</a> &nbsp;·&nbsp; <a href="site/calendars.md">Calendars</a> &nbsp;·&nbsp; <a href="site/reports.md">Reports</a> &nbsp;·&nbsp; <a href="site/guide.md">Guide</a></p>
+<p align="center"><b>Home</b> &nbsp;·&nbsp; <a href="site/tasks.md">Actions</a> &nbsp;·&nbsp; <a href="site/minutes.md">Worldvolume</a> &nbsp;·&nbsp; <a href="site/calendars.md">Calendars</a> &nbsp;·&nbsp; <a href="site/reports.md">Notes</a> &nbsp;·&nbsp; <a href="site/guide.md">Guide</a></p>
 
 # Group dashboard
 
@@ -42,4 +42,4 @@ No deadlines in the next two weeks.
 
 ---
 
-<sub>Built automatically from this repository on 09 Dec 2026, 00:42 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
+<sub>Built automatically from this repository on 09 Dec 2026, 00:48 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>

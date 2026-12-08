@@ -15,8 +15,8 @@ import build_site as S  # noqa: E402
 ROOT = S.ROOT
 WEB = ROOT / "web"
 E = html.escape
-TABS = [("Home", "index.html"), ("Worldvolume", "worldvolume.html"),
-        ("Calendars", "calendars.html"), ("Reports", "reports.html"), ("Guide", "guide.html")]
+TABS = [("Home", "index.html"), ("Calendar", "calendar.html"), ("Notes", "notes.html"),
+        ("Members", "members.html"), ("Worldvolume", "worldvolume.html"), ("Guide", "guide.html")]
 CLS = {"🔴": "late", "🟡": "soon", "🔵": "prog", "🟣": "rev", "🟠": "chg", "🟢": "done", "⚪": ""}
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">')
@@ -86,7 +86,7 @@ def build_home(tasks, mins):
         f'<div style="text-align:right"><div class="when">{E(m["last_raw"] or "–")}</div>'
         f'<span class="muted">{(str((S.TODAY - m["last"]).days) + " days ago") if m.get("last") else "no entries yet"}</span></div></div>'
         for m in mins if m["tex"])
-    cals = "".join(f'<a class="btn light" href="calendars.html#{c[4]}">{E(c[0])}</a>' for c in S.CALENDARS)
+    cals = "".join(f'<a class="btn light" href="calendar.html#{c[4]}">{E(c[0])}</a>' for c in S.CALENDARS)
     body = f"""<section class="band"><div class="wrap grid2">
 <div><h2 class="sec">Needs attention</h2><div class="card rows">{"".join(task_row(t) for t in attn) or '<p class="none">Nothing overdue, and nothing waiting for your approval.</p>'}</div>
 <h2 class="sec" style="margin-top:28px">Coming up</h2><div class="card rows">{"".join(task_row(t) for t in soon) or '<p class="none">No deadlines in the next two weeks.</p>'}</div></div>
@@ -154,45 +154,171 @@ def build_worldvolume(tasks, mins):
     return page("worldvolume.html", "Worldvolume", head, body)
 
 
-def build_calendars():
+# ---------------------------------------------------------------- people
+# Current members for the Members page. Students' keys come from their Worldvolume file.
+PEOPLE = [
+    ("Faculty", [("Arnab Rudra", "rudra@iiserb.ac.in", "", "https://sites.google.com/iiserb.ac.in/rudra/home"),
+                 ("Suvankar Dutta", "suvankar@iiserb.ac.in", "", "https://sites.google.com/view/suvankar-dutta"),
+                 ("Nabamita Banerjee", "nabamita@iiserb.ac.in", "", "https://sites.google.com/view/nabamita-banerjee/")]),
+    ("Students", [("Rahul Shaw", "rahul21@iiserb.ac.in", "rahulssw", ""),
+                  ("Biswajit Bhowmick", "biswajitb22@iiserb.ac.in", "BiswajitBhowmick", ""),
+                  ("Aakash Kumar", "", "", ""),
+                  ("Chiranjeeb Mahato", "chiranjeeb24@iiserb.ac.in", "chiranjeebverse", "")]),
+    ("Collaborators, Department of Mathematics", [("Ajit Bhand", "", "", ""), ("Atreyee Bhattacharyya", "", "", ""),
+                                                  ("Dheeraj Kulkarni", "", "", "")]),
+]
+ROLE = {n: r for n, _, _, r in S.MEMBERS}
+
+
+def load_cal():
+    p = ROOT / "data" / "calendar.json"
+    try:
+        import json
+        d = json.loads(p.read_text())
+    except Exception:
+        d = {}
+    return {"talks": d.get("talks", []), "away": d.get("away", []), "updated": d.get("updated", "")}
+
+
+def iso(s):
+    try:
+        return dt.date.fromisoformat(s[:10])
+    except Exception:
+        return None
+
+
+def away_now(cal, name):
+    for a in cal["away"]:
+        st, en = iso(a.get("start", "")), iso(a.get("end", ""))
+        if st and en and st <= S.TODAY <= en and a.get("name") == name:
+            return a
+    return None
+
+
+def keys_by_name(mins):
+    out = {}
+    for m in mins:
+        if m["tex"]:
+            for k, n in re.findall(r"\\person\{\s*(\w+)\s*\}\{([^}]*)\}", m["tex"].read_text(encoding="utf-8", errors="replace")):
+                out.setdefault(n.strip(), k)
+    return out
+
+
+# ---------------------------------------------------------------- calendar
+def talk_card(t):
+    d = iso(t.get("date", ""))
+    soon = d and 0 <= (d - S.TODAY).days < 7
+    when = (d.strftime("%a ") + S.fmt(d) if d else "–") + (f", {E(t['time'])}" if t.get("time") else "")
+    bits = [E(x) for x in (t.get("speaker"), t.get("venue")) if x]
+    return (f'<div class="row"><span class="dot{" soon" if soon else ""}"></span>'
+            f'<div><div class="t">{E(t.get("title") or "Talk")}</div><div class="s">{" · ".join(bits)}</div>'
+            + (f'<div class="s">{E(t["agenda"])}</div>' if t.get("agenda") else "") +
+            f'</div><div style="text-align:right"><div class="when">{when}</div>{"<span class=\"chip soon\">This week</span>" if soon else ""}</div></div>')
+
+
+def away_row(a, now):
+    st, en = iso(a.get("start", "")), iso(a.get("end", ""))
+    back = en + dt.timedelta(days=1) if en else None
+    right = (f'<div class="when">back {S.fmt(back)}</div><span class="chip late">Away now</span>' if now
+             else f'<div class="when">{S.fmt(st)} – {S.fmt(en)}</div><span class="muted">in {(st - S.TODAY).days} days</span>')
+    return (f'<div class="row"><span class="dot{" late" if now else ""}"></span><div><div class="t">{E(a.get("name", ""))}</div>'
+            f'<div class="s">{E(a.get("where") or "Away from IISER Bhopal")}</div></div><div style="text-align:right">{right}</div></div>')
+
+
+def build_calendar(tasks, cal):
     tabs = "".join(f'<button role="tab" id="t-{c[4]}" aria-selected="{"true" if i == 0 else "false"}" aria-controls="p-{c[4]}">{E(c[0])}</button>'
                    for i, c in enumerate(S.CALENDARS))
-    head = pagehead("Calendars", "Talks, who's away, and deadlines. Sign in to Google with the account the calendars are shared with to see every entry.",
+    head = pagehead("Calendar", "Talks, who's away, and deadlines: a summary first, the full calendar below. "
+                    "Sign in to Google with an account the calendars are shared with to see every entry.",
                     f'<div class="subtabs" role="tablist" aria-label="Calendars">{tabs}</div>')
+    talks = sorted([t for t in cal["talks"] if iso(t.get("date", "")) and iso(t["date"]) >= S.TODAY], key=lambda t: (t["date"], t.get("time") or ""))[:6]
+    now = [a for a in cal["away"] if iso(a.get("start", "")) and iso(a.get("end", "")) and iso(a["start"]) <= S.TODAY <= iso(a["end"])]
+    later = sorted([a for a in cal["away"] if iso(a.get("start", "")) and 0 < (iso(a["start"]) - S.TODAY).days <= 30], key=lambda a: a["start"])
+    open_t = [t for t in tasks if not t["closed"] and t["due"]]
+    dl = sorted([t for t in open_t if (t["due"] - S.TODAY).days <= 21], key=lambda t: t["due"])
+    upd = f'<p class="muted" style="margin:10px 0 0">Summary updated {E(cal["updated"][:10])}. The calendar below is always live.</p>' if cal["updated"] else ""
+    summary = {
+        "talks": '<h3 class="sumh">Next talks</h3><div class="card rows">' + ("".join(talk_card(t) for t in talks) or '<p class="none">No talks scheduled yet.</p>') + "</div>" + upd,
+        "travel": ('<div class="grid2"><div><h3 class="sumh">Away now</h3><div class="card rows">' + ("".join(away_row(a, True) for a in now) or '<p class="none">Everyone is at IISER Bhopal.</p>') +
+                   '</div></div><div><h3 class="sumh">Next 30 days</h3><div class="card rows">' + ("".join(away_row(a, False) for a in later) or '<p class="none">No trips planned.</p>') + "</div></div></div>" + upd),
+        "tasks": '<h3 class="sumh">Next three weeks</h3><div class="card rows">' + ("".join(task_row(t) for t in dl) or '<p class="none">No deadlines in the next three weeks.</p>') +
+                 '</div><p class="muted" style="margin:10px 0 0">Actions without a deadline are on the <a href="worldvolume.html">Worldvolume</a> page.</p>',
+    }
     panels = []
-    for i, (name, cal, desc, cid, anchor) in enumerate(S.CALENDARS):
+    for i, (name, calname, desc, cid, anchor) in enumerate(S.CALENDARS):
         src, mode = CAL_SRC[anchor]
         panels.append(f"""<div role="tabpanel" id="p-{anchor}" aria-labelledby="t-{anchor}"{'' if i == 0 else ' hidden'}>
 <div class="calhead"><div><h2>{E(name)}</h2><p>{E(desc)}</p></div><a class="btn light" href="https://calendar.google.com/calendar/u/0?cid={cid}">Add to my Google Calendar</a></div>
+{summary[anchor]}
+<h3 class="sumh" style="margin-top:26px">Full calendar</h3>
 <div class="frame"><iframe title="{E(name)} calendar" loading="lazy" src="{EMBED.format(src=src, mode=mode)}"></iframe></div></div>""")
     body = f'<main class="wrap" style="padding-bottom:30px">{"".join(panels)}</main>'
     script = """<script>{const tabs=[...document.querySelectorAll('[role=tab]')];
 function show(id){tabs.forEach(t=>{const on=t.id==='t-'+id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on});if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
 tabs.forEach(t=>t.addEventListener('click',()=>show(t.id.slice(2))));
 const h=location.hash.slice(1);if(['talks','travel','tasks'].includes(h))show(h);}</script>"""
-    return page("calendars.html", "Calendars", head, body, script)
+    return page("calendar.html", "Calendar", head, body, script)
 
 
-def build_reports(reports):
-    head = pagehead("Reports", "Everything handed in for a task, newest first.",
-                    f'<div class="actions"><a class="btn" href="{E(S.GH)}/blob/main/reports/_template.md">Report template</a>'
-                    f'<a class="btn" href="{E(S.GH)}/tree/main/reports/_example">Example report</a></div>')
+# ---------------------------------------------------------------- notes
+def build_notes(reports):
+    head = pagehead("Notes", "Everything people share: reports for actions, journal club slides, calculations, reading notes. Newest first. "
+                    "A note that mentions an action number (#21) is linked to that action.",
+                    f'<div class="actions"><a class="btn" href="{E(S.GH)}/blob/main/reports/_template.md">Note template</a>'
+                    f'<a class="btn" href="{E(S.GH)}/tree/main/reports/_example">Example</a></div>')
     blocks = []
     for name, _, slug, _ in S.MEMBERS:
         files = reports.get(slug, [])
-        if not files:
-            continue
+        up = f"{S.GH}/upload/main/reports/{slug}"
         rows = []
         for f in files:
             mm = re.match(r"(\d{4}-\d{2}-\d{2})-(.*)\.(\w+)$", f.name)
             date = S.fmt(dt.date.fromisoformat(mm.group(1))) if mm else "–"
             title = mm.group(2).replace("-", " ").capitalize() if mm else f.name
-            ext = mm.group(3).upper() if mm else ""
+            ext = (mm.group(3) if mm else f.suffix[1:]).upper()
+            acts = ""
+            if f.suffix.lower() in (".md", ".tex", ".txt"):
+                nums = sorted(set(re.findall(r"#(\d+)", f.read_text(encoding="utf-8", errors="replace"))), key=int)
+                acts = " · ".join(f'<a href="{E(S.GH)}/issues/{n}">#{n}</a>' for n in nums[:4])
             href = f"files/{slug}/{f.name}" if f.suffix.lower() == ".pdf" else f"{S.GH}/blob/main/{f.relative_to(ROOT).as_posix()}"
-            rows.append(f'<div class="row"><span class="tag">{E(ext)}</span><div class="t"><a href="{E(href)}">{E(title)}</a></div><div class="when">{date}</div></div>')
-        blocks.append(f'<h2 class="sec" style="margin-top:8px">{E(name)}</h2><div class="card rows" style="margin-bottom:24px">{"".join(rows)}</div>')
-    body = f'<section class="band"><div class="wrap">{"".join(blocks) or "<p class=\"none\">No reports yet. They appear here as soon as someone hands one in.</p>"}</div></section>'
-    return page("reports.html", "Reports", head, body)
+            rows.append(f'<div class="row"><span class="tag">{E(ext)}</span><div><div class="t"><a href="{E(href)}">{E(title)}</a></div>'
+                        f'<div class="s">{("for " + acts) if acts else "shared note"}</div></div><div class="when">{date}</div></div>')
+        blocks.append(f'<div class="mcard"><div class="mhead"><h2>{E(name)}</h2><a class="btn light" href="{E(up)}">＋ Add a note</a></div>'
+                      f'<div class="rows" style="margin-top:8px">{"".join(rows) or "<p class=\"none\">Nothing shared yet.</p>"}</div></div>')
+    body = f'<section class="band"><div class="wrap">{"".join(blocks)}</div></section>'
+    return page("notes.html", "Notes", head, body)
+
+
+# ---------------------------------------------------------------- members
+def build_members(tasks, mins, cal):
+    keys = keys_by_name(mins)
+    slugs = {n: sl for n, _, sl, _ in S.MEMBERS}
+    head = pagehead("Members", "Who's in the group, how to reach them, and the key to use for them in Worldvolume entries (@CM to …).")
+    sections = []
+    for group, people in PEOPLE:
+        cards = []
+        for name, email, gh, web in people:
+            a = away_now(cal, name)
+            n_open = sum(1 for t in tasks if t["who"] == name and not t["closed"])
+            key = keys.get(name) or ("AR" if name == "Arnab Rudra" else "")
+            lines = []
+            if email:
+                lines.append(f'<a href="mailto:{E(email)}">{E(email)}</a>')
+            if gh:
+                lines.append(f'GitHub <a href="https://github.com/{E(gh)}">{E(gh)}</a>')
+            if web:
+                lines.append(f'<a href="{E(web)}">Homepage</a>')
+            badges = (f'<span class="tag"><b>@</b>{E(key)}</span> ' if key else "") + \
+                     (f'<span class="chip late">Away until {S.fmt(iso(a["end"]))}</span>' if a else "")
+            foot = ""
+            if name in slugs:
+                foot = f'<p class="muted" style="margin:8px 0 0"><a href="worldvolume.html#{slugs[name]}">Worldvolume</a> · {n_open} open actions</p>'
+            role = ROLE.get(name, "")
+            cards.append(f'<div class="card"><h3>{E(name)}</h3><p class="muted" style="margin:-4px 0 8px">{E(role)}</p>'
+                         f'<div class="topics" style="margin:0 0 8px">{badges}</div><p style="margin:0;font-size:14px;line-height:1.7">{"<br>".join(lines)}</p>{foot}</div>')
+        sections.append(f'<h2 class="sec" style="margin-top:10px">{E(group)}</h2><div class="cols" style="margin-bottom:28px">{"".join(cards)}</div>')
+    body = f'<section class="band"><div class="wrap">{"".join(sections)}<p class="muted">Past members are listed on the <a href="{S.PUBLIC_SITE}/people.html">public website</a>.</p></div></section>'
+    return page("members.html", "Members", head, body)
 
 
 def build_guide():
@@ -229,10 +355,12 @@ def main():
     reps = S.reports_index()
     WEB.mkdir(exist_ok=True)
     copy_files(mins, reps)
-    for old in ("tasks.html", "minutes.html"):   # merged into worldvolume.html
+    for old in ("tasks.html", "minutes.html", "calendars.html", "reports.html"):   # renamed or merged
         (WEB / old).unlink(missing_ok=True)
+    cal = load_cal()
     out = {"index.html": build_home(tasks, mins), "worldvolume.html": build_worldvolume(tasks, mins),
-           "calendars.html": build_calendars(), "reports.html": build_reports(reps), "guide.html": build_guide()}
+           "calendar.html": build_calendar(tasks, cal), "notes.html": build_notes(reps), "members.html": build_members(tasks, mins, cal),
+           "guide.html": build_guide()}
     for name, text in out.items():
         (WEB / name).write_text(text, encoding="utf-8")
     (ROOT / "_redirects").write_text("/ /web/ 302\n/index.html /web/ 302\n")

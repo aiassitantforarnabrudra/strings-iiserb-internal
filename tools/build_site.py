@@ -45,7 +45,7 @@ PUBLIC_SITE = "https://aiassitantforarnabrudra.github.io/strings-iiserb"
 INTERNAL_SITE = "https://strings-iiserb-internal.aiassitantforarnabrudra.workers.dev"
 
 PAGES = [("Home", "README.md"), ("Actions", "site/tasks.md"), ("Worldvolume", "site/minutes.md"),
-         ("Calendars", "site/calendars.md"), ("Reports", "site/reports.md"), ("Guide", "site/guide.md")]
+         ("Calendars", "site/calendars.md"), ("Notes", "site/reports.md"), ("Guide", "site/guide.md")]
 
 
 # ---------------------------------------------------------------- helpers
@@ -338,7 +338,7 @@ def page_calendars():
 
 def page_reports(reports):
     P = "site/reports.md"
-    L = head(P, "Reports", "Everything handed in for a task, newest first. Start a new one from the "
+    L = head(P, "Notes", "Everything people share (reports for actions, slides, calculations, reading notes), newest first. Start one from the "
              "[report template](../reports/_template.md), or reply to your task email with the file attached.")
     any_r = False
     for name, _, slug, _ in MEMBERS:
