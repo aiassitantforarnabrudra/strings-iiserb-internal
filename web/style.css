@@ -121,3 +121,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 .sumh{font-size:17px;margin:4px 0 10px}
 .mhead .btn{min-height:38px}
+/* notes, admin, members (v2) */
+.row .who{font-weight:600;font-size:14px;white-space:nowrap}
+.row.note .s .tag{margin-right:6px;font-size:11.5px;padding:0 6px}
+.dot.vio{background:#6d5bd0}
+.sortbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:13.5px;padding:6px 12px;border:0;background:var(--card);color:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink,#1f2428);color:var(--bg,#fff);font-weight:600}
+details.menu{position:relative;display:inline-block}
+details.menu>summary{list-style:none;cursor:pointer}
+details.menu>summary::-webkit-details-marker{display:none}
+.menu-list{position:absolute;z-index:5;top:calc(100% + 6px);left:0;min-width:230px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.menu-list p{margin:4px 8px 6px;font-size:13px;color:var(--mute)}
+.menu-list a{display:block;padding:8px;border-radius:5px;text-decoration:none;font-weight:600}
+.menu-list a:hover{background:var(--panel)}
+.contact{margin:6px 0 4px;font-size:14px;line-height:1.7}
+.contrib{margin-top:6px;border-top:1px solid var(--line)}
+.contrib .row:first-child{border-top:0}

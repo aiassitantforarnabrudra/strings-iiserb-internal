@@ -16,7 +16,9 @@ ROOT = S.ROOT
 WEB = ROOT / "web"
 E = html.escape
 TABS = [("Home", "index.html"), ("Calendar", "calendar.html"), ("Notes", "notes.html"),
-        ("Members", "members.html"), ("Worldvolume", "worldvolume.html"), ("Guide", "guide.html")]
+        ("Members", "members.html"), ("Worldvolume", "worldvolume.html"), ("Admin", "admin.html"),
+        ("Guide", "guide.html")]
+SECRETARY = "aiassitantforarnabrudra@gmail.com"
 CLS = {"🔴": "late", "🟡": "soon", "🔵": "prog", "🟣": "rev", "🟠": "chg", "🟢": "done", "⚪": ""}
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">')
@@ -62,7 +64,7 @@ def task_row(t, who=True):
             f'<div style="text-align:right"><div class="when">{due}</div>{chip(t)}</div></div>')
 
 
-def build_home(tasks, mins):
+def build_home(tasks, mins, duties):
     open_t = [t for t in tasks if not t["closed"]]
     overdue = [t for t in open_t if t["st"][1].startswith("Overdue")]
     review = [t for t in open_t if t["st"][1] == "Awaiting approval"]
@@ -91,6 +93,8 @@ def build_home(tasks, mins):
 <div><h2 class="sec">Needs attention</h2><div class="card rows">{"".join(task_row(t) for t in attn) or '<p class="none">Nothing overdue, and nothing waiting for your approval.</p>'}</div>
 <h2 class="sec" style="margin-top:28px">Coming up</h2><div class="card rows">{"".join(task_row(t) for t in soon) or '<p class="none">No deadlines in the next two weeks.</p>'}</div></div>
 <div><h2 class="sec">Latest entries</h2><div class="card rows">{mrows or '<p class="none">No entries yet.</p>'}</div>
+<h2 class="sec" style="margin-top:28px">Administrative works</h2><div class="card rows">{"".join(duty_row(d) for d in duties[:6]) or '<p class="none">No duties listed yet.</p>'}</div>
+<p class="muted" style="margin:8px 0 0">{(f'<a href="admin.html">All {len(duties)} duties</a> · ') if duties else ''}<a href="{admin_mail()}">Add one by email</a></p>
 <h2 class="sec" style="margin-top:28px">Calendars</h2><div class="actions" style="margin-top:0">{cals}</div></div>
 </div></section>"""
     return page("index.html", "Home", head, body)
@@ -261,62 +265,138 @@ const h=location.hash.slice(1);if(['talks','travel','tasks'].includes(h))show(h)
 
 
 # ---------------------------------------------------------------- notes
-def build_notes(reports):
-    head = pagehead("Notes", "Everything people share: reports for actions, journal club slides, calculations, reading notes. Newest first. "
-                    "A note that mentions an action number (#21) is linked to that action.",
-                    f'<div class="actions"><a class="btn" href="{E(S.GH)}/blob/main/reports/_template.md">Note template</a>'
-                    f'<a class="btn" href="{E(S.GH)}/tree/main/reports/_example">Example</a></div>')
-    blocks = []
+def note_info(f, name, slug):
+    """Title from the note itself (# heading, \title{} or front matter); the file name otherwise."""
+    mm = re.match(r"(\d{4}-\d{2}-\d{2})-(.*)\.(\w+)$", f.name)
+    date = dt.date.fromisoformat(mm.group(1)) if mm else None
+    title = mm.group(2).replace("-", " ").capitalize() if mm else f.stem
+    nums = []
+    if f.suffix.lower() in (".md", ".tex", ".txt"):
+        txt = f.read_text(encoding="utf-8", errors="replace")
+        t = (re.search(r"^#\s+(.+)$", txt, re.M) or re.search(r"\\title\{([^}]*)\}", txt))
+        if t and "<" not in t.group(1):
+            title = t.group(1).strip()
+        nums = sorted(set(re.findall(r"#(\d+)", txt)), key=int)[:4]
+    href = f"files/{slug}/{f.name}" if f.suffix.lower() == ".pdf" else f"{S.GH}/blob/main/{f.relative_to(ROOT).as_posix()}"
+    return {"title": title, "date": date, "ext": (mm.group(3) if mm else f.suffix[1:]).upper(),
+            "href": href, "who": name, "slug": slug, "acts": nums}
+
+
+def all_notes(reports):
+    out = []
     for name, _, slug, _ in S.MEMBERS:
-        files = reports.get(slug, [])
-        up = f"{S.GH}/upload/main/reports/{slug}"
-        rows = []
-        for f in files:
-            mm = re.match(r"(\d{4}-\d{2}-\d{2})-(.*)\.(\w+)$", f.name)
-            date = S.fmt(dt.date.fromisoformat(mm.group(1))) if mm else "–"
-            title = mm.group(2).replace("-", " ").capitalize() if mm else f.name
-            ext = (mm.group(3) if mm else f.suffix[1:]).upper()
-            acts = ""
-            if f.suffix.lower() in (".md", ".tex", ".txt"):
-                nums = sorted(set(re.findall(r"#(\d+)", f.read_text(encoding="utf-8", errors="replace"))), key=int)
-                acts = " · ".join(f'<a href="{E(S.GH)}/issues/{n}">#{n}</a>' for n in nums[:4])
-            href = f"files/{slug}/{f.name}" if f.suffix.lower() == ".pdf" else f"{S.GH}/blob/main/{f.relative_to(ROOT).as_posix()}"
-            rows.append(f'<div class="row"><span class="tag">{E(ext)}</span><div><div class="t"><a href="{E(href)}">{E(title)}</a></div>'
-                        f'<div class="s">{("for " + acts) if acts else "shared note"}</div></div><div class="when">{date}</div></div>')
-        blocks.append(f'<div class="mcard"><div class="mhead"><h2>{E(name)}</h2><a class="btn light" href="{E(up)}">＋ Add a note</a></div>'
-                      f'<div class="rows" style="margin-top:8px">{"".join(rows) or "<p class=\"none\">Nothing shared yet.</p>"}</div></div>')
-    body = f'<section class="band"><div class="wrap">{"".join(blocks)}</div></section>'
-    return page("notes.html", "Notes", head, body)
+        out += [note_info(f, name, slug) for f in reports.get(slug, [])]
+    return sorted(out, key=lambda n: (n["date"] or dt.date.min, n["title"]), reverse=True)
+
+
+def note_row(n, who=True):
+    acts = " · ".join(f'<a href="{E(S.GH)}/issues/{a}">#{a}</a>' for a in n["acts"])
+    sub = f'<span class="tag">{E(n["ext"])}</span>' + (f" for {acts}" if acts else "")
+    right = (f'<div class="who">{E(n["who"])}</div>' if who else "") + f'<div class="s">{S.fmt(n["date"]) if n["date"] else "–"}</div>'
+    return (f'<div class="row note" data-t="{E(n["title"].lower())}" data-d="{n["date"] or ""}"><span class="dot prog"></span>'
+            f'<div><div class="t"><a href="{E(n["href"])}">{E(n["title"])}</a></div><div class="s">{sub}</div></div>'
+            f'<div style="text-align:right">{right}</div></div>')
+
+
+def add_note_menu():
+    items = "".join(f'<a href="{E(S.GH)}/upload/main/reports/{slug}">{E(name)}</a>' for name, _, slug, _ in S.MEMBERS)
+    return (f'<details class="menu"><summary class="btn solid">＋ Add a note</summary><div class="menu-list">'
+            f'<p>Whose note is it?</p>{items}</div></details>')
+
+
+def build_notes(reports):
+    notes = all_notes(reports)
+    head = pagehead("Notes", "Everything people share: reports for actions, journal club slides, calculations, reading notes. "
+                    "A note that mentions an action number (#21) is linked to that action.",
+                    f'<div class="actions">{add_note_menu()}<a class="btn" href="{E(S.GH)}/blob/main/reports/_template.md">Note template</a>'
+                    f'<a class="btn" href="{E(S.GH)}/tree/main/reports/_example">Example</a></div>')
+    sort = ('<div class="sortbar"><span class="muted">{n} notes</span><div class="seg" role="group" aria-label="Sort notes">'
+            '<button aria-pressed="true" data-k="d">Newest</button><button aria-pressed="false" data-k="t">A–Z</button></div></div>').format(n=len(notes))
+    body = (f'<section class="band"><div class="wrap">{sort}<div class="card rows" id="notes">'
+            f'{"".join(note_row(n) for n in notes) or "<p class=\"none\">Nothing shared yet. Use ＋ Add a note above.</p>"}</div></div></section>')
+    script = """<script>{const box=document.getElementById('notes'),bs=[...document.querySelectorAll('.seg button')];
+bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.dataset.k;
+[...box.querySelectorAll('.note')].sort((a,c)=>k==='t'?a.dataset.t.localeCompare(c.dataset.t):c.dataset.d.localeCompare(a.dataset.d)).forEach(r=>box.appendChild(r))}))}</script>"""
+    return page("notes.html", "Notes", head, body, script)
+
+
+# ---------------------------------------------------------------- admin
+def load_admin():
+    try:
+        import json
+        d = json.loads((ROOT / "data" / "admin.json").read_text())
+    except Exception:
+        d = {}
+    return d.get("duties", [])
+
+
+def duty_row(d, who=True):
+    since = f'since {E(d["since"])}' if d.get("since") else ""
+    sub = " · ".join(x for x in (E(d.get("note", "")), since) if x)
+    if not who:
+        sub = '<span class="tag">DUTY</span> ' + sub
+    right = f'<div class="who">{E(d.get("who", ""))}</div>' if who else ""
+    return (f'<div class="row"><span class="dot vio"></span><div><div class="t">{E(d.get("duty", ""))}</div>'
+            f'{("<div class=\"s\">" + sub + "</div>") if sub else ""}</div><div style="text-align:right">{right}</div></div>')
+
+
+def admin_mail():
+    return f"mailto:{SECRETARY}?subject=" + "Admin%3A%20"
+
+
+def build_admin(duties):
+    head = pagehead("Administrative works", "Duties people in the group hold: committees, coordination, organising. Not everyone has one. "
+                    "To add, change or end a duty, email the secretary with the subject “Admin: …”.",
+                    f'<div class="actions"><a class="btn solid" href="{admin_mail()}">✉ Email the secretary</a></div>')
+    order = [n for g, ppl in PEOPLE for n, *_ in ppl]
+    ds = sorted(duties, key=lambda d: (order.index(d["who"]) if d.get("who") in order else 99, d.get("duty", "")))
+    body = (f'<section class="band"><div class="wrap"><div class="card rows">'
+            f'{"".join(duty_row(d) for d in ds) or "<p class=\"none\">No duties listed yet.</p>"}</div>'
+            '<p class="muted" style="margin-top:14px">Example email: <b>Admin: Rahul Shaw, journal club coordinator from January 2027</b>. '
+            'To end one: <b>Admin: remove Rahul Shaw, journal club coordinator</b>. Changes appear the next morning.</p></div></section>')
+    return page("admin.html", "Administrative works", head, body)
 
 
 # ---------------------------------------------------------------- members
-def build_members(tasks, mins, cal):
+def build_members(tasks, mins, cal, reports, duties):
     keys = keys_by_name(mins)
     slugs = {n: sl for n, _, sl, _ in S.MEMBERS}
-    head = pagehead("Members", "Who's in the group, how to reach them, and the key to use for them in Worldvolume entries (@CM to …).")
+    mbyname = {m["name"]: m for m in mins}
+    notes = all_notes(reports)
+    head = pagehead("Members", "Who's in the group, how to reach them, and what each person has put on the site. "
+                    "The key (@CM) is what to use for them in Worldvolume entries.")
     sections = []
     for group, people in PEOPLE:
         cards = []
         for name, email, gh, web in people:
             a = away_now(cal, name)
-            n_open = sum(1 for t in tasks if t["who"] == name and not t["closed"])
             key = keys.get(name) or ("AR" if name == "Arnab Rudra" else "")
-            lines = []
+            contact = []
             if email:
-                lines.append(f'<a href="mailto:{E(email)}">{E(email)}</a>')
+                contact.append(f'<a href="mailto:{E(email)}">{E(email)}</a>')
             if gh:
-                lines.append(f'GitHub <a href="https://github.com/{E(gh)}">{E(gh)}</a>')
+                contact.append(f'GitHub <a href="https://github.com/{E(gh)}">{E(gh)}</a>')
             if web:
-                lines.append(f'<a href="{E(web)}">Homepage</a>')
-            badges = (f'<span class="tag"><b>@</b>{E(key)}</span> ' if key else "") + \
-                     (f'<span class="chip late">Away until {S.fmt(iso(a["end"]))}</span>' if a else "")
-            foot = ""
-            if name in slugs:
-                foot = f'<p class="muted" style="margin:8px 0 0"><a href="worldvolume.html#{slugs[name]}">Worldvolume</a> · {n_open} open actions</p>'
-            role = ROLE.get(name, "")
-            cards.append(f'<div class="card"><h3>{E(name)}</h3><p class="muted" style="margin:-4px 0 8px">{E(role)}</p>'
-                         f'<div class="topics" style="margin:0 0 8px">{badges}</div><p style="margin:0;font-size:14px;line-height:1.7">{"<br>".join(lines)}</p>{foot}</div>')
-        sections.append(f'<h2 class="sec" style="margin-top:10px">{E(group)}</h2><div class="cols" style="margin-bottom:28px">{"".join(cards)}</div>')
+                contact.append(f'<a href="{E(web)}">Homepage</a>')
+            badges = (f'<span class="tag"><b>@</b>{E(key)}</span>' if key else "") + \
+                     (f' <span class="chip late">Away until {S.fmt(iso(a["end"]))}</span>' if a else "")
+            role = ROLE.get(name) or {"Faculty": "Faculty", "Students": "Student"}.get(group, "Collaborator")
+            parts = []
+            m = mbyname.get(name)
+            if m and m["tex"]:
+                n_open = sum(1 for t in tasks if t["who"] == name and not t["closed"])
+                base = f'pdf/{m["slug"]}/{m["stem"]}'
+                parts.append('<div class="row"><span class="dot done"></span><div><div class="t">'
+                             f'<a href="worldvolume.html#{m["slug"]}">Worldvolume</a></div><div class="s">{m["n"]} entries · {n_open} open actions · '
+                             f'<a href="{base}-bydate.pdf">date-wise</a> · <a href="{base}-bytopic.pdf">topic-wise</a></div></div>'
+                             f'<div style="text-align:right"><div class="s">last {E(m["last_raw"] or "–")}</div></div></div>')
+            parts += [note_row(n, who=False) for n in notes if n["who"] == name]
+            parts += [duty_row(d, who=False) for d in duties if d.get("who") == name]
+            contrib = (f'<div class="rows contrib">{"".join(parts)}</div>' if parts else "")
+            cards.append(f'<div class="mcard" id="{E(slugs.get(name, ""))}"><div class="mhead"><div><h2>{E(name)}</h2>'
+                         f'<span class="muted">{E(role)}</span></div><div class="topics" style="margin:0">{badges}</div></div>'
+                         f'<p class="contact">{" · ".join(contact) or "<span class=muted>No contact details yet.</span>"}</p>{contrib}</div>')
+        sections.append(f'<h2 class="sec" style="margin-top:10px">{E(group)}</h2>{"".join(cards)}')
     body = f'<section class="band"><div class="wrap">{"".join(sections)}<p class="muted">Past members are listed on the <a href="{S.PUBLIC_SITE}/people.html">public website</a>.</p></div></section>'
     return page("members.html", "Members", head, body)
 
@@ -358,8 +438,10 @@ def main():
     for old in ("tasks.html", "minutes.html", "calendars.html", "reports.html"):   # renamed or merged
         (WEB / old).unlink(missing_ok=True)
     cal = load_cal()
-    out = {"index.html": build_home(tasks, mins), "worldvolume.html": build_worldvolume(tasks, mins),
-           "calendar.html": build_calendar(tasks, cal), "notes.html": build_notes(reps), "members.html": build_members(tasks, mins, cal),
+    duties = load_admin()
+    out = {"worldvolume.html": build_worldvolume(tasks, mins),
+           "calendar.html": build_calendar(tasks, cal), "notes.html": build_notes(reps), "members.html": build_members(tasks, mins, cal, reps, duties),
+           "admin.html": build_admin(duties), "index.html": build_home(tasks, mins, duties),
            "guide.html": build_guide()}
     for name, text in out.items():
         (WEB / name).write_text(text, encoding="utf-8")

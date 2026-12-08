@@ -33,6 +33,14 @@ The full guide to writing entries is in [the Worldvolume guide](../minutes/READM
 2. **On the action:** drag the PDF into a comment on the action's issue.
 3. **By email:** reply to the email about the action with the report attached. PointlessClaude files it in your folder and links it on the action.
 
+## Notes
+
+Notes are listed on the **Notes** page by their title, with the author on the right. Use **＋ Add a note** at the top and pick your name: it opens the upload page for your folder. The title shown is the note's first `# heading` (or `\title{}` in LaTeX); for a PDF it is the file name. Each person's notes also appear under their name on the **Members** page.
+
+## Administrative works
+
+The **Admin** tab lists group duties and who holds them, such as journal club or seminar coordination. Not everyone has one. To add, change or end a duty, email aiassitantforarnabrudra@gmail.com with a subject starting **Admin:**, e.g. `Admin: Rahul Shaw, journal club coordinator from January 2027` or `Admin: remove Rahul Shaw, journal club coordinator`. Changes appear the next morning, on the Admin tab, the home page and the person's Members card.
+
 ## Naming
 
 - Report folders: `reports/<first-last>/`
