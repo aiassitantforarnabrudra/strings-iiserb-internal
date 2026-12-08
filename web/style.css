@@ -151,3 +151,9 @@ details.menu>summary::-webkit-details-marker{display:none}
 .pts .at{color:var(--red)}
 .pts .kr{background:light-dark(#fff3d1,#3a3011);padding:0 4px;border-radius:3px}
 .pts code{font-size:13.5px}
+/* Mathematica packages */
+pre.code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:8px 0 4px}
+.fns{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:10px 0 4px;font-size:14.5px}
+.fns dt{font-weight:600}.fns dd{margin:0;color:var(--ink)}
+@media(max-width:600px){.fns{grid-template-columns:minmax(0,1fr)}.fns dd{margin-bottom:6px}}
+.pagehead code{background:rgba(255,255,255,.1);padding:0 4px;border-radius:3px}

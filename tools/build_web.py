@@ -16,7 +16,8 @@ ROOT = S.ROOT
 WEB = ROOT / "web"
 E = html.escape
 TABS = [("Home", "index.html"), ("Calendar", "calendar.html"), ("Notes", "notes.html"),
-        ("Members", "members.html"), ("Worldvolume", "worldvolume.html"), ("Admin", "admin.html"),
+        ("Members", "members.html"), ("Worldvolume", "worldvolume.html"),
+        ("Mathematica", "mathematica.html"), ("Admin", "admin.html"),
         ("Guide", "guide.html")]
 SECRETARY = "aiassitantforarnabrudra@gmail.com"
 CLS = {"🔴": "late", "🟡": "soon", "🔵": "prog", "🟣": "rev", "🟠": "chg", "🟢": "done", "⚪": ""}
@@ -353,6 +354,97 @@ def build_admin(duties):
     return page("admin.html", "Administrative works", head, body)
 
 
+# ---------------------------------------------------------------- Mathematica packages
+PKG = ROOT / "packages"
+PKG_EXT = (".wl", ".m")
+
+
+def git_date(path):
+    import subprocess
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)], cwd=ROOT,
+                             capture_output=True, text=True, timeout=20).stdout.strip()
+        return dt.date.fromisoformat(out) if out else None
+    except Exception:
+        return None
+
+
+def read_package(main, folder=None):
+    """Details from the standard package header (* :Title: … *), BeginPackage and ::usage messages."""
+    txt = main.read_text(encoding="utf-8", errors="replace")
+    hdr = {k.strip().lower(): re.sub(r"\s+", " ", v).strip()
+           for k, v in re.findall(r"\(\*\s*:([A-Za-z ]+):\s*(.*?)\*\)", txt, re.S)}
+    ctx = re.search(r'BeginPackage\[\s*"([^"]+)"', txt)
+    usage = []
+    for name, u in re.findall(r'(\w+)::usage\s*=\s*"((?:[^"\\]|\\.)*)"', txt):
+        u = u.replace('\\"', '"').replace("\\n", " ")
+        usage.append((name, re.sub(r"\s+", " ", u).strip()))
+    files = sorted([f for f in (folder.iterdir() if folder else [main]) if f.is_file() and not f.name.startswith(".")],
+                   key=lambda f: (f != main, f.name.lower()))
+    readme = next((f for f in files if f.name.lower() == "readme.md"), None)
+    summary = hdr.get("summary") or hdr.get("description") or ""
+    if not summary and readme:
+        paras = [x.strip() for x in re.split(r"\n\s*\n", re.sub(r"(?m)^#.*$", "", readme.read_text(encoding="utf-8", errors="replace"))) if x.strip()]
+        summary = re.sub(r"\s+", " ", paras[0]) if paras else ""
+    base = folder or main
+    return {"name": hdr.get("title") or (folder.name if folder else main.stem), "main": main, "files": files,
+            "author": hdr.get("author", ""), "summary": summary, "version": hdr.get("package version") or hdr.get("version", ""),
+            "mma": hdr.get("mathematica version", ""), "context": ctx.group(1) if ctx else main.stem + "`",
+            "usage": usage, "updated": git_date(base), "slug": re.sub(r"[^a-z0-9]+", "-", (folder or main).stem.lower()).strip("-"),
+            "rel": base.relative_to(ROOT).as_posix()}
+
+
+def all_packages():
+    if not PKG.exists():
+        return []
+    out = []
+    for x in sorted(PKG.iterdir(), key=lambda f: f.name.lower()):
+        if x.name.startswith((".", "_")):
+            continue
+        if x.is_dir():
+            mains = sorted([f for f in x.iterdir() if f.suffix in PKG_EXT], key=lambda f: (f.stem.lower() != x.name.lower(), f.name))
+            if mains:
+                out.append(read_package(mains[0], x))
+        elif x.suffix in PKG_EXT:
+            out.append(read_package(x))
+    return out
+
+
+def pkg_href(pk, f):
+    return f"pkg/{f.relative_to(PKG).as_posix()}"
+
+
+def package_card(pk):
+    meta = " · ".join(x for x in (
+        (f"by {E(pk['author'])}" if pk["author"] else ""), (f"version {E(pk['version'])}" if pk["version"] else ""),
+        (f"Mathematica {E(pk['mma'])}" if pk["mma"] else ""), (f"updated {S.fmt(pk['updated'])}" if pk["updated"] else "")) if x)
+    files = "".join(f'<a class="btn light" href="{E(pkg_href(pk, f))}" download>{"⬇ " if f == pk["main"] else ""}{E(f.name)}</a>' for f in pk["files"])
+    fn = pk["main"].name
+    load = (f'<pre class="code"><code>(* after downloading {E(fn)} next to your notebook *)\n'
+            f'Get[FileNameJoin[{{NotebookDirectory[], "{E(fn)}"}}]]\n\n'
+            f'(* or once for all notebooks: copy it into the folder below, then use &lt;&lt; {E(pk["context"])} *)\n'
+            f'SystemOpen[FileNameJoin[{{$UserBaseDirectory, "Applications"}}]]</code></pre>')
+    fns = ""
+    if pk["usage"]:
+        fns = (f'<details class="mtg"><summary>Functions ({len(pk["usage"])})</summary><dl class="fns">'
+               + "".join(f"<dt><code>{E(n)}</code></dt><dd>{E(u)}</dd>" for n, u in pk["usage"]) + "</dl></details>")
+    return (f'<div class="mcard" id="{E(pk["slug"])}"><div class="mhead"><div><h2>{E(pk["name"])}</h2><span class="muted">{meta}</span></div>'
+            f'<span class="tag"><b>ctx</b>{E(pk["context"])}</span></div>'
+            f'{("<p style=\"margin:8px 0 0\">" + E(pk["summary"]) + "</p>") if pk["summary"] else ""}'
+            f'<div class="links">{files}<a class="btn light" href="{E(S.GH)}/tree/main/{E(pk["rel"])}">Source on GitHub</a></div>'
+            f'{fns}<details class="mtg"><summary>How to load it</summary>{load}</details></div>')
+
+
+def build_mathematica(pkgs):
+    head = pagehead("Mathematica packages", "The group's own packages: download, load, and see what each function does. "
+                    "The details come from each package's header and its <code>::usage</code> messages.",
+                    f'<div class="actions"><a class="btn solid" href="{E(S.GH)}/upload/main/packages">＋ Add a package</a>'
+                    f'<a class="btn" href="{E(S.GH)}/blob/main/packages/README.md">How to add one</a></div>')
+    body = (f'<section class="band"><div class="wrap">{"".join(package_card(p) for p in pkgs) or "<div class=\"card\"><p class=\"none\">No packages yet. Use ＋ Add a package above.</p></div>"}'
+            '</div></section>')
+    return page("mathematica.html", "Mathematica", head, body)
+
+
 # ---------------------------------------------------------------- minutes on the Members page
 KATEX = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">'
          '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>'
@@ -416,7 +508,7 @@ def minutes_block(m):
 
 
 # ---------------------------------------------------------------- members
-def build_members(tasks, mins, cal, reports, duties):
+def build_members(tasks, mins, cal, reports, duties, pkgs=()):
     keys = keys_by_name(mins)
     slugs = {n: sl for n, _, sl, _ in S.MEMBERS}
     mbyname = {m["name"]: m for m in mins}
@@ -450,6 +542,10 @@ def build_members(tasks, mins, cal, reports, duties):
                              f'<div style="text-align:right"><div class="s">last {E(m["last_raw"] or "–")}</div></div></div>')
             parts += [note_row(n, who=False) for n in notes if n["who"] == name]
             parts += [duty_row(d, who=False) for d in duties if d.get("who") == name]
+            parts += [(f'<div class="row"><span class="dot soon"></span><div><div class="t"><a href="mathematica.html#{E(pk["slug"])}">{E(pk["name"])}</a></div>'
+                       f'<div class="s"><span class="tag">WL</span> Mathematica package{(" · " + E(pk["summary"][:90])) if pk["summary"] else ""}</div></div>'
+                       f'<div style="text-align:right"><div class="s">{S.fmt(pk["updated"]) if pk["updated"] else ""}</div></div></div>')
+                      for pk in pkgs if name.split()[-1].lower() in pk["author"].lower() and name.split()[0].lower() in pk["author"].lower()]
             contrib = (f'<div class="rows contrib">{"".join(parts)}</div>' if parts else "")
             if m and m["tex"] and m["n"]:
                 contrib += minutes_block(m)
@@ -466,7 +562,7 @@ def build_guide():
     g = (ROOT / "site/guide.md").read_text(encoding="utf-8")
     g = re.sub(r"(?s)^<img src=.*?\n# Guide[ \t]*\n", "", g)
     g = re.sub(r"(?s)\n---\n\n<sub>Built automatically.*$", "", g)
-    g = re.sub(r"\]\((\.\./)?((?:minutes|reports)/[^)]*)\)", lambda m: f"]({S.GH}/blob/main/{m.group(2)})", g)
+    g = re.sub(r"\]\((\.\./)?((?:minutes|reports|packages)/[^)]*)\)", lambda m: f"]({S.GH}/blob/main/{m.group(2)})", g)
     content = markdown.markdown(g, extensions=["tables", "fenced_code"])
     content = content.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
     head = pagehead("Guide", "How tasks, reports and minutes work in the group.")
@@ -475,6 +571,9 @@ def build_guide():
 
 def copy_files(mins, reps):
     """The website is served from web/ only, so the PDFs it links to are copied in."""
+    shutil.rmtree(WEB / "pkg", ignore_errors=True)
+    if PKG.exists():
+        shutil.copytree(PKG, WEB / "pkg", ignore=shutil.ignore_patterns(".*", "_*"))
     for sub in ("pdf", "files"):
         shutil.rmtree(WEB / sub, ignore_errors=True)
     for m in mins:
@@ -499,8 +598,10 @@ def main():
         (WEB / old).unlink(missing_ok=True)
     cal = load_cal()
     duties = load_admin()
+    pkgs = all_packages()
     out = {"worldvolume.html": build_worldvolume(tasks, mins),
-           "calendar.html": build_calendar(tasks, cal), "notes.html": build_notes(reps), "members.html": build_members(tasks, mins, cal, reps, duties),
+           "calendar.html": build_calendar(tasks, cal), "notes.html": build_notes(reps), "members.html": build_members(tasks, mins, cal, reps, duties, pkgs),
+           "mathematica.html": build_mathematica(pkgs),
            "admin.html": build_admin(duties), "index.html": build_home(tasks, mins, duties),
            "guide.html": build_guide()}
     for name, text in out.items():

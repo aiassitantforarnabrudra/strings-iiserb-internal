@@ -37,6 +37,10 @@ The full guide to writing entries is in [the Worldvolume guide](../minutes/READM
 
 Notes are listed on the **Notes** page by their title, with the author on the right. Use **＋ Add a note** at the top and pick your name: it opens the upload page for your folder. The title shown is the note's first `# heading` (or `\title{}` in LaTeX); for a PDF it is the file name. Each person's notes also appear under their name on the **Members** page.
 
+## Mathematica packages
+
+The **Mathematica** tab lists the group's own packages, with download links, how to load each one, and its functions (from the `::usage` messages). Add one with **＋ Add a package**: upload a `.wl` or `.m` file, or a whole folder with notebooks and a README. Put `(* :Author: Your Full Name *)` in the header and it also shows on your Members card. Details are in [packages/README.md](../packages/README.md).
+
 ## Administrative works
 
 The **Admin** tab lists group duties and who holds them, such as journal club or seminar coordination. Not everyone has one. To add, change or end a duty, email aiassitantforarnabrudra@gmail.com with a subject starting **Admin:**, e.g. `Admin: Rahul Shaw, journal club coordinator from January 2027` or `Admin: remove Rahul Shaw, journal club coordinator`. Arnab's changes appear the next morning (anyone else's are checked with him first), on the Admin tab, the home page and the person's Members card.
