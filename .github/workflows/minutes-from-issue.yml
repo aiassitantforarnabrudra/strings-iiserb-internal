@@ -17,7 +17,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: minutes
+  group: worldvolume-${{ github.event.issue.number }}
   cancel-in-progress: false
 
 jobs:
@@ -95,8 +95,7 @@ jobs:
           git config user.email "aiassitantforarnabrudra@gmail.com"
           git add "$dir"/*.tex "$dir"/*.pdf README.md site web _redirects
           git commit -m "Worldvolume ${{ steps.convert.outputs.date }} ($(basename "$dir")), from #$ISSUE"
-          git pull --rebase --autostash -X theirs
-          git push
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs && git push && break; sleep 5; done
           base="https://github.com/${{ github.repository }}/blob/main/$dir"
           pdf1="$base/$(basename "${f%.tex}").pdf"; pdf2="$base/$(basename "${f%-bydate.tex}")-bytopic.pdf"
           { echo "Added the entry of **${{ steps.convert.outputs.date }}** to \`$f\`."; echo;

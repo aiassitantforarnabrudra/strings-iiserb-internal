@@ -28,8 +28,8 @@ permissions:
   issues: read
 
 concurrency:
-  group: minutes
-  cancel-in-progress: false
+  group: site
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -53,8 +53,7 @@ jobs:
           # the footer's timestamp alone isn't a change worth committing
           if git diff --cached -U0 | grep -E '^[+-][^+-]' | grep -vEq 'Built automatically from this repository|Updated [0-9]+ [A-Z][a-z]+ [0-9]{4}, [0-9:]+ IST'; then
             git commit -m "Update internal site"
-            git pull --rebase --autostash -X theirs
-            git push
+            for i in 1 2 3; do git pull --rebase --autostash -X theirs && git push && break; sleep 5; done
           else
             echo "No changes"
           fi

@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: minutes
+  group: pdfs
   cancel-in-progress: false
 
 jobs:
@@ -60,6 +60,5 @@ jobs:
             echo "PDFs already up to date"
           else
             git commit -m "Rebuild minutes PDFs"
-            git pull --rebase --autostash -X theirs
-            git push
+            for i in 1 2 3; do git pull --rebase --autostash -X theirs && git push && break; sleep 5; done
           fi
