@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Install LaTeX
         run: |
@@ -58,6 +60,6 @@ jobs:
             echo "PDFs already up to date"
           else
             git commit -m "Rebuild minutes PDFs [skip ci]"
-            git pull --rebase --autostash
+            git pull --rebase --autostash -X theirs
             git push
           fi
