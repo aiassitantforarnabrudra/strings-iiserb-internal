@@ -10,7 +10,7 @@ Everything the group is working on, in one place. Updated 9 Dec. **Open the [int
 <td align="center"><h2>2</h2>open tasks</td>
 <td align="center"><h2>0</h2>due this week</td>
 <td align="center"><h2>0</h2>overdue</td>
-<td align="center"><h2>0</h2>awaiting approval</td>
+<td align="center"><h2>1</h2>awaiting approval</td>
 <td align="center"><h2>0</h2>entries this week</td>
 </tr></table>
 
@@ -20,13 +20,15 @@ Everything the group is working on, in one place. Updated 9 Dec. **Open the [int
 
 ## Needs attention
 
-Nothing overdue, and no reports waiting for review.
+| | Task | Who | Due | |
+|---|---|---|---|---|
+| 🟣 | write the first test function | Test Student | 20 Dec | [#4](https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/4) |
 
 ## Coming up
 
 | | Task | Who | Due |
 |---|---|---|---|
-| ⚪ | [write the first test function](https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/4) | Test Student | 20 Dec |
+| 🟣 | [write the first test function](https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/4) | Test Student | 20 Dec |
 
 ## Latest Worldvolume entries
 
@@ -44,4 +46,4 @@ Nothing overdue, and no reports waiting for review.
 
 ---
 
-<sub>Built automatically from this repository on 09 Dec 2026, 00:39 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
+<sub>Built automatically from this repository on 09 Dec 2026, 00:41 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
