@@ -39,7 +39,7 @@ Notes are listed on the **Notes** page by their title, with the author on the ri
 
 ## Administrative works
 
-The **Admin** tab lists group duties and who holds them, such as journal club or seminar coordination. Not everyone has one. To add, change or end a duty, email aiassitantforarnabrudra@gmail.com with a subject starting **Admin:**, e.g. `Admin: Rahul Shaw, journal club coordinator from January 2027` or `Admin: remove Rahul Shaw, journal club coordinator`. Changes appear the next morning, on the Admin tab, the home page and the person's Members card.
+The **Admin** tab lists group duties and who holds them, such as journal club or seminar coordination. Not everyone has one. To add, change or end a duty, email aiassitantforarnabrudra@gmail.com with a subject starting **Admin:**, e.g. `Admin: Rahul Shaw, journal club coordinator from January 2027` or `Admin: remove Rahul Shaw, journal club coordinator`. Arnab's changes appear the next morning (anyone else's are checked with him first), on the Admin tab, the home page and the person's Members card.
 
 ## Naming
 

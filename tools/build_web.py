@@ -353,7 +353,7 @@ def build_admin(duties):
     body = (f'<section class="band"><div class="wrap"><div class="card rows">'
             f'{"".join(duty_row(d) for d in ds) or "<p class=\"none\">No duties listed yet.</p>"}</div>'
             '<p class="muted" style="margin-top:14px">Example email: <b>Admin: Rahul Shaw, journal club coordinator from January 2027</b>. '
-            'To end one: <b>Admin: remove Rahul Shaw, journal club coordinator</b>. Changes appear the next morning.</p></div></section>')
+            'To end one: <b>Admin: remove Rahul Shaw, journal club coordinator</b>. Changes from Arnab appear the next morning; others are checked with him first.</p></div></section>')
     return page("admin.html", "Administrative works", head, body)
 
 
