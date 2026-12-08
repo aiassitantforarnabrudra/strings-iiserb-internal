@@ -11,6 +11,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_site as S  # noqa: E402
+import howwework as HWW  # noqa: E402
 
 ROOT = S.ROOT
 WEB = ROOT / "web"
@@ -18,7 +19,7 @@ E = html.escape
 TABS = [("Home", "index.html"), ("Calendar", "calendar.html"), ("Notes", "notes.html"),
         ("Members", "members.html"), ("Worldvolume", "worldvolume.html"),
         ("Mathematica", "mathematica.html"), ("Admin", "admin.html"),
-        ("Guide", "guide.html")]
+        ("How we work", "how-we-work.html"), ("Guide", "guide.html")]
 SECRETARY = "aiassitantforarnabrudra@gmail.com"
 CLS = {"🔴": "late", "🟡": "soon", "🔵": "prog", "🟣": "rev", "🟠": "chg", "🟢": "done", "⚪": ""}
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -96,7 +97,8 @@ def build_home(tasks, mins, duties):
 <div><h2 class="sec">Latest entries</h2><div class="card rows">{mrows or '<p class="none">No entries yet.</p>'}</div>
 <h2 class="sec" style="margin-top:28px">Administrative works</h2><div class="card rows">{"".join(duty_row(d) for d in duties[:6]) or '<p class="none">No duties listed yet.</p>'}</div>
 <p class="muted" style="margin:8px 0 0">{(f'<a href="admin.html">All {len(duties)} duties</a> · ') if duties else ''}<a href="{admin_mail()}">Add one by email</a></p>
-<h2 class="sec" style="margin-top:28px">Calendars</h2><div class="actions" style="margin-top:0">{cals}</div></div>
+<h2 class="sec" style="margin-top:28px">Calendars</h2><div class="actions" style="margin-top:0">{cals}</div>
+<p class="muted" style="margin-top:22px">New to the group? Read <a href="how-we-work.html">How we work</a>.</p></div>
 </div></section>"""
     return page("index.html", "Home", head, body)
 
@@ -557,6 +559,13 @@ def build_members(tasks, mins, cal, reports, duties, pkgs=()):
     return page("members.html", "Members", head, body, KATEX)
 
 
+def build_howwework():
+    head = pagehead("How we work", "A few things we agree on, so everyone knows what to expect.")
+    body = (f'<section class="band"><div class="wrap"><div class="cols hww">{HWW.cards(False)}</div>'
+            f'<p class="muted" style="margin-top:22px">{HWW.foot(False)}</p></div></section>')
+    return page("how-we-work.html", "How we work", head, body)
+
+
 def build_guide():
     import markdown
     g = (ROOT / "site/guide.md").read_text(encoding="utf-8")
@@ -602,7 +611,7 @@ def main():
     out = {"worldvolume.html": build_worldvolume(tasks, mins),
            "calendar.html": build_calendar(tasks, cal), "notes.html": build_notes(reps), "members.html": build_members(tasks, mins, cal, reps, duties, pkgs),
            "mathematica.html": build_mathematica(pkgs),
-           "admin.html": build_admin(duties), "index.html": build_home(tasks, mins, duties),
+           "admin.html": build_admin(duties), "how-we-work.html": build_howwework(), "index.html": build_home(tasks, mins, duties),
            "guide.html": build_guide()}
     for name, text in out.items():
         (WEB / name).write_text(text, encoding="utf-8")

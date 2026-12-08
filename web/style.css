@@ -157,3 +157,7 @@ pre.code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 .fns dt{font-weight:600}.fns dd{margin:0;color:var(--ink)}
 @media(max-width:600px){.fns{grid-template-columns:minmax(0,1fr)}.fns dd{margin-bottom:6px}}
 .pagehead code{background:rgba(255,255,255,.1);padding:0 4px;border-radius:3px}
+/* How we work */
+.hww .card h3{margin:0 0 8px}
+.hww .num{font-family:Archivo,sans-serif;font-weight:800;color:var(--amber);margin:0 0 2px;font-size:14px;letter-spacing:.05em}
+.hww ul{margin:0;padding-left:18px}.hww li{margin:4px 0}.hww p{margin:0}

@@ -13,6 +13,7 @@ on:
       - "data/**"
       - "tools/build_site.py"
       - "tools/build_web.py"
+      - "tools/howwework.py"
       - "web/style.css"
       - "site/guide.md"
       - ".github/workflows/site.yml"
