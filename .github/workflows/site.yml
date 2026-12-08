@@ -14,6 +14,9 @@ on:
       - "web/style.css"
       - "site/guide.md"
       - ".github/workflows/site.yml"
+  workflow_run:
+    workflows: ["Build minutes PDFs"]
+    types: [completed]
   issues:
     types: [opened, edited, closed, reopened, labeled, unlabeled, assigned, unassigned]
   schedule:

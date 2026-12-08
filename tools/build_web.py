@@ -6,6 +6,7 @@ import datetime as dt
 import html
 import pathlib
 import re
+import shutil
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -129,7 +130,7 @@ def build_minutes(mins):
         if not m["tex"]:
             cards.append(f'<div class="mcard" id="{m["slug"]}"><div class="mhead"><h2>{E(m["name"])}</h2></div><p class="none">No minutes file yet.</p></div>')
             continue
-        base = f'../minutes/{m["slug"]}/{m["stem"]}'
+        base = f'pdf/{m["slug"]}/{m["stem"]}'
         add = S.form_url("minutes.yml", student=m["name"], title=f'[Minutes] {m["name"].split()[0]} ')
         age = f' · {(S.TODAY - m["last"]).days} days ago' if m.get("last") else ""
         topics = "".join(f'<span class="tag"><b>{E(t)}</b>{E(S.strip_tex(n))}</span>' for t, n in m["topics"])
@@ -181,7 +182,7 @@ def build_reports(reports):
             date = S.fmt(dt.date.fromisoformat(mm.group(1))) if mm else "–"
             title = mm.group(2).replace("-", " ").capitalize() if mm else f.name
             ext = mm.group(3).upper() if mm else ""
-            href = f"../{f.relative_to(ROOT).as_posix()}" if f.suffix.lower() == ".pdf" else f"{S.GH}/blob/main/{f.relative_to(ROOT).as_posix()}"
+            href = f"files/{slug}/{f.name}" if f.suffix.lower() == ".pdf" else f"{S.GH}/blob/main/{f.relative_to(ROOT).as_posix()}"
             rows.append(f'<div class="row"><span class="tag">{E(ext)}</span><div class="t"><a href="{E(href)}">{E(title)}</a></div><div class="when">{date}</div></div>')
         blocks.append(f'<h2 class="sec" style="margin-top:8px">{E(name)}</h2><div class="card rows" style="margin-bottom:24px">{"".join(rows)}</div>')
     body = f'<section class="band"><div class="wrap">{"".join(blocks) or "<p class=\"none\">No reports yet. They appear here as soon as someone hands one in.</p>"}</div></section>'
@@ -200,11 +201,28 @@ def build_guide():
     return page("guide.html", "Guide", head, f'<section class="band"><div class="wrap prose">{content}</div></section>')
 
 
+def copy_files(mins, reps):
+    """The website is served from web/ only, so the PDFs it links to are copied in."""
+    for sub in ("pdf", "files"):
+        shutil.rmtree(WEB / sub, ignore_errors=True)
+    for m in mins:
+        if m["tex"]:
+            for f in m["tex"].parent.glob("*.pdf"):
+                (WEB / "pdf" / m["slug"]).mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, WEB / "pdf" / m["slug"] / f.name)
+    for slug, files in reps.items():
+        for f in files:
+            if f.suffix.lower() == ".pdf":
+                (WEB / "files" / slug).mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, WEB / "files" / slug / f.name)
+
+
 def main():
     tasks = S.tasks_from(S.load_issues())
     mins = S.minutes_info()
     reps = S.reports_index()
     WEB.mkdir(exist_ok=True)
+    copy_files(mins, reps)
     out = {"index.html": build_home(tasks, mins), "tasks.html": build_tasks(tasks), "minutes.html": build_minutes(mins),
            "calendars.html": build_calendars(), "reports.html": build_reports(reps), "guide.html": build_guide()}
     for name, text in out.items():
