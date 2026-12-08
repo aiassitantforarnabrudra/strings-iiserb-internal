@@ -8,9 +8,16 @@ Open tasks per person, nearest deadline first. Click a task to open its issue.
 
 Actions come from the Worldvolume entries: `@CM to …` in an entry opens one. 🔴 overdue · 🟡 due within 2 days · 🔵 in progress · 🟣 in review · 🟠 changes requested · ⚪ to do · 🟢 done
 
-No tasks yet. When Arnab assigns one, it appears here, on the Deadlines calendar and in your inbox.
+## Test Student
+
+2 open · 0 done
+
+| | Task | Due | Status |
+|---|---|---|---|
+| ⚪ | [write the first test function](https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/4) | 20 Dec | Open |
+| ⚪ | [write up the test results](https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/5) | – | Open, no deadline |
 
 
 ---
 
-<sub>Built automatically from this repository on 09 Dec 2026, 00:36 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
+<sub>Built automatically from this repository on 09 Dec 2026, 00:39 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>

@@ -7,7 +7,7 @@
 Everything the group is working on, in one place. Updated 9 Dec. **Open the [internal website](https://strings-iiserb-internal.aiassitantforarnabrudra.workers.dev)** for the nicer view (sign in with your IISER email).
 
 <table><tr>
-<td align="center"><h2>0</h2>open tasks</td>
+<td align="center"><h2>2</h2>open tasks</td>
 <td align="center"><h2>0</h2>due this week</td>
 <td align="center"><h2>0</h2>overdue</td>
 <td align="center"><h2>0</h2>awaiting approval</td>
@@ -24,7 +24,9 @@ Nothing overdue, and no reports waiting for review.
 
 ## Coming up
 
-No deadlines in the next two weeks.
+| | Task | Who | Due |
+|---|---|---|---|
+| ⚪ | [write the first test function](https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/4) | Test Student | 20 Dec |
 
 ## Latest Worldvolume entries
 
@@ -42,4 +44,4 @@ No deadlines in the next two weeks.
 
 ---
 
-<sub>Built automatically from this repository on 09 Dec 2026, 00:36 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
+<sub>Built automatically from this repository on 09 Dec 2026, 00:39 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
