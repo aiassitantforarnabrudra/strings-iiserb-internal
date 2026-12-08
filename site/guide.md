@@ -6,6 +6,10 @@
 
 Shared workspace of the strings group at IISER Bhopal. Every task lives here as an **issue**, and every report lives in **`reports/`**. Everyone in the group can see all tasks and reports, so you can read each other's notes, summaries and calculations.
 
+## The internal website
+
+Everything here is also on the **[internal website](https://strings-iiserb-internal.aiassitantforarnabrudra.workers.dev)**: tasks, minutes (with the PDFs), calendars and reports. Only group members can open it. Enter your IISER email, and type the code that's emailed to you. If your address isn't accepted, ask Arnab to add it.
+
 ## How it works
 
 | Step | What happens |

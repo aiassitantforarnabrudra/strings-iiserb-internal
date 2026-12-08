@@ -41,6 +41,7 @@ CALENDARS = [
      "MWE3MzMwZjMzZjViYWY2YzJjOGVmNDg1YjA1YzNkYjIxOWJhOGQzODYyYjQ1MmU1YzU2NTEyNGY5M2Q3MDYzYkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t", "tasks"),
 ]
 PUBLIC_SITE = "https://aiassitantforarnabrudra.github.io/strings-iiserb"
+INTERNAL_SITE = "https://strings-iiserb-internal.aiassitantforarnabrudra.workers.dev"
 
 PAGES = [("Home", "README.md"), ("Tasks", "site/tasks.md"), ("Minutes", "site/minutes.md"),
          ("Calendars", "site/calendars.md"), ("Reports", "site/reports.md"), ("Guide", "site/guide.md")]
@@ -215,7 +216,8 @@ def page_home(tasks, mins, reports):
     review = [t for t in open_t if t["st"][1] == "In review"]
     week = [t for t in open_t if t["due"] and 0 <= (t["due"] - TODAY).days < 7]
     fresh = [m for m in mins if m.get("last") and (TODAY - m["last"]).days <= 7]
-    L = head(P, "Group dashboard", f"Everything the group is working on, in one place. Updated {fmt(TODAY)}.")
+    L = head(P, "Group dashboard", f"Everything the group is working on, in one place. Updated {fmt(TODAY)}. "
+             f"**Open the [internal website]({INTERNAL_SITE})** for the nicer view (sign in with your IISER email).")
     L += ["<table><tr>",
           f'<td align="center"><h2>{len(open_t)}</h2>open tasks</td>',
           f'<td align="center"><h2>{len(week)}</h2>due this week</td>',

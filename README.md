@@ -4,7 +4,7 @@
 
 # Group dashboard
 
-Everything the group is working on, in one place. Updated 8 Dec.
+Everything the group is working on, in one place. Updated 9 Dec. **Open the [internal website](https://strings-iiserb-internal.aiassitantforarnabrudra.workers.dev)** for the nicer view (sign in with your IISER email).
 
 <table><tr>
 <td align="center"><h2>0</h2>open tasks</td>
@@ -33,7 +33,7 @@ No deadlines in the next two weeks.
 | Rahul Shaw | – | 0 | 0 | [PDF](minutes/rahul-shaw/RahulArnab-bydate.pdf) |
 | Biswajit Bhowmick | – | 0 | 0 | [PDF](minutes/biswajit-bhowmick/BiswajitArnab-bydate.pdf) |
 | Aakash Kumar | – | 0 | 0 | [PDF](minutes/aakash-kumar/AakashArnab-bydate.pdf) |
-| Chiranjeeb Mahato | 30 Oct 2026 (39 d ago) | 6 | 3 | [PDF](minutes/chiranjeeb-mahato/ChiranjeebArnab-bydate.pdf) |
+| Chiranjeeb Mahato | 30 Oct 2026 (40 d ago) | 6 | 3 | [PDF](minutes/chiranjeeb-mahato/ChiranjeebArnab-bydate.pdf) |
 
 ## Calendars
 
@@ -42,4 +42,4 @@ No deadlines in the next two weeks.
 
 ---
 
-<sub>Built automatically from this repository on 08 Dec 2026, 20:21 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
+<sub>Built automatically from this repository on 09 Dec 2026, 00:24 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
