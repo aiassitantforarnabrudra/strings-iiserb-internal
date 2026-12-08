@@ -161,15 +161,11 @@ def build_worldvolume(tasks, mins):
 # ---------------------------------------------------------------- people
 # Current members for the Members page. Students' keys come from their Worldvolume file.
 PEOPLE = [
-    ("Faculty", [("Arnab Rudra", "rudra@iiserb.ac.in", "", "https://sites.google.com/iiserb.ac.in/rudra/home"),
-                 ("Suvankar Dutta", "suvankar@iiserb.ac.in", "", "https://sites.google.com/view/suvankar-dutta"),
-                 ("Nabamita Banerjee", "nabamita@iiserb.ac.in", "", "https://sites.google.com/view/nabamita-banerjee/")]),
+    ("Faculty", [("Arnab Rudra", "rudra@iiserb.ac.in", "", "https://sites.google.com/iiserb.ac.in/rudra/home")]),
     ("Students", [("Rahul Shaw", "rahul21@iiserb.ac.in", "rahulssw", ""),
                   ("Biswajit Bhowmick", "biswajitb22@iiserb.ac.in", "BiswajitBhowmick", ""),
                   ("Aakash Kumar", "", "", ""),
                   ("Chiranjeeb Mahato", "chiranjeeb24@iiserb.ac.in", "chiranjeebverse", "")]),
-    ("Collaborators, Department of Mathematics", [("Ajit Bhand", "", "", ""), ("Atreyee Bhattacharyya", "", "", ""),
-                                                  ("Dheeraj Kulkarni", "", "", "")]),
 ]
 ROLE = {n: r for n, _, _, r in S.MEMBERS}
 
@@ -357,6 +353,68 @@ def build_admin(duties):
     return page("admin.html", "Administrative works", head, body)
 
 
+# ---------------------------------------------------------------- minutes on the Members page
+KATEX = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">'
+         '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>'
+         '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" '
+         'onload="renderMathInElement(document.body,{delimiters:[{left:\'$\',right:\'$\',display:false}],throwOnError:false})"></script>')
+
+
+def tex_html(t):
+    """A minutes point as HTML: bold/emph/tt kept, @KEY highlighted, maths left for KaTeX."""
+    out = []
+    for i, part in enumerate(re.split(r"(\$[^$]*\$)", t)):
+        if i % 2:
+            out.append(E(part))
+            continue
+        x = E(part)
+        x = re.sub(r"\\at\{(\w+)\}", r'<b class="at">@\1</b>', x)
+        for _ in range(2):
+            x = re.sub(r"\\textbf\{([^{}]*)\}", r"<b>\1</b>", x)
+            x = re.sub(r"\\(?:emph|textit)\{([^{}]*)\}", r"<em>\1</em>", x)
+            x = re.sub(r"\\texttt\{([^{}]*)\}", r"<code>\1</code>", x)
+            x = re.sub(r"\\keyresult(?:\[[^\]]*\])?\{([^{}]*)\}", r'<span class="kr">Key result: \1</span>', x)
+        x = re.sub(r"\\(?:begin|end)\{itemize\}", "", x).replace("\\item", "<br>– ")
+        x = x.replace("\\&", "&amp;").replace("\\%", "%").replace("\\_", "_").replace("~", " ").replace("--", "–")
+        x = re.sub(r"\\[a-zA-Z]+\*?", "", x).replace("{", "").replace("}", "")
+        out.append(x)
+    return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+def meetings_of(m):
+    """[(date, author, cancelled_reason or None, [(topics, html)])] in file order."""
+    body = re.sub(r"(?m)(?<!\\)%.*$", "", m["tex"].read_text(encoding="utf-8", errors="replace"))
+    out = []
+    for g in re.finditer(r"\\begin\{meeting\}\{([^}]*)\}(?:\[([^\]]*)\])?(.*?)\\end\{meeting\}|\\cancelled\{([^}]*)\}(?:\[([^\]]*)\])?", body, re.S):
+        if g.group(4):
+            out.append((g.group(4), "", g.group(5) or "", []))
+            continue
+        pts = []
+        for pt in re.split(r"\\pt\*?(?=\s*\{)", g.group(3))[1:]:
+            mm = re.match(r"\s*\{([^}]*)\}(.*)", pt, re.S)
+            if mm:
+                pts.append(([x.strip() for x in mm.group(1).split(",")], tex_html(mm.group(2))))
+        out.append((g.group(1), g.group(2) or "", None, pts))
+    return out
+
+
+def minutes_block(m):
+    names = dict(m["topics"])
+    ms = meetings_of(m)
+    if not ms:
+        return ""
+    items = []
+    for i, (date, by, canc, pts) in enumerate(reversed(ms)):
+        if canc is not None:
+            items.append(f'<div class="mtg cancel"><span class="d">{E(date)}</span> <span class="muted">cancelled{(": " + E(canc)) if canc else ""}</span></div>')
+            continue
+        lis = "".join(f'<li><span class="tps">{"".join(f"<span class=tp title=\"{E(S.strip_tex(names.get(t, t)))}\">{E(t)}</span>" for t in ts)}</span><span class="tx">{h}</span></li>' for ts, h in pts)
+        items.append(f'<details class="mtg"{" open" if i == 0 else ""}><summary><span class="d">{E(date)}</span> '
+                     f'<span class="muted">{len(pts)} points{" · written by " + E(by) if by else ""}</span></summary><ul class="pts">{lis}</ul></details>')
+    legend = " ".join(f'<span class="tag"><b>{E(t)}</b>{E(S.strip_tex(n))}</span>' for t, n in m["topics"])
+    return f'<h3 class="subh">Minutes</h3><div class="topics" style="margin:0 0 8px">{legend}</div>{"".join(items)}'
+
+
 # ---------------------------------------------------------------- members
 def build_members(tasks, mins, cal, reports, duties):
     keys = keys_by_name(mins)
@@ -393,12 +451,14 @@ def build_members(tasks, mins, cal, reports, duties):
             parts += [note_row(n, who=False) for n in notes if n["who"] == name]
             parts += [duty_row(d, who=False) for d in duties if d.get("who") == name]
             contrib = (f'<div class="rows contrib">{"".join(parts)}</div>' if parts else "")
+            if m and m["tex"] and m["n"]:
+                contrib += minutes_block(m)
             cards.append(f'<div class="mcard" id="{E(slugs.get(name, ""))}"><div class="mhead"><div><h2>{E(name)}</h2>'
                          f'<span class="muted">{E(role)}</span></div><div class="topics" style="margin:0">{badges}</div></div>'
                          f'<p class="contact">{" · ".join(contact) or "<span class=muted>No contact details yet.</span>"}</p>{contrib}</div>')
         sections.append(f'<h2 class="sec" style="margin-top:10px">{E(group)}</h2>{"".join(cards)}')
     body = f'<section class="band"><div class="wrap">{"".join(sections)}<p class="muted">Past members are listed on the <a href="{S.PUBLIC_SITE}/people.html">public website</a>.</p></div></section>'
-    return page("members.html", "Members", head, body)
+    return page("members.html", "Members", head, body, KATEX)
 
 
 def build_guide():

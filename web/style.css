@@ -139,3 +139,15 @@ details.menu>summary::-webkit-details-marker{display:none}
 .contact{margin:6px 0 4px;font-size:14px;line-height:1.7}
 .contrib{margin-top:6px;border-top:1px solid var(--line)}
 .contrib .row:first-child{border-top:0}
+/* minutes on member cards */
+.subh{font-size:16px;margin:16px 0 8px}
+.mtg{border-top:1px solid var(--line);padding:8px 0}
+.mtg summary{cursor:pointer;font-weight:600}
+.mtg .d{font-weight:700}
+.pts{margin:8px 0 4px;padding-left:0;list-style:none;display:grid;gap:8px;font-size:15px;line-height:1.55}
+.pts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline}
+.tps{display:inline-flex;gap:3px}
+.tp{font-size:11.5px;font-weight:700;color:var(--red);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.pts .at{color:var(--red)}
+.pts .kr{background:light-dark(#fff3d1,#3a3011);padding:0 4px;border-radius:3px}
+.pts code{font-size:13.5px}
