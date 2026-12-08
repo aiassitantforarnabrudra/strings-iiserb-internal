@@ -1,0 +1,93 @@
+name: Minutes from the form
+
+# When someone submits the "Minutes" form (an issue labelled "minutes"),
+# turn it into a meeting block in the student's -bydate.tex, rebuild both
+# PDFs, commit, and close the issue with links. If something is wrong,
+# comment what to fix and leave the issue open: editing it runs this again.
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: minutes
+  cancel-in-progress: false
+
+jobs:
+  add-minutes:
+    if: >-
+      github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'minutes')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE: ${{ github.event.issue.number }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Turn the form into LaTeX
+        id: convert
+        run: |
+          set +e
+          python3 tools/minutes_from_issue.py > /tmp/out.txt 2> /tmp/err.txt
+          code=$?
+          set -e
+          if [ $code -ne 0 ]; then
+            { echo "Couldn't add these minutes yet:"; echo; echo "> $(cat /tmp/err.txt)"; echo;
+              echo "Edit this issue to fix it (⋯ → Edit), and I'll try again."; } > /tmp/comment.md
+            gh issue comment "$ISSUE" --body-file /tmp/comment.md
+            gh issue edit "$ISSUE" --add-label needs-fix || true
+            exit 1
+          fi
+          tail -1 /tmp/out.txt
+          echo "file=$(tail -1 /tmp/out.txt | python3 -c 'import json,sys;print(json.load(sys.stdin)["file"])')" >> "$GITHUB_OUTPUT"
+          echo "date=$(tail -1 /tmp/out.txt | python3 -c 'import json,sys;print(json.load(sys.stdin)["date"])')" >> "$GITHUB_OUTPUT"
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended latexmk
+
+      - name: Build both PDFs
+        id: build
+        run: |
+          f="${{ steps.convert.outputs.file }}"
+          dir=$(dirname "$f"); bydate=$(basename "$f"); bytopic="${bydate%-bydate.tex}-bytopic.tex"
+          cd "$dir"
+          set +e
+          for t in "$bydate" "$bytopic"; do
+            [ -e "$t" ] || continue
+            latexmk -pdf -interaction=nonstopmode -halt-on-error "$t" > "/tmp/$t.log" 2>&1
+            if [ $? -ne 0 ]; then
+              { echo "The minutes were converted, but LaTeX couldn't compile \`$t\`. Usually it's an unbalanced \`{\` or \`$\`. The end of the log:";
+                echo; echo '```'; grep -A3 '^!' "/tmp/$t.log" | head -20; echo '```'; echo;
+                echo "Edit this issue to fix it, and I'll try again."; } > /tmp/comment.md
+              gh issue comment "$ISSUE" --body-file /tmp/comment.md
+              gh issue edit "$ISSUE" --add-label needs-fix || true
+              exit 1
+            fi
+            latexmk -c "$t" >/dev/null 2>&1
+          done
+
+      - name: Commit and close the issue
+        run: |
+          f="${{ steps.convert.outputs.file }}"; dir=$(dirname "$f")
+          git config user.name "PointlessClaude"
+          git config user.email "aiassitantforarnabrudra@gmail.com"
+          git add "$dir"/*.tex "$dir"/*.pdf
+          git commit -m "Minutes ${{ steps.convert.outputs.date }} ($(basename "$dir")), from #$ISSUE [skip ci]"
+          git pull --rebase --autostash
+          git push
+          base="https://github.com/${{ github.repository }}/blob/main/$dir"
+          pdf1="$base/$(basename "${f%.tex}").pdf"; pdf2="$base/$(basename "${f%-bydate.tex}")-bytopic.pdf"
+          { echo "Added the minutes of **${{ steps.convert.outputs.date }}** to \`$f\`.";
+            echo; echo "- [Date-wise PDF]($pdf1)"; echo "- [Topic-wise PDF]($pdf2)"; } > /tmp/comment.md
+          gh issue comment "$ISSUE" --body-file /tmp/comment.md
+          gh issue edit "$ISSUE" --remove-label needs-fix || true
+          gh issue close "$ISSUE" --reason completed
