@@ -8,19 +8,7 @@ Open tasks per person, nearest deadline first. Click a task to open its issue.
 
 Actions come from the Worldvolume entries: `@CM to …` in an entry opens one. 🔴 overdue · 🟡 due within 2 days · 🔵 in progress · 🟣 in review · 🟠 changes requested · ⚪ to do · 🟢 done
 
-## Test Student
-
-0 open · 2 done
-
-
-<details><summary>Done</summary>
-
-| Task | Closed |
-|---|---|
-| [write up the test results](https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/5) | 8 Dec |
-| [write the first test function](https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/4) | 8 Dec |
-
-</details>
+No tasks yet. When Arnab assigns one, it appears here, on the Deadlines calendar and in your inbox.
 
 
 ---

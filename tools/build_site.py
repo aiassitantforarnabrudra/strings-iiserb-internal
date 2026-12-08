@@ -141,6 +141,8 @@ def tasks_from(issues):
         labels = {l["name"] for l in i.get("labels", [])}
         if "minutes" in labels or not i["title"].lower().startswith("[task]"):
             continue
+        if i.get("state_reason") == "not_planned":   # withdrawn or test actions
+            continue
         body = i.get("body") or ""
         who = form_field(body, "Assigned to")
         if who.lower().startswith("someone else"):
