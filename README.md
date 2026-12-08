@@ -1,15 +1,18 @@
 # strings@iiserb: internal (tasks and reports)
 
-Private workspace of the strings group at IISER Bhopal. Every task lives here as an **issue**, and every report lives in **`reports/`**.
+Shared workspace of the strings group at IISER Bhopal. Every task lives here as an **issue**, and every report lives in **`reports/`**. Everyone in the group can see all tasks and reports, so you can read each other's notes, summaries and calculations.
 
 ## How it works
 
 | Step | What happens |
 | --- | --- |
-| 1. Task assigned | Arnab assigns a task. PointlessClaude opens an issue here from the **Task** form, assigns it to you, and puts the deadline on the strings@iiserbTasks calendar. You also get an email. |
-| 2. Working on it | Move the issue to **In progress** on the Progresslog board, and post questions or updates as comments. |
-| 3. Report | Submit your report in one of the three ways below. |
-| 4. Done | The issue is closed with a link to your report, and the calendar entry is ticked off. |
+| 1. Task assigned | Arnab assigns a task. PointlessClaude opens an issue from the **Task** form, assigns it to you, puts the deadline on the strings@iiserbTasks calendar, and emails you the link. |
+| 2. Working on it | Add the `in-progress` label, or drag the card to **In progress** on the Progresslog board. Post questions and updates as comments. A reminder arrives 2 days before the due date. |
+| 3. Report | Submit your report in one of the three ways below. The issue gets the `review` label, and Arnab is notified. |
+| 4. Review | Arnab approves it, or asks for changes. **Feedback is private:** the details come to you by email, and the issue only shows `approved` or `changes-requested`. |
+| 5. Done | When approved, the issue is closed, the card moves to **Done**, and the calendar entry is ticked off. |
+
+Only Arnab approves and closes tasks.
 
 ## Submitting a report
 
@@ -31,11 +34,15 @@ Private workspace of the strings group at IISER Bhopal. Every task lives here as
 | `writing` | Drafts, sections, referee reports |
 | `talk` | Journal club, seminar or conference slides |
 | `admin` | Bookings, forms, logistics |
+| `in-progress` | Being worked on |
+| `review` | Report submitted, waiting for Arnab |
+| `changes-requested` | Arnab asked for changes (details by email) |
+| `approved` | Approved by Arnab |
 | `blocked` | Waiting on someone or something |
 
 ## Board
 
-The **Progresslog** project has four columns: **To do → In progress → Review → Done**. Issues move to Review when a report is submitted, and to Done when Arnab closes them.
+The **Progresslog** project has four columns: **To do → In progress → Review → Done**. New issues land in To do, and closed issues move to Done automatically. Drag your own card to In progress and Review as you go. The labels show the same status.
 
 ## Links
 
