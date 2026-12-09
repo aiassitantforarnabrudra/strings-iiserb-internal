@@ -506,7 +506,10 @@ def load_arxiv():
         papers = json.loads(f.read_text(encoding="utf-8")).get("papers", [])
     except (OSError, ValueError):
         papers = []
-    return sorted(papers, key=lambda p: (p.get("added", ""), p.get("id", "")), reverse=True)   # newest first
+    # newest first; on the same day, the most recent nomination first, and papers nominated together
+    # stay in the order the nominator gave them
+    order = sorted(enumerate(papers), key=lambda ip: (ip[1].get("added", ""), ip[1].get("issue") or 0, -ip[0]), reverse=True)
+    return [p for _, p in order]
 
 
 def nice_date(iso_s):
@@ -550,15 +553,15 @@ def build_arxivwatch(papers):
     names = "".join(f'<option>{E(n)}</option>' for n in ARXIV_NAMES)
     box = f"""<div class="card" id="add" style="margin-bottom:26px;scroll-margin-top:130px">
 <h3 style="margin:0 0 4px">Add a paper</h3>
-<p class="muted" style="margin:0 0 14px">Paste the arXiv number or link. The title and authors are filled in from arXiv, with today's date.</p>
+<p class="muted" style="margin:0 0 14px">Paste the arXiv number, or an arXiv or INSPIRE link. The title and authors are filled in from arXiv, with today's date.</p>
 <form id="axform" class="axform">
-<label><span>arXiv number or link</span><input name="paper" required placeholder="2606.27928" autocomplete="off"></label>
+<label><span>arXiv number, or arXiv or INSPIRE link</span><input name="paper" required placeholder="2606.27928" autocomplete="off"></label>
 <label><span>Your name</span><select name="who" required><option value="">Choose…</option>{names}</select></label>
 <label class="wide"><span>Why read it? <span class="muted" style="font-weight:400">(optional)</span></span><input name="why" maxlength="600" placeholder="One line for the group"></label>
 <button class="btn solid" type="submit">Add paper</button>
 </form>
 <p id="axmsg" class="axmsg" role="status" aria-live="polite"></p>
-<p class="muted" style="margin:12px 0 0">Other ways: email <a href="mailto:{SECRETARY}?subject=arXiv%20">the secretary</a> with the subject <code>arXiv 2606.27928</code> and the reason in the body (added the next morning), or use the <a href="{E(ARXIV_FORM)}">form on GitHub</a>.</p>
+<p class="muted" style="margin:12px 0 0">Other ways: email <a href="mailto:{SECRETARY}?subject=arXiv%20">the secretary</a> with <code>arXiv</code> in the subject and the arXiv numbers or INSPIRE links in the body (added the next morning), or use the <a href="{E(ARXIV_FORM)}">form on GitHub</a>.</p>
 </div>"""
     rows = []
     for p in papers:

@@ -6,12 +6,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        Paste the arXiv number or link. The title and authors are filled in automatically. You can add several papers at once (one per line) if the same reason applies to all of them.
+        Paste the arXiv number, or an arXiv or INSPIRE link. The title and authors are filled in automatically. You can add several papers at once (one per line) if the same reason applies to all of them.
   - type: textarea
     id: papers
     attributes:
       label: arXiv paper
-      description: "For example 2606.27928, arXiv:2606.27928, or https://arxiv.org/abs/2606.27928"
+      description: "For example 2606.27928, https://arxiv.org/abs/2606.27928, or https://inspirehep.net/literature/3216790"
       placeholder: "2606.27928"
     validations:
       required: true
