@@ -7,6 +7,7 @@ const REPO = "aiassitantforarnabrudra/strings-iiserb-internal";
 const NAMES = ["Nihit Agarwal", "Prachiti Prasad Athalye", "Biswajit Bhowmick", "Aakash Kumar",
   "Chiranjeeb Mahato", "Arnab Rudra", "Rahul Shaw"];
 const ID = /(\d{4}\.\d{4,5}|[a-z][a-z-]+(?:\.[A-Z]{2})?\/\d{7})(?:v\d+)?/g;
+const INSPIRE = /inspirehep\.net\/(?:api\/)?(?:literature|record)\/(\d+)/g;
 
 export default {
   async fetch(request, env) {
@@ -30,8 +31,11 @@ export async function addPaper(request, env, url) {
   try { data = await request.json(); } catch { return reply({ ok: false, error: "Bad request." }, 400); }
   const who = String(data.who || "");
   if (!NAMES.includes(who)) return reply({ ok: false, error: "Please pick your name." }, 400);
-  const ids = [...new Set([...String(data.paper || "").matchAll(ID)].map((m) => m[1]))].slice(0, 10);
-  if (!ids.length) return reply({ ok: false, error: "I couldn't find an arXiv number. Write it like 2606.27928 or paste the arxiv.org link." }, 400);
+  const text = String(data.paper || "");
+  const inspire = [...new Set([...text.matchAll(INSPIRE)].map((m) => `https://inspirehep.net/literature/${m[1]}`))];
+  const arxiv = [...new Set([...text.replace(INSPIRE, " ").matchAll(ID)].map((m) => m[1]))];
+  const ids = [...arxiv, ...inspire].slice(0, 10);   // INSPIRE links are turned into arXiv numbers by the workflow
+  if (!ids.length) return reply({ ok: false, error: "I couldn't find an arXiv number. Write it like 2606.27928, or paste an arxiv.org or inspirehep.net link." }, 400);
   const why = String(data.why || "").replace(/\s+/g, " ").trim().slice(0, 600);
   const body = `### arXiv paper\n\n${ids.join("\n")}\n\n### Nominated by\n\n${who}\n\n### Why read it?\n\n${why || "_No response_"}\n`;
   const gh = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
@@ -43,7 +47,7 @@ export async function addPaper(request, env, url) {
       "user-agent": "arxivwatch-box",
       "content-type": "application/json",
     },
-    body: JSON.stringify({ title: `[arXivWatch] ${ids.join(", ")} (from the website)`, labels: ["arxivwatch"], body }),
+    body: JSON.stringify({ title: `[arXivWatch] ${ids.map((x) => x.replace("https://inspirehep.net/literature/", "INSPIRE ")).join(", ")} (from the website)`, labels: ["arxivwatch"], body }),
   });
   if (!gh.ok) return reply({ ok: false, error: `GitHub said ${gh.status}. Try again in a minute, or email the secretary.` }, 502);
   const issue = await gh.json();
