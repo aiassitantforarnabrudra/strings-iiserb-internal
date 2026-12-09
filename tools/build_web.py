@@ -168,6 +168,8 @@ PEOPLE = [
     ("Students", [("Aakash Kumar", "", "", ""),
                   ("Rahul Shaw", "rahul21@iiserb.ac.in", "rahulssw", ""),
                   ("Biswajit Bhowmick", "biswajitb22@iiserb.ac.in", "BiswajitBhowmick", ""),
+                  ("Prachiti Prasad Athalye", "prachiti25@iiserb.ac.in", "", ""),
+                  ("Nihit Agarwal", "nihit25@iiserb.ac.in", "", ""),
                   ("Chiranjeeb Mahato", "chiranjeeb24@iiserb.ac.in", "chiranjeebverse", "")]),
 ]
 # When each person joined the group (from Arnab), and any milestone to show after it. Students are listed in joining order.
@@ -175,6 +177,7 @@ JOINED = {"Arnab Rudra": "Sep 2020", "Aakash Kumar": "Aug 2021", "Rahul Shaw": "
           "Biswajit Bhowmick": "Jan 2023", "Prachiti Prasad Athalye": "Aug 2025", "Nihit Agarwal": "Jan 2026",
           "Chiranjeeb Mahato": "Aug 2026"}
 MILESTONE = {"Aakash Kumar": "Thesis defended Dec 2026"}
+NO_ROLE_YET = {"Prachiti Prasad Athalye", "Nihit Agarwal"}  # role not settled yet: show only the join date
 ROLE = {n: r for n, _, _, r in S.MEMBERS}
 
 
@@ -538,6 +541,8 @@ def build_members(tasks, mins, cal, reports, duties, pkgs=()):
             badges = (f'<span class="tag"><b>@</b>{E(key)}</span>' if key else "") + \
                      (f' <span class="chip late">Away until {S.fmt(iso(a["end"]))}</span>' if a else "")
             role = ROLE.get(name) or {"Faculty": "Faculty", "Students": "Student"}.get(group, "Collaborator")
+            if name in NO_ROLE_YET:
+                role = ""
             parts = []
             m = mbyname.get(name)
             if m and m["tex"]:
