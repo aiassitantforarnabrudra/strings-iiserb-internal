@@ -59,7 +59,7 @@ def rel(frm, to):
 def head(page, title, lede):
     banner = rel(page, "site/assets/banner.svg")
     nav = " &nbsp;·&nbsp; ".join(f"<b>{n}</b>" if p == page else f'<a href="{rel(page, p)}">{n}</a>' for n, p in PAGES)
-    out = [f'<img src="{banner}" alt="strings@iiserb internal" width="100%">', "", f"<p align=\"center\">{nav}</p>", "",
+    out = [f'<img src="{banner}" alt="pointless@iiserb" width="100%">', "", f"<p align=\"center\">{nav}</p>", "",
            f"# {title}", ""]
     if lede:
         out += [lede, ""]

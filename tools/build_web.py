@@ -36,16 +36,16 @@ CAL_SRC = {
 
 def page(fname, title, head_html, body_html, script=""):
     nav = "".join(f'<a href="{f}"{" aria-current=\"page\"" if f == fname else ""}>{n}</a>' for n, f in TABS)
-    full = "strings@iiserb internal" if fname == "index.html" else f"{title} · strings@iiserb internal"
+    full = "pointless@iiserb" if fname == "index.html" else f"{title} · pointless@iiserb"
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(full)}</title><meta name="robots" content="noindex, nofollow">
 {FONTS}<link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">strings@iiserb<small>internal</small></a><nav class="tabs" aria-label="Sections">{nav}</nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">pointless@iiserb<small>internal</small></a><nav class="tabs" aria-label="Sections">{nav}</nav></div></header>
 {head_html}
 {body_html}
-<footer><div class="wrap"><span>strings@iiserb · IISER Bhopal · members only</span><span>Updated {dt.datetime.now(S.IST):%d %b %Y, %H:%M} IST · <a href="{GROUP_CHAT}" target="_blank" rel="noopener">💬 Group chat</a> · <a href="{S.PUBLIC_SITE}">Public site</a> · <a href="{S.GH}">Repository</a></span></div></footer>
+<footer><div class="wrap"><span>pointless@iiserb · IISER Bhopal · members only</span><span>Updated {dt.datetime.now(S.IST):%d %b %Y, %H:%M} IST · <a href="{GROUP_CHAT}" target="_blank" rel="noopener">💬 Group chat</a> · <a href="{S.PUBLIC_SITE}">Public site</a> · <a href="{S.GH}">Repository</a></span></div></footer>
 <script>document.querySelector('.tabs [aria-current]')?.scrollIntoView({{inline:'center',block:'nearest'}})</script>
 {script}
 </body></html>
@@ -523,7 +523,7 @@ def authors_short(a, n=6):
 
 def arxiv_files(papers):
     """The whole list as BibTeX (for papers) and plain text (to share)."""
-    bib, txt = [], [f"arXivWatch: papers recommended in the strings@iiserb group ({len(papers)}), newest first", ""]
+    bib, txt = [], [f"arXivWatch: papers recommended in pointless@iiserb ({len(papers)}), newest first", ""]
     for k, p in enumerate(papers, 1):
         year = (p.get("published") or "")[:4]
         note = f"Nominated by {p.get('by', '')} on {nice_date(p.get('added'))}" + (f": {p['why']}" if p.get("why") else "")

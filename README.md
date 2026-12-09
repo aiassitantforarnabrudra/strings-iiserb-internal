@@ -1,4 +1,4 @@
-<img src="site/assets/banner.svg" alt="strings@iiserb internal" width="100%">
+<img src="site/assets/banner.svg" alt="pointless@iiserb" width="100%">
 
 <p align="center"><b>Home</b> &nbsp;·&nbsp; <a href="site/tasks.md">Actions</a> &nbsp;·&nbsp; <a href="site/minutes.md">Worldvolume</a> &nbsp;·&nbsp; <a href="site/calendars.md">Calendars</a> &nbsp;·&nbsp; <a href="site/reports.md">Notes</a> &nbsp;·&nbsp; <a href="site/guide.md">Guide</a></p>
 
@@ -44,4 +44,4 @@ No deadlines in the next two weeks.
 
 ---
 
-<sub>Built automatically from this repository on 09 Dec 2026, 11:07 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
+<sub>Built automatically from this repository on 09 Dec 2026, 11:53 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>

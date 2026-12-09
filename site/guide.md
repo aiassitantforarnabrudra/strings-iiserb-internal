@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" alt="strings@iiserb internal" width="100%">
+<img src="assets/banner.svg" alt="pointless@iiserb" width="100%">
 
 <p align="center"><a href="../README.md">Home</a> &nbsp;·&nbsp; <a href="tasks.md">Actions</a> &nbsp;·&nbsp; <a href="minutes.md">Worldvolume</a> &nbsp;·&nbsp; <a href="calendars.md">Calendars</a> &nbsp;·&nbsp; <a href="reports.md">Notes</a> &nbsp;·&nbsp; <b>Guide</b></p>
 

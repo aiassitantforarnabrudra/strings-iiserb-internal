@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" alt="strings@iiserb internal" width="100%">
+<img src="assets/banner.svg" alt="pointless@iiserb" width="100%">
 
 <p align="center"><a href="../README.md">Home</a> &nbsp;·&nbsp; <a href="tasks.md">Actions</a> &nbsp;·&nbsp; <a href="minutes.md">Worldvolume</a> &nbsp;·&nbsp; <b>Calendars</b> &nbsp;·&nbsp; <a href="reports.md">Notes</a> &nbsp;·&nbsp; <a href="guide.md">Guide</a></p>
 
@@ -35,4 +35,4 @@ If a link asks you to request access, click **Request access**. Arnab approves i
 
 ---
 
-<sub>Built automatically from this repository on 09 Dec 2026, 11:07 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
+<sub>Built automatically from this repository on 09 Dec 2026, 11:53 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
