@@ -445,13 +445,33 @@ def package_card(pk):
             f'{fns}<details class="mtg"><summary>How to load it</summary>{load}</details></div>')
 
 
+# The Pointless packages (from Arnab, 9 Dec 2026): name, subject, developers in Arnab's order.
+POINTLESS = [
+    ("PointlessTensor", "Tensor computations", ["Rahul Shaw", "Biswajit Bhowmick", "Aakash Kumar"]),
+    ("PointlessQMech", "Quantum mechanics", ["Biswajit Bhowmick", "Arnab Rudra", "Rahul Shaw"]),
+    ("PointlessQFT", "Quantum field theory", ["Prachiti Prasad Athalye", "Chiranjeeb Mahato", "Arnab Rudra"]),
+]
+
+
 def build_mathematica(pkgs):
-    head = pagehead("Mathematica packages", "The group's own packages: download, load, and see what each function does. "
-                    "The details come from each package's header and its <code>::usage</code> messages.",
+    head = pagehead("Mathematica: the Pointless packages",
+                    "The group is building towards a complete set of Mathematica packages for computations in theoretical physics, "
+                    "together called the <b>Pointless packages</b>. They are free for group members to use until they are made public.",
                     f'<div class="actions"><a class="btn solid" href="{E(S.GH)}/upload/main/packages">＋ Add a package</a>'
                     f'<a class="btn" href="{E(S.GH)}/blob/main/packages/README.md">How to add one</a></div>')
-    body = (f'<section class="band"><div class="wrap">{"".join(package_card(p) for p in pkgs) or "<div class=\"card\"><p class=\"none\">No packages yet. Use ＋ Add a package above.</p></div>"}'
-            '</div></section>')
+    by_name = {p["name"].lower(): p for p in pkgs}
+    cards = []
+    for name, subject, devs in POINTLESS:
+        pk = by_name.get(name.lower())
+        status = (f'<a class="chip done" href="#{E(pk["slug"])}">Files below</a>' if pk else '<span class="chip">Files not uploaded yet</span>')
+        cards.append(f'<div class="card"><h3 style="margin:0">{E(name)}</h3><p class="muted" style="margin:2px 0 10px">{E(subject)}</p>'
+                     f'<p style="margin:0 0 12px"><span class="muted">Developed by</span><br>{"<br>".join(E(d) for d in devs)}</p>{status}</div>')
+    others = "".join(package_card(p) for p in pkgs)
+    body = (f'<section class="band"><div class="wrap"><h2 class="sec" style="margin-top:0">Current packages</h2>'
+            f'<div class="cols">{"".join(cards)}</div>'
+            + (f'<h2 class="sec" style="margin-top:34px">Downloads and documentation</h2>{others}' if others else
+               '<p class="muted" style="margin-top:18px">Downloads and documentation appear here once a package is uploaded with ＋ Add a package.</p>')
+            + '</div></section>')
     return page("mathematica.html", "Mathematica", head, body)
 
 
