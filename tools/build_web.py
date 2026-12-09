@@ -561,7 +561,7 @@ def build_members(tasks, mins, cal, reports, duties, pkgs=()):
 
 def build_howwework():
     head = pagehead("How we work", "A few things we agree on, so everyone knows what to expect.")
-    body = (f'<section class="band"><div class="wrap"><div class="cols hww">{HWW.cards(False)}</div>'
+    body = (f'<section class="band"><div class="wrap">{HWW.charter()}'
             f'<p class="muted" style="margin-top:22px">{HWW.foot(False)}</p></div></section>')
     return page("how-we-work.html", "How we work", head, body)
 
