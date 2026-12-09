@@ -26,7 +26,7 @@ MEMBERS = [
     ("Rahul Shaw", "rahulssw", "rahul-shaw", "PhD"),
     ("Biswajit Bhowmick", "BiswajitBhowmick", "biswajit-bhowmick", "PhD"),
     ("Prachiti Prasad Athalye", "prachiti-athalye", "prachiti-prasad-athalye", ""),
-    ("Nihit Agarwal", "", "nihit-agarwal", ""),
+    ("Nihit Agarwal", "nihitvacuum", "nihit-agarwal", ""),
     ("Chiranjeeb Mahato", "chiranjeebverse", "chiranjeeb-mahato", "iPhD"),
 ]
 BY_LOGIN = {g.lower(): n for n, g, _, _ in MEMBERS if g}
