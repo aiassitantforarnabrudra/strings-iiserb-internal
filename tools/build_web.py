@@ -22,6 +22,7 @@ TABS = [("Home", "index.html"), ("Calendar", "calendar.html"), ("Notes", "notes.
         ("Mathematica", "mathematica.html"), ("arXivWatch", "arxivwatch.html"), ("Admin", "admin.html"),
         ("How we work", "how-we-work.html"), ("Guide", "guide.html")]
 SECRETARY = "aiassitantforarnabrudra@gmail.com"
+GROUP_CHAT = "https://chat.google.com/room/AAQAitXQEUs"   # Google Chat space "strings@iiserb", created by Arnab (members only)
 CLS = {"🔴": "late", "🟡": "soon", "🔵": "prog", "🟣": "rev", "🟠": "chg", "🟢": "done", "⚪": ""}
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">')
@@ -44,7 +45,7 @@ def page(fname, title, head_html, body_html, script=""):
 <header class="top"><div class="wrap"><a class="brand" href="index.html">strings@iiserb<small>internal</small></a><nav class="tabs" aria-label="Sections">{nav}</nav></div></header>
 {head_html}
 {body_html}
-<footer><div class="wrap"><span>strings@iiserb · IISER Bhopal · members only</span><span>Updated {dt.datetime.now(S.IST):%d %b %Y, %H:%M} IST · <a href="{S.PUBLIC_SITE}">Public site</a> · <a href="{S.GH}">Repository</a></span></div></footer>
+<footer><div class="wrap"><span>strings@iiserb · IISER Bhopal · members only</span><span>Updated {dt.datetime.now(S.IST):%d %b %Y, %H:%M} IST · <a href="{GROUP_CHAT}" target="_blank" rel="noopener">💬 Group chat</a> · <a href="{S.PUBLIC_SITE}">Public site</a> · <a href="{S.GH}">Repository</a></span></div></footer>
 <script>document.querySelector('.tabs [aria-current]')?.scrollIntoView({{inline:'center',block:'nearest'}})</script>
 {script}
 </body></html>
@@ -79,6 +80,7 @@ def build_home(tasks, mins, duties):
              f'<div class="stat vio"><b>{len(review)}</b><span>awaiting approval</span></div>'
              f'<div class="stat"><b>{len(fresh)}</b><span>entries this week</span></div></div>'
              f'<div class="actions"><a class="btn solid" href="{E(S.form_url("minutes.yml"))}">＋ Add a Worldvolume entry</a>'
+             f'<a class="btn" href="{GROUP_CHAT}" target="_blank" rel="noopener">💬 Group chat</a>'
              f'<a class="btn" href="worldvolume.html">Worldvolume</a>'
              f'<a class="btn" href="guide.html">How it works</a></div>')
     head = pagehead("Group dashboard", f"Everything the group is working on, in one place. {S.fmt(S.TODAY)}.", stats)
