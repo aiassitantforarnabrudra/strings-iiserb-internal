@@ -173,3 +173,11 @@ pre.code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 @media(max-width:860px){.hwwgrid{grid-template-columns:1fr;gap:22px}.toc{position:static;border-left:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.toc b{width:100%;margin:0}
 .toc a{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}}
 @media(max-width:600px){.charter .item{grid-template-columns:40px minmax(0,1fr);gap:0 12px}.charter .n{font-size:24px}}
+.axform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px) auto;gap:10px 12px;align-items:end}
+.axform label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
+.axform .wide{grid-column:1/3}
+.axform input,.axform select{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+.axform .btn.solid{min-height:44px;cursor:pointer;background:light-dark(var(--slate),var(--chalk));color:light-dark(var(--chalk),var(--slate));border-color:light-dark(var(--slate),var(--chalk))}
+.axform button:disabled{opacity:.6;cursor:wait}
+.axmsg{margin:10px 0 0;font-size:14px;min-height:1px}.axmsg.ok{color:var(--ok)}.axmsg.err{color:var(--coral)}
+@media(max-width:700px){.axform{grid-template-columns:1fr}.axform .wide{grid-column:auto}}

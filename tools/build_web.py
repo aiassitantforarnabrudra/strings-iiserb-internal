@@ -492,9 +492,10 @@ def build_mathematica(pkgs):
 
 # ---------------------------------------------------------------- arXivWatch
 # Papers members recommend, from data/arxivwatch.json (written by tools/arxivwatch_add.py from the form).
-# EMAIL_NOMINATIONS: show the "email the secretary" route only once the daily run handles those emails.
-EMAIL_NOMINATIONS = False
+# Three ways in: the Add box (worker/index.js, /api/arxivwatch), email to the secretary (daily run), or the GitHub form.
 ARXIV_FORM = f"{S.GH}/issues/new?template=arxivwatch.yml"
+ARXIV_NAMES = ["Nihit Agarwal", "Prachiti Prasad Athalye", "Biswajit Bhowmick", "Aakash Kumar",
+               "Chiranjeeb Mahato", "Arnab Rudra", "Rahul Shaw"]   # sorted by surname; same list in worker/index.js
 
 
 def load_arxiv():
@@ -541,17 +542,22 @@ def arxiv_files(papers):
 
 def build_arxivwatch(papers):
     head = pagehead("arXivWatch", "Papers that group members recommend reading, newest first. Anyone in the group can add one.",
-                    f'<div class="actions"><a class="btn solid" href="{E(ARXIV_FORM)}">＋ Nominate a paper</a>'
-                    f'<a class="btn" href="arxivwatch.bib" download>⬇ Download list (.bib)</a>'
-                    f'<a class="btn" href="arxivwatch.txt" download>⬇ Download list (.txt)</a></div>')
-    steps = [f'Click <a href="{E(ARXIV_FORM)}"><b>＋ Nominate a paper</b></a> (you need to be signed in to GitHub with access to the group\'s repository).',
-             "Paste the <b>arXiv number or link</b>, for example <code>2606.27928</code>. Several papers can go in at once, one per line.",
-             "Pick <b>your name</b>, and add a line on <b>why it's worth reading</b>.",
-             "Submit. The title and authors are filled in from arXiv, and the paper appears here with today's date within a minute or two."]
-    email = (f'<p class="muted" style="margin:10px 0 0">No GitHub access? Email <a href="mailto:{SECRETARY}?subject=arXiv%20">the secretary</a> '
-             'with the subject <code>arXiv 2606.27928</code> and a line on why; it\'s added the next morning.</p>') if EMAIL_NOMINATIONS else ""
-    howto = (f'<div class="card" style="margin-bottom:26px"><h3 style="margin:0 0 8px">How to add a paper</h3>'
-             f'<ol style="margin:0;padding-left:20px">{"".join(f"<li style=\'margin:4px 0\'>{x}</li>" for x in steps)}</ol>{email}</div>')
+                    '<div class="actions"><a class="btn solid" href="#add">＋ Add a paper</a>'
+                    '<a class="btn" href="arxivwatch.bib" download>⬇ Download list (.bib)</a>'
+                    '<a class="btn" href="arxivwatch.txt" download>⬇ Download list (.txt)</a></div>')
+    names = "".join(f'<option>{E(n)}</option>' for n in ARXIV_NAMES)
+    box = f"""<div class="card" id="add" style="margin-bottom:26px;scroll-margin-top:130px">
+<h3 style="margin:0 0 4px">Add a paper</h3>
+<p class="muted" style="margin:0 0 14px">Paste the arXiv number or link. The title and authors are filled in from arXiv, with today's date.</p>
+<form id="axform" class="axform">
+<label><span>arXiv number or link</span><input name="paper" required placeholder="2606.27928" autocomplete="off"></label>
+<label><span>Your name</span><select name="who" required><option value="">Choose…</option>{names}</select></label>
+<label class="wide"><span>Why read it? <span class="muted" style="font-weight:400">(optional)</span></span><input name="why" maxlength="600" placeholder="One line for the group"></label>
+<button class="btn solid" type="submit">Add paper</button>
+</form>
+<p id="axmsg" class="axmsg" role="status" aria-live="polite"></p>
+<p class="muted" style="margin:12px 0 0">Other ways: email <a href="mailto:{SECRETARY}?subject=arXiv%20">the secretary</a> with the subject <code>arXiv 2606.27928</code> and the reason in the body (added the next morning), or use the <a href="{E(ARXIV_FORM)}">form on GitHub</a>.</p>
+</div>"""
     rows = []
     for p in papers:
         aid = E(p["id"])
@@ -563,10 +569,33 @@ def build_arxivwatch(papers):
                     f'<p class="muted" style="margin:4px 0 0">{E(authors_short(p.get("authors", [])))}</p>'
                     f'<p class="muted" style="margin:2px 0 0">arXiv:{aid}{(" · " + E(p["category"])) if p.get("category") else ""}'
                     f' · <a href="https://arxiv.org/pdf/{aid}">PDF</a></p>{why}</div>')
-    listing = "".join(rows) or '<div class="card"><p class="none">No papers yet. Be the first: use ＋ Nominate a paper above.</p></div>'
+    listing = "".join(rows) or '<div class="card"><p class="none">No papers yet. Be the first: use the Add box above.</p></div>'
     count = f'<h2 class="sec" style="margin-top:0">The list <span class="muted" style="font-size:15px;font-weight:400">· {len(papers)} paper{"s" if len(papers) != 1 else ""}</span></h2>'
-    body = f'<section class="band"><div class="wrap">{howto}{count}{listing}</div></section>'
-    return page("arxivwatch.html", "arXivWatch", head, body)
+    script = """<script>
+(function(){
+  var f=document.getElementById('axform'), m=document.getElementById('axmsg'), KEY='axwho';
+  try{var saved=localStorage.getItem(KEY); if(saved) f.who.value=saved;}catch(e){}
+  function say(t,cls){m.textContent=t; m.className='axmsg '+(cls||'');}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var b=f.querySelector('button'); b.disabled=true; say('Adding…');
+    try{localStorage.setItem(KEY,f.who.value);}catch(e){}
+    fetch('/api/arxivwatch',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({paper:f.paper.value,who:f.who.value,why:f.why.value})})
+    .then(function(r){return r.json().catch(function(){return {ok:false,error:'The Add box is not switched on yet.'};});})
+    .then(function(d){
+      if(d.ok){ say('Added '+d.ids.map(function(i){return 'arXiv:'+i;}).join(', ')+'. It will appear in the list in a minute or two (refresh the page).','ok');
+        f.paper.value=''; f.why.value=''; }
+      else if(d.error==='not-set-up'){ say('The Add box is not switched on yet. Please email the secretary or use the form on GitHub for now.','err'); }
+      else { say(d.error||'Something went wrong. Please email the secretary instead.','err'); }
+    })
+    .catch(function(){ say('Could not reach the site. Please try again, or email the secretary.','err'); })
+    .finally(function(){ b.disabled=false; });
+  });
+})();
+</script>"""
+    body = f'<section class="band"><div class="wrap">{box}{count}{listing}</div></section>'
+    return page("arxivwatch.html", "arXivWatch", head, body, script)
 
 
 # ---------------------------------------------------------------- minutes on the Members page

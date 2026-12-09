@@ -4,9 +4,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">strings@iiserb<small>internal</small></a><nav class="tabs" aria-label="Sections"><a href="index.html">Home</a><a href="calendar.html">Calendar</a><a href="notes.html">Notes</a><a href="members.html">Members</a><a href="worldvolume.html">Worldvolume</a><a href="mathematica.html">Mathematica</a><a href="arxivwatch.html" aria-current="page">arXivWatch</a><a href="admin.html">Admin</a><a href="how-we-work.html">How we work</a><a href="guide.html">Guide</a></nav></div></header>
-<section class="pagehead"><div class="wrap"><h1>arXivWatch</h1><p>Papers that group members recommend reading, newest first. Anyone in the group can add one.</p><div class="actions"><a class="btn solid" href="https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/new?template=arxivwatch.yml">＋ Nominate a paper</a><a class="btn" href="arxivwatch.bib" download>⬇ Download list (.bib)</a><a class="btn" href="arxivwatch.txt" download>⬇ Download list (.txt)</a></div></div></section>
-<section class="band"><div class="wrap"><div class="card" style="margin-bottom:26px"><h3 style="margin:0 0 8px">How to add a paper</h3><ol style="margin:0;padding-left:20px"><li style='margin:4px 0'>Click <a href="https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/new?template=arxivwatch.yml"><b>＋ Nominate a paper</b></a> (you need to be signed in to GitHub with access to the group's repository).</li><li style='margin:4px 0'>Paste the <b>arXiv number or link</b>, for example <code>2606.27928</code>. Several papers can go in at once, one per line.</li><li style='margin:4px 0'>Pick <b>your name</b>, and add a line on <b>why it's worth reading</b>.</li><li style='margin:4px 0'>Submit. The title and authors are filled in from arXiv, and the paper appears here with today's date within a minute or two.</li></ol></div><h2 class="sec" style="margin-top:0">The list <span class="muted" style="font-size:15px;font-weight:400">· 0 papers</span></h2><div class="card"><p class="none">No papers yet. Be the first: use ＋ Nominate a paper above.</p></div></div></section>
-<footer><div class="wrap"><span>strings@iiserb · IISER Bhopal · members only</span><span>Updated 09 Dec 2026, 11:07 IST · <a href="https://aiassitantforarnabrudra.github.io/strings-iiserb">Public site</a> · <a href="https://github.com/aiassitantforarnabrudra/strings-iiserb-internal">Repository</a></span></div></footer>
+<section class="pagehead"><div class="wrap"><h1>arXivWatch</h1><p>Papers that group members recommend reading, newest first. Anyone in the group can add one.</p><div class="actions"><a class="btn solid" href="#add">＋ Add a paper</a><a class="btn" href="arxivwatch.bib" download>⬇ Download list (.bib)</a><a class="btn" href="arxivwatch.txt" download>⬇ Download list (.txt)</a></div></div></section>
+<section class="band"><div class="wrap"><div class="card" id="add" style="margin-bottom:26px;scroll-margin-top:130px">
+<h3 style="margin:0 0 4px">Add a paper</h3>
+<p class="muted" style="margin:0 0 14px">Paste the arXiv number or link. The title and authors are filled in from arXiv, with today's date.</p>
+<form id="axform" class="axform">
+<label><span>arXiv number or link</span><input name="paper" required placeholder="2606.27928" autocomplete="off"></label>
+<label><span>Your name</span><select name="who" required><option value="">Choose…</option><option>Nihit Agarwal</option><option>Prachiti Prasad Athalye</option><option>Biswajit Bhowmick</option><option>Aakash Kumar</option><option>Chiranjeeb Mahato</option><option>Arnab Rudra</option><option>Rahul Shaw</option></select></label>
+<label class="wide"><span>Why read it? <span class="muted" style="font-weight:400">(optional)</span></span><input name="why" maxlength="600" placeholder="One line for the group"></label>
+<button class="btn solid" type="submit">Add paper</button>
+</form>
+<p id="axmsg" class="axmsg" role="status" aria-live="polite"></p>
+<p class="muted" style="margin:12px 0 0">Other ways: email <a href="mailto:aiassitantforarnabrudra@gmail.com?subject=arXiv%20">the secretary</a> with the subject <code>arXiv 2606.27928</code> and the reason in the body (added the next morning), or use the <a href="https://github.com/aiassitantforarnabrudra/strings-iiserb-internal/issues/new?template=arxivwatch.yml">form on GitHub</a>.</p>
+</div><h2 class="sec" style="margin-top:0">The list <span class="muted" style="font-size:15px;font-weight:400">· 0 papers</span></h2><div class="card"><p class="none">No papers yet. Be the first: use the Add box above.</p></div></div></section>
+<footer><div class="wrap"><span>strings@iiserb · IISER Bhopal · members only</span><span>Updated 09 Dec 2026, 11:16 IST · <a href="https://aiassitantforarnabrudra.github.io/strings-iiserb">Public site</a> · <a href="https://github.com/aiassitantforarnabrudra/strings-iiserb-internal">Repository</a></span></div></footer>
 <script>document.querySelector('.tabs [aria-current]')?.scrollIntoView({inline:'center',block:'nearest'})</script>
-
+<script>
+(function(){
+  var f=document.getElementById('axform'), m=document.getElementById('axmsg'), KEY='axwho';
+  try{var saved=localStorage.getItem(KEY); if(saved) f.who.value=saved;}catch(e){}
+  function say(t,cls){m.textContent=t; m.className='axmsg '+(cls||'');}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var b=f.querySelector('button'); b.disabled=true; say('Adding…');
+    try{localStorage.setItem(KEY,f.who.value);}catch(e){}
+    fetch('/api/arxivwatch',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({paper:f.paper.value,who:f.who.value,why:f.why.value})})
+    .then(function(r){return r.json().catch(function(){return {ok:false,error:'The Add box is not switched on yet.'};});})
+    .then(function(d){
+      if(d.ok){ say('Added '+d.ids.map(function(i){return 'arXiv:'+i;}).join(', ')+'. It will appear in the list in a minute or two (refresh the page).','ok');
+        f.paper.value=''; f.why.value=''; }
+      else if(d.error==='not-set-up'){ say('The Add box is not switched on yet. Please email the secretary or use the form on GitHub for now.','err'); }
+      else { say(d.error||'Something went wrong. Please email the secretary instead.','err'); }
+    })
+    .catch(function(){ say('Could not reach the site. Please try again, or email the secretary.','err'); })
+    .finally(function(){ b.disabled=false; });
+  });
+})();
+</script>
 </body></html>
