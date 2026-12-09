@@ -454,6 +454,7 @@ POINTLESS = [
     ("PointlessTensor", "Tensor computations", ["Rahul Shaw", "Biswajit Bhowmick", "Aakash Kumar"], ""),
     ("PointlessQMech", "Quantum mechanics", ["Biswajit Bhowmick", "Arnab Rudra", "Rahul Shaw"], ""),
     ("PointlessQFT", "Quantum field theory", ["Prachiti Prasad Athalye", "Chiranjeeb Mahato", "Arnab Rudra"], ""),
+    ("PointlessSFT", "String field theory", ["Arnab Rudra", "Biswajit Bhowmick", "Rahul Shaw"], ""),
 ]
 
 
