@@ -24,8 +24,8 @@ MEMBERS = [
     # name, github, folder slug, role
     ("Rahul Shaw", "rahulssw", "rahul-shaw", "PhD"),
     ("Biswajit Bhowmick", "BiswajitBhowmick", "biswajit-bhowmick", "PhD"),
-    ("Aakash Kumar", "", "aakash-kumar", "PhD"),
-    ("Chiranjeeb Mahato", "chiranjeebverse", "chiranjeeb-mahato", "Student"),
+    ("Aakash Kumar", "", "aakash-kumar", "iPhD"),
+    ("Chiranjeeb Mahato", "chiranjeebverse", "chiranjeeb-mahato", "iPhD"),
 ]
 BY_LOGIN = {g.lower(): n for n, g, _, _ in MEMBERS if g}
 TASKS = []
