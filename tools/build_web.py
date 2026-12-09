@@ -565,7 +565,7 @@ def build_members(tasks, mins, cal, reports, duties, pkgs=()):
                          f'<span class="muted">{" · ".join(E(x) for x in [role, ("Joined " + JOINED[name]) if name in JOINED else "", MILESTONE.get(name, "")] if x)}</span></div><div class="topics" style="margin:0">{badges}</div></div>'
                          f'<p class="contact">{" · ".join(contact) or "<span class=muted>No contact details yet.</span>"}</p>{contrib}</div>')
         sections.append(f'<h2 class="sec" style="margin-top:10px">{E(group)}</h2>{"".join(cards)}')
-    body = f'<section class="band"><div class="wrap">{"".join(sections)}<h2 class="sec" style="margin-top:10px">Former members</h2><p class="muted">Former members are listed on the <a href="{S.PUBLIC_SITE}/people.html">public website</a>.</p></div></section>'
+    body = f'<section class="band"><div class="wrap">{"".join(sections)}</div></section>'
     return page("members.html", "Members", head, body, KATEX)
 
 

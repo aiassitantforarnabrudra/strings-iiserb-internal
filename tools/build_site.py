@@ -329,11 +329,11 @@ def page_minutes(mins):
 def page_calendars():
     P = "site/calendars.md"
     L = head(P, "Calendars", "Three shared Google Calendars. Add them to your own calendar once and they stay up to date. "
-             f"To see all three in one place, open [Members on the public site]({PUBLIC_SITE}/group.html).")
+             f"To see all three in one place, open the [Calendar tab of the internal website]({INTERNAL_SITE}/web/calendar.html).")
     for name, cal, desc, cid, anchor in CALENDARS:
         L += [f'<a id="{anchor}"></a>', "", f"## {name}", "", f"`{cal}`. {desc}", "",
               f"[**Add to my Google Calendar**](https://calendar.google.com/calendar/u/0?cid={cid}) &nbsp;·&nbsp; "
-              f"[View]({PUBLIC_SITE}/group.html#{anchor})", ""]
+              f"[View]({INTERNAL_SITE}/web/calendar.html#{anchor})", ""]
     L += ["If a link asks you to request access, click **Request access**. Arnab approves it.", ""]
     return P, L + foot(P)
 
