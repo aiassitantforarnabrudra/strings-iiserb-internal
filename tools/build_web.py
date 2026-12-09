@@ -446,7 +446,7 @@ def package_card(pk):
 
 
 # The Pointless packages (from Arnab, 9 Dec 2026): name, subject, developers.
-# Names are always shown alphabetically by surname (Arnab's rule), whatever order they're listed in here.
+# Packages are shown alphabetically by name, and names alphabetically by surname (Arnab's rules), whatever order they're listed in here.
 # A fourth field, the arXiv id, marks a package that's already published (so it's public).
 POINTLESS = [
     ("PointlessSmash", "Massive spinor helicity (SMaSH: Simplify Massive Spinor Helicity)",
@@ -470,7 +470,7 @@ def build_mathematica(pkgs):
                     f'<a class="btn" href="{E(S.GH)}/blob/main/packages/README.md">How to add one</a></div>')
     by_name = {p["name"].lower(): p for p in pkgs}
     cards = []
-    for name, subject, devs, arxiv in POINTLESS:
+    for name, subject, devs, arxiv in sorted(POINTLESS, key=lambda x: x[0].lower()):  # packages alphabetical too
         pk = by_name.get(name.lower())
         status = (f'<a class="chip done" href="#{E(pk["slug"])}">Files below</a>' if pk else '<span class="chip">Files not uploaded yet</span>')
         if arxiv:
@@ -478,7 +478,7 @@ def build_mathematica(pkgs):
                       (status if pk else ""))
         cards.append(f'<div class="card"><h3 style="margin:0">{E(name)}</h3><p class="muted" style="margin:2px 0 10px">{E(subject)}</p>'
                      f'<p style="margin:0 0 12px"><span class="muted">Developed by</span><br>{"<br>".join(E(d) for d in by_surname(devs))}</p>{status}</div>')
-    others = "".join(package_card(p) for p in pkgs)
+    others = "".join(package_card(p) for p in sorted(pkgs, key=lambda p: p["name"].lower()))
     body = (f'<section class="band"><div class="wrap"><h2 class="sec" style="margin-top:0">Current packages</h2>'
             f'<div class="cols">{"".join(cards)}</div>'
             + (f'<h2 class="sec" style="margin-top:34px">Downloads and documentation</h2>{others}' if others else
