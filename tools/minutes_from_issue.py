@@ -59,7 +59,7 @@ def norm_date(s):
             return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
         except ValueError:
             pass
-    fail(f"I couldn't read the meeting date '{s}'. Please write it like 30 Oct 2026.")
+    fail(f"I couldn't read the date '{s}'. Please write it like 30 Oct 2026.")
 
 
 # ---------------------------------------------------------------- text → LaTeX
@@ -224,13 +224,16 @@ def main():
     if not skey:
         fail(f"{tex_path.name} has no \\person line for the student.")
 
-    date = norm_date(f.get("meeting date", ""))
+    date = norm_date(f.get("date", "") or f.get("meeting date", ""))
+    kind = "update" if "update" in f.get("type", "").lower() else "meeting"   # "Meeting with Arnab" / "Progress update"
     who = f.get("written by", "The student").lower()
     author = {"the student": skey, "the student and arnab": f"{skey},AR", "arnab": "AR"}.get(who, skey)
     cancelled = "[x]" in f.get("cancelled?", "").lower()
     lines = f.get("points", "").split("\n")
 
-    if author != "AR" and re.search(r"\\begin\{meeting\}\{\s*" + re.escape(date) + r"\s*\}", tex) or \
+    if kind == "update" and cancelled:
+        fail("Only meetings can be cancelled. Untick 'Cancelled', or choose 'Meeting with Arnab'.")
+    if kind == "meeting" and author != "AR" and re.search(r"\\begin\{meeting\}\{\s*" + re.escape(date) + r"\s*\}", tex) or \
        re.search(r"\\cancelled\{\s*" + re.escape(date) + r"\s*\}", tex):
         fail(f"{tex_path.name} already has a meeting on {date}. Edit that block in the file instead, or check the date.")
 
@@ -261,14 +264,14 @@ def main():
             fail("Unknown person key: @" + ", @".join(stray) + ". Known keys: " +
                  ", ".join(f"@{k} ({n})" for k, n in persons) + ".")
         points.sort(key=topic_order)  # the package wants points in topic order
-        block.append(f"\\begin{{meeting}}{{{date}}}[{author}]")
+        block.append(f"\\begin{{{kind}}}{{{date}}}[{author}]")
         for tags, title, text, subs in points:
             head = f"\\pt{{{tags}}}" if tags else f"\\pt*{{{title}}}"
             item = f"  {head} {text}"
             if subs:
                 item += "\n  \\begin{itemize}\n" + "".join(f"    \\item {s}\n" for s in subs) + "  \\end{itemize}"
             block.append(item)
-        block.append("\\end{meeting}")
+        block.append(f"\\end{{{kind}}}")
         npoints = len(points)
 
     stamp = f"% added from the Minutes form on {dt.date.today():%d %b %Y}"
@@ -278,10 +281,10 @@ def main():
         fail(f"{tex_path.name} has no \\end{{document}}.")
     tex = tex[:idx].rstrip("\n") + "\n" + insert + "\n" + tex[idx:]
     tex_path.write_text(tex, encoding="utf-8")
-    plan = {"file": str(tex_path.relative_to(ROOT)), "date": date, "points": npoints, "cancelled": cancelled,
+    plan = {"file": str(tex_path.relative_to(ROOT)), "date": date, "kind": kind, "points": npoints, "cancelled": cancelled,
             "student": student, "people": keys, "author": author, "actions": ACTIONS, "refs": REFS}
     pathlib.Path(os.environ.get("PLAN", "/tmp/minutes_plan.json")).write_text(json.dumps(plan, indent=1))
-    print(json.dumps({k: plan[k] for k in ("file", "date", "points", "cancelled")}))
+    print(json.dumps({k: plan[k] for k in ("file", "date", "kind", "points", "cancelled")}))
 
 
 if __name__ == "__main__":

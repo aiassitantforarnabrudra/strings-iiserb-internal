@@ -117,7 +117,7 @@ def action_row(t):
 def build_worldvolume(tasks, mins):
     legend = " ".join(f'<span class="chip {c}">{l}</span>' for c, l in
                       [("late", "Overdue"), ("soon", "Due soon"), ("rev", "Awaiting approval"), ("chg", "Changes requested"), ("done", "Done")])
-    head = pagehead("Worldvolume", "Each student's record of meetings with Arnab: the minutes, and every action that came out of them. "
+    head = pagehead("Worldvolume", "Each student's record of meetings with Arnab and progress updates in between, filed by topic, and every action that came out of them. "
                     "Actions open with @KEY in an entry, close with Done #N, and finish when Arnab approves.",
                     f'<div class="actions"><a class="btn solid" href="{E(S.form_url("minutes.yml"))}">＋ Add an entry</a>'
                     f'<a class="btn" href="guide.html">How it works</a></div>')
@@ -632,19 +632,19 @@ def tex_html(t):
 
 
 def meetings_of(m):
-    """[(date, author, cancelled_reason or None, [(topics, html)])] in file order."""
+    """[(date, author, cancelled_reason or None, [(topics, html)], "meeting" or "update")] in file order."""
     body = re.sub(r"(?m)(?<!\\)%.*$", "", m["tex"].read_text(encoding="utf-8", errors="replace"))
     out = []
-    for g in re.finditer(r"\\begin\{meeting\}\{([^}]*)\}(?:\[([^\]]*)\])?(.*?)\\end\{meeting\}|\\cancelled\{([^}]*)\}(?:\[([^\]]*)\])?", body, re.S):
-        if g.group(4):
-            out.append((g.group(4), "", g.group(5) or "", []))
+    for g in re.finditer(r"\\begin\{(meeting|update)\}\{([^}]*)\}(?:\[([^\]]*)\])?(.*?)\\end\{\1\}|\\cancelled\{([^}]*)\}(?:\[([^\]]*)\])?", body, re.S):
+        if g.group(5):
+            out.append((g.group(5), "", g.group(6) or "", [], "meeting"))
             continue
         pts = []
-        for pt in re.split(r"\\pt\*?(?=\s*\{)", g.group(3))[1:]:
+        for pt in re.split(r"\\pt\*?(?=\s*\{)", g.group(4))[1:]:
             mm = re.match(r"\s*\{([^}]*)\}(.*)", pt, re.S)
             if mm:
                 pts.append(([x.strip() for x in mm.group(1).split(",")], tex_html(mm.group(2))))
-        out.append((g.group(1), g.group(2) or "", None, pts))
+        out.append((g.group(2), g.group(3) or "", None, pts, g.group(1)))
     return out
 
 
@@ -654,13 +654,13 @@ def minutes_block(m):
     if not ms:
         return ""
     items = []
-    for i, (date, by, canc, pts) in enumerate(reversed(ms)):
+    for i, (date, by, canc, pts, kind) in enumerate(reversed(ms)):
         if canc is not None:
             items.append(f'<div class="mtg cancel"><span class="d">{E(date)}</span> <span class="muted">cancelled{(": " + E(canc)) if canc else ""}</span></div>')
             continue
         lis = "".join(f'<li><span class="tps">{"".join(f"<span class=tp title=\"{E(S.strip_tex(names.get(t, t)))}\">{E(t)}</span>" for t in ts)}</span><span class="tx">{h}</span></li>' for ts, h in pts)
-        items.append(f'<details class="mtg"{" open" if i == 0 else ""}><summary><span class="d">{E(date)}</span> '
-                     f'<span class="muted">{len(pts)} points{" · written by " + E(by) if by else ""}</span></summary><ul class="pts">{lis}</ul></details>')
+        items.append(f'<details class="mtg"{" open" if i == 0 else ""}><summary><span class="d">{E(date)} · {"Update" if kind == "update" else "Meeting"}</span> '
+                     f'<span class="muted">· {len(pts)} point{"s" if len(pts) != 1 else ""}{" · written by " + E(by) if by else ""}</span></summary><ul class="pts">{lis}</ul></details>')
     legend = " ".join(f'<span class="tag"><b>{E(t)}</b>{E(S.strip_tex(n))}</span>' for t, n in m["topics"])
     return f'<h3 class="subh">Minutes</h3><div class="topics" style="margin:0 0 8px">{legend}</div>{"".join(items)}'
 

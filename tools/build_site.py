@@ -191,14 +191,15 @@ def minutes_info():
             continue
         tex = texs[0].read_text(encoding="utf-8", errors="replace")
         body = re.sub(r"(?m)^\s*%.*$", "", tex)
-        meetings = list(re.finditer(r"\\begin\{meeting\}\{([^}]*)\}(?:\[[^\]]*\])?(.*?)\\end\{meeting\}", body, re.S))
+        entries = list(re.finditer(r"\\begin\{(meeting|update)\}\{([^}]*)\}(?:\[[^\]]*\])?(.*?)\\end\{\1\}", body, re.S))
+        meetings = [e for e in entries if e.group(1) == "meeting"]
         cancelled = re.findall(r"\\cancelled\{([^}]*)\}", body)
-        dates = [parse_date(m.group(1)) for m in meetings]
-        last = meetings[-1] if meetings else None
+        dates = [parse_date(m.group(2)) for m in entries]
+        last = entries[-1] if entries else None
         people = dict(re.findall(r"\\person\{\s*(\w+)\s*\}\{([^}]*)\}", body))
         actions, keyres = [], []
         if last:
-            for pt in re.split(r"\\pt\*?", last.group(2))[1:]:
+            for pt in re.split(r"\\pt\*?", last.group(3))[1:]:
                 t = re.sub(r"^\{[^}]*\}", "", pt.strip())
                 for k, a in re.findall(r"\\at\{(\w+)\}\s*to\s+(.*?)(?=\\at\{|\\pt|$)", t, re.S):
                     who = people.get(k, k).split()[0]
@@ -207,8 +208,10 @@ def minutes_info():
                     keyres.append(strip_tex(k) or "Key result")
         topics = re.findall(r"\\topic\{\s*(T\d+)\s*\}\{([^}]*)\}", body)
         stem = texs[0].name[:-len("-bydate.tex")]
-        out.append(dict(name=name, slug=slug, tex=texs[0], stem=stem, n=len(meetings), cancelled=len(cancelled),
-                        last=dates[-1] if dates else None, last_raw=last.group(1) if last else "",
+        out.append(dict(name=name, slug=slug, tex=texs[0], stem=stem, n=len(entries), n_meet=len(meetings),
+                        n_upd=len(entries) - len(meetings), cancelled=len(cancelled),
+                        last=dates[-1] if dates else None, last_raw=last.group(2) if last else "",
+                        last_kind=last.group(1) if last else "",
                         actions=actions, keyres=keyres, topics=topics))
     return out
 
@@ -263,7 +266,7 @@ def page_home(tasks, mins, reports):
         L += [f"| {t['st'][0]} | [{md(t['title'])}]({t['url']}) | {md(t['who'])} | {fmt(t['due'])} |" for t in soon]
     else:
         L += ["No deadlines in the next two weeks."]
-    L += ["", "## Latest Worldvolume entries", "", "| Student | Last meeting | Meetings | Open actions | |", "|---|---|---|---|---|"]
+    L += ["", "## Latest Worldvolume entries", "", "| Student | Last entry | Entries | Open actions | |", "|---|---|---|---|---|"]
     for m in mins:
         if not m["tex"]:
             continue
@@ -304,7 +307,7 @@ def page_tasks(tasks):
 
 def page_minutes(mins):
     P = "site/minutes.md"
-    L = head(P, "Worldvolume", "Each student's record of meetings with Arnab: date-wise and topic-wise PDFs, and a button to add the next entry (it fills in your open actions).")
+    L = head(P, "Worldvolume", "Each student's record of meetings with Arnab and progress updates in between: date-wise and topic-wise PDFs, and a button to add the next entry (it fills in your open actions).")
     for m in mins:
         L += [f"## {m['name']}", ""]
         if not m["tex"]:
@@ -315,12 +318,12 @@ def page_minutes(mins):
         L += [f"[**Date-wise PDF**]({base}-bydate.pdf) &nbsp;·&nbsp; [**Topic-wise PDF**]({base}-bytopic.pdf) &nbsp;·&nbsp; "
               f"[Source]({base}-bydate.tex) &nbsp;·&nbsp; [**＋ Add entry**]({add})", ""]
         age = f", {(TODAY - m['last']).days} days ago" if m.get("last") else ""
-        L += [f"**{m['n']}** meetings" + (f" ({m['cancelled']} cancelled)" if m["cancelled"] else "") +
+        L += [f"**{m['n']}** entries ({m['n_meet']} meetings, {m['n_upd']} updates)" + (f", {m['cancelled']} cancelled" if m["cancelled"] else "") +
               f" · last on **{m['last_raw'] or '–'}**{age}", ""]
         if m["topics"]:
             L += ["Topics: " + " · ".join(f"`{t}` {strip_tex(n)}" for t, n in m["topics"]), ""]
         if m["keyres"]:
-            L += ["Key results in the last meeting: " + "; ".join(m["keyres"]), ""]
+            L += ["Key results in the last entry: " + "; ".join(m["keyres"]), ""]
         if m["actions"]:
             L += [f"**Actions from {m['last_raw']}:**", ""] + [f"- [ ] {md(a)}" for a in m["actions"]] + [""]
     return P, L + foot(P)
