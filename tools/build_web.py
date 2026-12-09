@@ -164,8 +164,8 @@ def build_worldvolume(tasks, mins):
 # ---------------------------------------------------------------- people
 # Current members for the Members page. Students' keys come from their Worldvolume file.
 PEOPLE = [
-    ("Faculty", [("Arnab Rudra", "rudra@iiserb.ac.in", "", "https://sites.google.com/iiserb.ac.in/rudra/home")]),
-    ("Students", [("Aakash Kumar", "", "", ""),
+    ("Current members", [("Arnab Rudra", "rudra@iiserb.ac.in", "", "https://sites.google.com/iiserb.ac.in/rudra/home"),
+                  ("Aakash Kumar", "", "", ""),
                   ("Rahul Shaw", "rahul21@iiserb.ac.in", "rahulssw", ""),
                   ("Biswajit Bhowmick", "biswajitb22@iiserb.ac.in", "BiswajitBhowmick", ""),
                   ("Prachiti Prasad Athalye", "prachiti25@iiserb.ac.in", "", ""),
@@ -540,7 +540,7 @@ def build_members(tasks, mins, cal, reports, duties, pkgs=()):
                 contact.append(f'<a href="{E(web)}">Homepage</a>')
             badges = (f'<span class="tag"><b>@</b>{E(key)}</span>' if key else "") + \
                      (f' <span class="chip late">Away until {S.fmt(iso(a["end"]))}</span>' if a else "")
-            role = ROLE.get(name) or {"Faculty": "Faculty", "Students": "Student"}.get(group, "Collaborator")
+            role = "Faculty" if name == "Arnab Rudra" else (ROLE.get(name) or "")
             if name in NO_ROLE_YET:
                 role = ""
             parts = []
@@ -565,7 +565,7 @@ def build_members(tasks, mins, cal, reports, duties, pkgs=()):
                          f'<span class="muted">{" · ".join(E(x) for x in [role, ("Joined " + JOINED[name]) if name in JOINED else "", MILESTONE.get(name, "")] if x)}</span></div><div class="topics" style="margin:0">{badges}</div></div>'
                          f'<p class="contact">{" · ".join(contact) or "<span class=muted>No contact details yet.</span>"}</p>{contrib}</div>')
         sections.append(f'<h2 class="sec" style="margin-top:10px">{E(group)}</h2>{"".join(cards)}')
-    body = f'<section class="band"><div class="wrap">{"".join(sections)}<p class="muted">Past members are listed on the <a href="{S.PUBLIC_SITE}/people.html">public website</a>.</p></div></section>'
+    body = f'<section class="band"><div class="wrap">{"".join(sections)}<h2 class="sec" style="margin-top:10px">Former members</h2><p class="muted">Former members are listed on the <a href="{S.PUBLIC_SITE}/people.html">public website</a>.</p></div></section>'
     return page("members.html", "Members", head, body, KATEX)
 
 

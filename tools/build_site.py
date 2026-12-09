@@ -21,10 +21,12 @@ TODAY = dt.datetime.now(IST).date()
 
 # Everyone the site knows about. Add new students here (and to the Worldvolume form).
 MEMBERS = [
-    # name, github, folder slug, role
+    # name, github, folder slug, role (in joining order)
+    ("Aakash Kumar", "", "aakash-kumar", "iPhD"),
     ("Rahul Shaw", "rahulssw", "rahul-shaw", "PhD"),
     ("Biswajit Bhowmick", "BiswajitBhowmick", "biswajit-bhowmick", "PhD"),
-    ("Aakash Kumar", "", "aakash-kumar", "iPhD"),
+    ("Prachiti Prasad Athalye", "", "prachiti-prasad-athalye", ""),
+    ("Nihit Agarwal", "", "nihit-agarwal", ""),
     ("Chiranjeeb Mahato", "chiranjeebverse", "chiranjeeb-mahato", "iPhD"),
 ]
 BY_LOGIN = {g.lower(): n for n, g, _, _ in MEMBERS if g}

@@ -30,9 +30,11 @@ No deadlines in the next two weeks.
 
 | Student | Last meeting | Meetings | Open actions | |
 |---|---|---|---|---|
+| Aakash Kumar | – | 0 | 0 | [PDF](minutes/aakash-kumar/AakashArnab-bydate.pdf) |
 | Rahul Shaw | – | 0 | 0 | [PDF](minutes/rahul-shaw/RahulArnab-bydate.pdf) |
 | Biswajit Bhowmick | – | 0 | 0 | [PDF](minutes/biswajit-bhowmick/BiswajitArnab-bydate.pdf) |
-| Aakash Kumar | – | 0 | 0 | [PDF](minutes/aakash-kumar/AakashArnab-bydate.pdf) |
+| Prachiti Prasad Athalye | – | 0 | 0 | [PDF](minutes/prachiti-prasad-athalye/PrachitiArnab-bydate.pdf) |
+| Nihit Agarwal | – | 0 | 0 | [PDF](minutes/nihit-agarwal/NihitArnab-bydate.pdf) |
 | Chiranjeeb Mahato | – | 0 | 0 | [PDF](minutes/chiranjeeb-mahato/ChiranjeebArnab-bydate.pdf) |
 
 ## Calendars
@@ -42,4 +44,4 @@ No deadlines in the next two weeks.
 
 ---
 
-<sub>Built automatically from this repository on 09 Dec 2026, 08:56 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
+<sub>Built automatically from this repository on 09 Dec 2026, 09:00 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
