@@ -165,11 +165,16 @@ def build_worldvolume(tasks, mins):
 # Current members for the Members page. Students' keys come from their Worldvolume file.
 PEOPLE = [
     ("Faculty", [("Arnab Rudra", "rudra@iiserb.ac.in", "", "https://sites.google.com/iiserb.ac.in/rudra/home")]),
-    ("Students", [("Rahul Shaw", "rahul21@iiserb.ac.in", "rahulssw", ""),
+    ("Students", [("Aakash Kumar", "", "", ""),
+                  ("Rahul Shaw", "rahul21@iiserb.ac.in", "rahulssw", ""),
                   ("Biswajit Bhowmick", "biswajitb22@iiserb.ac.in", "BiswajitBhowmick", ""),
-                  ("Aakash Kumar", "", "", ""),
                   ("Chiranjeeb Mahato", "chiranjeeb24@iiserb.ac.in", "chiranjeebverse", "")]),
 ]
+# When each person joined the group (from Arnab), and any milestone to show after it. Students are listed in joining order.
+JOINED = {"Arnab Rudra": "Sep 2020", "Aakash Kumar": "Aug 2021", "Rahul Shaw": "Jan 2022",
+          "Biswajit Bhowmick": "Jan 2023", "Prachiti Prasad Athalye": "Aug 2025", "Nihit Agarwal": "Jan 2026",
+          "Chiranjeeb Mahato": "Aug 2026"}
+MILESTONE = {"Aakash Kumar": "Thesis defended Dec 2026"}
 ROLE = {n: r for n, _, _, r in S.MEMBERS}
 
 
@@ -552,7 +557,7 @@ def build_members(tasks, mins, cal, reports, duties, pkgs=()):
             if m and m["tex"] and m["n"]:
                 contrib += minutes_block(m)
             cards.append(f'<div class="mcard" id="{E(slugs.get(name, ""))}"><div class="mhead"><div><h2>{E(name)}</h2>'
-                         f'<span class="muted">{E(role)}</span></div><div class="topics" style="margin:0">{badges}</div></div>'
+                         f'<span class="muted">{" · ".join(E(x) for x in [role, ("Joined " + JOINED[name]) if name in JOINED else "", MILESTONE.get(name, "")] if x)}</span></div><div class="topics" style="margin:0">{badges}</div></div>'
                          f'<p class="contact">{" · ".join(contact) or "<span class=muted>No contact details yet.</span>"}</p>{contrib}</div>')
         sections.append(f'<h2 class="sec" style="margin-top:10px">{E(group)}</h2>{"".join(cards)}')
     body = f'<section class="band"><div class="wrap">{"".join(sections)}<p class="muted">Past members are listed on the <a href="{S.PUBLIC_SITE}/people.html">public website</a>.</p></div></section>'
