@@ -395,15 +395,17 @@ def read_package(main, folder=None):
     files = sorted([f for f in (folder.iterdir() if folder else [main]) if f.is_file() and not f.name.startswith(".")],
                    key=lambda f: (f != main, f.name.lower()))
     readme = next((f for f in files if f.name.lower() == "readme.md"), None)
+    pdfs = [f for f in files if f.suffix.lower() == ".pdf"]
+    doc = next((f for f in pdfs if "doc" in f.stem.lower() or "manual" in f.stem.lower()), pdfs[0] if pdfs else None)
     summary = hdr.get("summary") or hdr.get("description") or ""
     if not summary and readme:
         paras = [x.strip() for x in re.split(r"\n\s*\n", re.sub(r"(?m)^#.*$", "", readme.read_text(encoding="utf-8", errors="replace"))) if x.strip()]
         summary = re.sub(r"\s+", " ", paras[0]) if paras else ""
     base = folder or main
     return {"name": hdr.get("title") or (folder.name if folder else main.stem), "main": main, "files": files,
-            "author": hdr.get("author", ""), "summary": summary, "version": hdr.get("package version") or hdr.get("version", ""),
+            "author": hdr.get("authors") or hdr.get("author", ""), "summary": summary, "version": hdr.get("package version") or hdr.get("version", ""),
             "mma": hdr.get("mathematica version", ""), "context": ctx.group(1) if ctx else main.stem + "`",
-            "usage": usage, "updated": git_date(base), "slug": re.sub(r"[^a-z0-9]+", "-", (folder or main).stem.lower()).strip("-"),
+            "usage": usage, "doc": doc, "updated": git_date(base), "slug": re.sub(r"[^a-z0-9]+", "-", (folder or main).stem.lower()).strip("-"),
             "rel": base.relative_to(ROOT).as_posix()}
 
 
@@ -431,7 +433,8 @@ def package_card(pk):
     meta = " · ".join(x for x in (
         (f"by {E(pk['author'])}" if pk["author"] else ""), (f"version {E(pk['version'])}" if pk["version"] else ""),
         (f"Mathematica {E(pk['mma'])}" if pk["mma"] else ""), (f"updated {S.fmt(pk['updated'])}" if pk["updated"] else "")) if x)
-    files = "".join(f'<a class="btn light" href="{E(pkg_href(pk, f))}" download>{"⬇ " if f == pk["main"] else ""}{E(f.name)}</a>' for f in pk["files"])
+    docbtn = (f'<a class="btn solid" href="{E(pkg_href(pk, pk["doc"]))}">📄 Documentation</a>' if pk.get("doc") else "")
+    files = docbtn + "".join(f'<a class="btn light" href="{E(pkg_href(pk, f))}" download>{"⬇ " if f == pk["main"] else ""}{E(f.name)}</a>' for f in pk["files"])
     fn = pk["main"].name
     load = (f'<pre class="code"><code>(* after downloading {E(fn)} next to your notebook *)\n'
             f'Get[FileNameJoin[{{NotebookDirectory[], "{E(fn)}"}}]]\n\n'
@@ -466,10 +469,24 @@ def by_surname(names):
     return sorted(names, key=lambda n: (n.split()[-1].lower(), n.lower()))
 
 
+# Guidelines for adding a package (Arnab, 9 Dec 2026). Same text in packages/README.md.
+PKG_RULES = (
+    '<div class="pkrules"><h2>Guidelines for adding a package</h2><ol>'
+    '<li><b>Tests:</b> include a test file that runs cleanly in a fresh kernel.</li>'
+    '<li><b>Documentation:</b> a LaTeX file, with its PDF: what the package does, how to load it, worked examples. '
+    'Give every function a <code>::usage</code> message.</li>'
+    '<li><b>Header:</b> title, authors (alphabetical by surname), version and Mathematica version at the top of the <code>.wl</code> file.</li>'
+    '<li><b>Dependencies:</b> list any other packages it needs.</li>'
+    '<li><b>Changes:</b> raise the version number and note what changed with each update.</li>'
+    '<li><b>Keep it clean:</b> no unpublished data, large output files or personal paths.</li>'
+    '</ol></div>')
+
+
 def build_mathematica(pkgs):
     head = pagehead("Mathematica: the Pointless packages",
                     "The group is building towards a complete set of Mathematica packages for computations in theoretical physics, "
                     "together called the <b>Pointless packages</b>. They are free for group members to use until they are made public.",
+                    PKG_RULES +
                     f'<div class="actions"><a class="btn solid" href="{E(S.GH)}/upload/main/packages">＋ Add a package</a>'
                     f'<a class="btn" href="{E(S.GH)}/blob/main/packages/README.md">How to add one</a></div>')
     by_name = {p["name"].lower(): p for p in pkgs}
