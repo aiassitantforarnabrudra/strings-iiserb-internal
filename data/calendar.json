@@ -1,8 +1,11 @@
 {
-  "updated": "2026-12-09T09:00:00+05:30",
+  "updated": "2026-12-09T21:56:00+05:30",
   "note": "Written by PointlessClaude from the Talks and Travel calendars (daily, and when a talk or trip is added). Read by tools/build_web.py.",
   "talks": [],
   "away": [
-    {"name": "Arnab Rudra", "start": "2026-12-14", "end": "2027-01-03", "where": ""}
+    {"name": "Nihit Agarwal", "start": "2026-12-08", "end": "2026-12-13", "where": "On leave (home)"},
+    {"name": "Arnab Rudra", "start": "2026-12-14", "end": "2027-01-03", "where": ""},
+    {"name": "Nihit Agarwal", "start": "2026-12-14", "end": "2026-12-20", "where": "NSM, IIT Kanpur (academic leave)"},
+    {"name": "Nihit Agarwal", "start": "2026-12-21", "end": "2026-12-31", "where": "On leave (home)"}
   ]
 }
