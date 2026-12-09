@@ -4,6 +4,7 @@ issues, minutes and reports. Served privately by Cloudflare Pages + Access.
 Locally: ISSUES_JSON=issues.json python3 tools/build_web.py"""
 import datetime as dt
 import html
+import json
 import pathlib
 import re
 import shutil
@@ -18,7 +19,7 @@ WEB = ROOT / "web"
 E = html.escape
 TABS = [("Home", "index.html"), ("Calendar", "calendar.html"), ("Notes", "notes.html"),
         ("Members", "members.html"), ("Worldvolume", "worldvolume.html"),
-        ("Mathematica", "mathematica.html"), ("Admin", "admin.html"),
+        ("Mathematica", "mathematica.html"), ("arXivWatch", "arxivwatch.html"), ("Admin", "admin.html"),
         ("How we work", "how-we-work.html"), ("Guide", "guide.html")]
 SECRETARY = "aiassitantforarnabrudra@gmail.com"
 CLS = {"🔴": "late", "🟡": "soon", "🔵": "prog", "🟣": "rev", "🟠": "chg", "🟢": "done", "⚪": ""}
@@ -488,6 +489,86 @@ def build_mathematica(pkgs):
     return page("mathematica.html", "Mathematica", head, body)
 
 
+
+# ---------------------------------------------------------------- arXivWatch
+# Papers members recommend, from data/arxivwatch.json (written by tools/arxivwatch_add.py from the form).
+# EMAIL_NOMINATIONS: show the "email the secretary" route only once the daily run handles those emails.
+EMAIL_NOMINATIONS = False
+ARXIV_FORM = f"{S.GH}/issues/new?template=arxivwatch.yml"
+
+
+def load_arxiv():
+    f = ROOT / "data" / "arxivwatch.json"
+    try:
+        papers = json.loads(f.read_text(encoding="utf-8")).get("papers", [])
+    except (OSError, ValueError):
+        papers = []
+    return sorted(papers, key=lambda p: (p.get("added", ""), p.get("id", "")), reverse=True)   # newest first
+
+
+def nice_date(iso_s):
+    try:
+        d = dt.date.fromisoformat(iso_s)
+        return f"{d.day} {d:%b %Y}"
+    except (TypeError, ValueError):
+        return iso_s or ""
+
+
+def authors_short(a, n=6):
+    return ", ".join(a) if len(a) <= n else ", ".join(a[:n]) + " et al."
+
+
+def arxiv_files(papers):
+    """The whole list as BibTeX (for papers) and plain text (to share)."""
+    bib, txt = [], [f"arXivWatch: papers recommended in the strings@iiserb group ({len(papers)}), newest first", ""]
+    for k, p in enumerate(papers, 1):
+        year = (p.get("published") or "")[:4]
+        note = f"Nominated by {p.get('by', '')} on {nice_date(p.get('added'))}" + (f": {p['why']}" if p.get("why") else "")
+        esc = lambda t: t.replace("{", "").replace("}", "")
+        bib.append("@article{" + p["id"].replace("/", ":") + ",\n"
+                   f"  title         = {{{{{esc(p['title'])}}}}},\n"
+                   f"  author        = {{{esc(' and '.join(p.get('authors', [])))}}},\n"
+                   f"  year          = {{{year}}},\n"
+                   f"  eprint        = {{{p['id']}}},\n"
+                   f"  archivePrefix = {{arXiv}},\n"
+                   f"  primaryClass  = {{{p.get('category', '')}}},\n"
+                   f"  note          = {{{esc(note)}}}\n}}\n")
+        txt += [f"{k}. {p['title']}", f"   {authors_short(p.get('authors', []), 8)}",
+                f"   https://arxiv.org/abs/{p['id']}", f"   {note}", ""]
+    (WEB / "arxivwatch.bib").write_text("\n".join(bib), encoding="utf-8")
+    (WEB / "arxivwatch.txt").write_text("\n".join(txt), encoding="utf-8")
+
+
+def build_arxivwatch(papers):
+    head = pagehead("arXivWatch", "Papers that group members recommend reading, newest first. Anyone in the group can add one.",
+                    f'<div class="actions"><a class="btn solid" href="{E(ARXIV_FORM)}">＋ Nominate a paper</a>'
+                    f'<a class="btn" href="arxivwatch.bib" download>⬇ Download list (.bib)</a>'
+                    f'<a class="btn" href="arxivwatch.txt" download>⬇ Download list (.txt)</a></div>')
+    steps = [f'Click <a href="{E(ARXIV_FORM)}"><b>＋ Nominate a paper</b></a> (you need to be signed in to GitHub with access to the group\'s repository).',
+             "Paste the <b>arXiv number or link</b>, for example <code>2606.27928</code>. Several papers can go in at once, one per line.",
+             "Pick <b>your name</b>, and add a line on <b>why it's worth reading</b>.",
+             "Submit. The title and authors are filled in from arXiv, and the paper appears here with today's date within a minute or two."]
+    email = (f'<p class="muted" style="margin:10px 0 0">No GitHub access? Email <a href="mailto:{SECRETARY}?subject=arXiv%20">the secretary</a> '
+             'with the subject <code>arXiv 2606.27928</code> and a line on why; it\'s added the next morning.</p>') if EMAIL_NOMINATIONS else ""
+    howto = (f'<div class="card" style="margin-bottom:26px"><h3 style="margin:0 0 8px">How to add a paper</h3>'
+             f'<ol style="margin:0;padding-left:20px">{"".join(f"<li style=\'margin:4px 0\'>{x}</li>" for x in steps)}</ol>{email}</div>')
+    rows = []
+    for p in papers:
+        aid = E(p["id"])
+        why = f'<p style="margin:6px 0 0"><span class="muted">Nominated by</span> <b>{E(p.get("by", ""))}</b>' + \
+              (f': {E(p["why"])}' if p.get("why") else "") + "</p>"
+        rows.append(f'<div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">'
+                    f'<h3 style="margin:0;font-size:18px"><a href="https://arxiv.org/abs/{aid}">{E(p["title"])}</a></h3>'
+                    f'<span class="chip">{E(nice_date(p.get("added")))}</span></div>'
+                    f'<p class="muted" style="margin:4px 0 0">{E(authors_short(p.get("authors", [])))}</p>'
+                    f'<p class="muted" style="margin:2px 0 0">arXiv:{aid}{(" · " + E(p["category"])) if p.get("category") else ""}'
+                    f' · <a href="https://arxiv.org/pdf/{aid}">PDF</a></p>{why}</div>')
+    listing = "".join(rows) or '<div class="card"><p class="none">No papers yet. Be the first: use ＋ Nominate a paper above.</p></div>'
+    count = f'<h2 class="sec" style="margin-top:0">The list <span class="muted" style="font-size:15px;font-weight:400">· {len(papers)} paper{"s" if len(papers) != 1 else ""}</span></h2>'
+    body = f'<section class="band"><div class="wrap">{howto}{count}{listing}</div></section>'
+    return page("arxivwatch.html", "arXivWatch", head, body)
+
+
 # ---------------------------------------------------------------- minutes on the Members page
 KATEX = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">'
          '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>'
@@ -651,9 +732,11 @@ def main():
     cal = load_cal()
     duties = load_admin()
     pkgs = all_packages()
+    papers = load_arxiv()
+    arxiv_files(papers)
     out = {"worldvolume.html": build_worldvolume(tasks, mins),
            "calendar.html": build_calendar(tasks, cal), "notes.html": build_notes(reps), "members.html": build_members(tasks, mins, cal, reps, duties, pkgs),
-           "mathematica.html": build_mathematica(pkgs),
+           "mathematica.html": build_mathematica(pkgs), "arxivwatch.html": build_arxivwatch(papers),
            "admin.html": build_admin(duties), "how-we-work.html": build_howwework(), "index.html": build_home(tasks, mins, duties),
            "guide.html": build_guide()}
     for name, text in out.items():

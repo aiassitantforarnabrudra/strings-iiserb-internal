@@ -1,0 +1,69 @@
+name: arXivWatch from the form
+
+# When someone submits the "arXivWatch" form (an issue labelled "arxivwatch"):
+# look the paper up on arXiv, add it to data/arxivwatch.json with the date and
+# who nominated it, rebuild the internal site, and close the form with a summary.
+# If something is wrong, it comments what to fix: editing the issue runs this again.
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: arxivwatch
+  cancel-in-progress: false
+
+jobs:
+  add-paper:
+    if: >-
+      github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'arxivwatch')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE: ${{ github.event.issue.number }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      SUMMARY: /tmp/arxiv_summary.md
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Look the paper up and add it to the list
+        run: |
+          set +e
+          python3 tools/arxivwatch_add.py > /tmp/out.txt 2> /tmp/err.txt
+          code=$?
+          set -e
+          if [ $code -ne 0 ]; then
+            { echo "Couldn't add this yet:"; echo; echo "> $(tail -1 /tmp/err.txt)"; echo;
+              echo "Edit this issue to fix it (⋯ → Edit), and I'll try again."; } > /tmp/comment.md
+            gh issue comment "$ISSUE" --body-file /tmp/comment.md
+            gh issue edit "$ISSUE" --add-label needs-fix || true
+            exit 1
+          fi
+          cat /tmp/out.txt
+
+      - name: Rebuild the internal sites
+        # changes made by this workflow don't trigger the site workflow, so build here
+        run: |
+          pip install --quiet markdown
+          python3 tools/build_site.py
+          python3 tools/build_web.py
+
+      - name: Commit and close the form
+        run: |
+          git config user.name "PointlessClaude"
+          git config user.email "aiassitantforarnabrudra@gmail.com"
+          git add data/arxivwatch.json README.md site web _redirects
+          if ! git diff --cached --quiet; then
+            git commit -m "arXivWatch: from #$ISSUE"
+            for i in 1 2 3; do git pull --rebase --autostash -X theirs && git push && break; sleep 5; done
+          fi
+          gh issue comment "$ISSUE" --body-file "$SUMMARY"
+          gh issue edit "$ISSUE" --remove-label needs-fix || true
+          gh issue close "$ISSUE" --reason completed
