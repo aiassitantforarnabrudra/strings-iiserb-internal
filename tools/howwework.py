@@ -18,7 +18,7 @@ SECTIONS = [
                                 "<strong>Keep regular office hours,</strong> so others know when they can find you.",
                                 "<strong>If you're stuck for more than a week, say so;</strong> don't wait for the next meeting.",
                                 "<strong>Feedback on your work comes privately</strong> by email from Arnab, never on GitHub."]),
-    ("Travel and leave", ["<strong>You're free to take leave, and the group is free to carry on.</strong> Work and meetings continue while someone is away, so nobody's progress is put on hold, and you can catch up when you're back.",
+    ("Travel and leave", ["<strong>You're free to take leave, and the group is free to carry on.</strong> Work and meetings continue while someone is away: the group keeps moving, and catching up afterwards is up to the person who was away.",
                           "<strong>Discuss travel and leave with Arnab in advance,</strong> before you book anything.",
                           "<strong>Follow the institute's leave rules</strong> and apply through the usual channel.",
                           "<strong>Once it's agreed, email {SEC}</strong> the dates, place and purpose, so it shows under \"Who's away\" on the calendar.",
