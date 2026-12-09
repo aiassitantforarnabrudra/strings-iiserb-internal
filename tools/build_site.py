@@ -25,7 +25,7 @@ MEMBERS = [
     ("Aakash Kumar", "", "aakash-kumar", "iPhD"),
     ("Rahul Shaw", "rahulssw", "rahul-shaw", "PhD"),
     ("Biswajit Bhowmick", "BiswajitBhowmick", "biswajit-bhowmick", "PhD"),
-    ("Prachiti Prasad Athalye", "", "prachiti-prasad-athalye", ""),
+    ("Prachiti Prasad Athalye", "prachiti-athalye", "prachiti-prasad-athalye", ""),
     ("Nihit Agarwal", "", "nihit-agarwal", ""),
     ("Chiranjeeb Mahato", "chiranjeebverse", "chiranjeeb-mahato", "iPhD"),
 ]

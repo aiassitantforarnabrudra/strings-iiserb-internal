@@ -168,7 +168,7 @@ PEOPLE = [
                   ("Aakash Kumar", "", "", ""),
                   ("Rahul Shaw", "rahul21@iiserb.ac.in", "rahulssw", ""),
                   ("Biswajit Bhowmick", "biswajitb22@iiserb.ac.in", "BiswajitBhowmick", ""),
-                  ("Prachiti Prasad Athalye", "prachiti25@iiserb.ac.in", "", ""),
+                  ("Prachiti Prasad Athalye", "prachiti25@iiserb.ac.in", "prachiti-athalye", ""),
                   ("Nihit Agarwal", "nihit25@iiserb.ac.in", "", ""),
                   ("Chiranjeeb Mahato", "chiranjeeb24@iiserb.ac.in", "chiranjeebverse", "")]),
 ]
