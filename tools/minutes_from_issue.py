@@ -203,6 +203,11 @@ def slug(name):
     return re.sub(r"[^a-z]+", "-", name.lower()).strip("-")
 
 
+# The template's unused first topic, and any uncommented point that uses T1.
+PLACEHOLDER = re.compile(r"\\topic\{T1\}\{First topic\}(?:\s*\\begin\{about\}\{T1\}.*?\\end\{about\})?", re.S)
+T1_USED = re.compile(r"(?m)^[^%\n]*\\pt\{[^}]*\bT1\b[^}]*\}")
+
+
 def main():
     body = os.environ.get("ISSUE_BODY", "")
     if not body.strip():
@@ -247,14 +252,28 @@ def main():
         if not points and not new_topics:
             fail("There are no points. Write one point per line, starting with its topic, e.g. T1 Done: ...")
         declared = set(re.findall(r"\\topic\{\s*(T\d+)\s*\}", tex))
+        # The template's placeholder "T1 First topic" (Arnab, 10 Dec 2026): while no point uses it,
+        # "New topic T1: ..." replaces it in place, so a student's first real topic is T1.
+        ph = PLACEHOLDER.search(tex)
+        if ph and not T1_USED.search(tex):
+            declared.discard("T1")
+        else:
+            ph = None
         for tag, name, about in new_topics:
             if tag in declared:
                 fail(f"{tag} already exists in {tex_path.name}. Pick a new number for the new topic.")
-            block.append(f"\\topic{{{tag}}}{{{name}}}")
-            if about:
-                block.append(f"\\begin{{about}}{{{tag}}}\n  {about}\n\\end{{about}}")
+            decl = f"\\topic{{{tag}}}{{{name}}}" + (f"\n\\begin{{about}}{{{tag}}}\n  {about}\n\\end{{about}}" if about else "")
+            if tag == "T1" and ph:
+                tex = tex[:ph.start()] + decl + tex[ph.end():]   # stays in the "topics" section of the file
+                ph = None
+            else:
+                block.append(decl)
             declared.add(tag)
-        unknown = sorted({t for p in points if p[0] for t in p[0].split(",")} - declared)
+        used = {t for p in points if p[0] for t in p[0].split(",")}
+        if ph and "T1" in used:
+            fail("T1 is still the template's placeholder, \"First topic\". Name it first by adding a line like "
+                 "'New topic T1: Name | background' to this entry.")
+        unknown = sorted(used - declared)
         if unknown:
             fail("These topics aren't declared yet: " + ", ".join(unknown) +
                  ". Add a line like 'New topic " + unknown[0] + ": Name | background', or fix the tag.")
