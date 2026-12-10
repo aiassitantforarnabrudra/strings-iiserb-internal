@@ -1,21 +1,26 @@
-arXivWatch: papers recommended in pointless@iiserb (4), newest first
+arXivWatch: papers recommended in pointless@iiserb (5), newest first
 
-1. Exact Gravitational Bremsstrahlung of a High-Energy Massless--Massive Particle Collision
+1. Opening the Black Box of Feynman Integral Reduction
+   Ziwen Wang, Li Lin Yang
+   https://arxiv.org/abs/2612.13822
+   Nominated by Arnab Rudra on 10 Dec 2026
+
+2. Exact Gravitational Bremsstrahlung of a High-Energy Massless--Massive Particle Collision
    Lara Bohnenblust, Carl Jordan Eriksen, Jitze Hoogeveen, Gustav Uhre Jakobsen, Jan Plefka
    https://arxiv.org/abs/2612.11900
    Nominated by Arnab Rudra on 10 Dec 2026
 
-2. Gravitational Path Integral and String Theory
+3. Gravitational Path Integral and String Theory
    Ashoke Sen
    https://arxiv.org/abs/2610.27073
    Nominated by Arnab Rudra on 9 Dec 2026
 
-3. A New Term in Type II Effective Action
+4. A New Term in Type II Effective Action
    Ashoke Sen
    https://arxiv.org/abs/2607.12031
    Nominated by Arnab Rudra on 9 Dec 2026
 
-4. Extended Supergravity Needs String Scale Cut-off
+5. Extended Supergravity Needs String Scale Cut-off
    Ashoke Sen
    https://arxiv.org/abs/2606.17149
    Nominated by Arnab Rudra on 9 Dec 2026
