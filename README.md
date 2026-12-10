@@ -34,7 +34,7 @@ No deadlines in the next two weeks.
 | Rahul Shaw | – | 0 | 0 | [PDF](minutes/rahul-shaw/RahulArnab-bydate.pdf) |
 | Biswajit Bhowmick | – | 0 | 0 | [PDF](minutes/biswajit-bhowmick/BiswajitArnab-bydate.pdf) |
 | Prachiti Prasad Athalye | – | 0 | 0 | [PDF](minutes/prachiti-prasad-athalye/PrachitiArnab-bydate.pdf) |
-| Nihit Agarwal | – | 0 | 0 | [PDF](minutes/nihit-agarwal/NihitArnab-bydate.pdf) |
+| Nihit Agarwal | 4 Nov 2026 (36 d ago) | 5 | 0 | [PDF](minutes/nihit-agarwal/NihitArnab-bydate.pdf) |
 | Chiranjeeb Mahato | – | 0 | 0 | [PDF](minutes/chiranjeeb-mahato/ChiranjeebArnab-bydate.pdf) |
 
 ## Calendars
@@ -44,4 +44,4 @@ No deadlines in the next two weeks.
 
 ---
 
-<sub>Built automatically from this repository on 10 Dec 2026, 07:27 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
+<sub>Built automatically from this repository on 10 Dec 2026, 08:56 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
