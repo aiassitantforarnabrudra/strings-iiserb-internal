@@ -249,7 +249,7 @@ def page_home(tasks, mins, reports):
           f'<td align="center"><h2>{len(fresh)}</h2>entries this week</td>',
           "</tr></table>", ""]
     L += ["## Quick actions", "",
-          f"[**＋ Add a Worldvolume entry**]({form_url('minutes.yml')}) &nbsp;·&nbsp; "
+          f"[**🔒 Worldvolume (private)**](https://research-logbook.aiassitantforarnabrudra.workers.dev/) &nbsp;·&nbsp; "
           f"[Report template](reports/_template.md) &nbsp;·&nbsp; "
           f"[How it works](site/guide.md)", ""]
     attn = sorted(overdue + review, key=lambda t: t["due"] or TODAY)
@@ -266,13 +266,6 @@ def page_home(tasks, mins, reports):
         L += [f"| {t['st'][0]} | [{md(t['title'])}]({t['url']}) | {md(t['who'])} | {fmt(t['due'])} |" for t in soon]
     else:
         L += ["No deadlines in the next two weeks."]
-    L += ["", "## Latest Worldvolume entries", "", "| Student | Last entry | Entries | Open actions | |", "|---|---|---|---|---|"]
-    for m in mins:
-        if not m["tex"]:
-            continue
-        age = f" ({(TODAY - m['last']).days} d ago)" if m.get("last") else ""
-        pdf = f"minutes/{m['slug']}/{m['stem']}-bydate.pdf"
-        L += [f"| {m['name']} | {m['last_raw'] or '–'}{age} | {m['n']} | {len(m['actions'])} | [PDF]({pdf}) |"]
     L += ["", "## Calendars", "", " &nbsp;·&nbsp; ".join(f"[{c[0]}](site/calendars.md#{c[4]})" for c in CALENDARS), ""]
     return P, L + foot(P)
 
@@ -307,25 +300,10 @@ def page_tasks(tasks):
 
 def page_minutes(mins):
     P = "site/minutes.md"
-    L = head(P, "Worldvolume", "Each student's record of meetings with Arnab and progress updates in between: date-wise and topic-wise PDFs, and a button to add the next entry (it fills in your open actions).")
-    for m in mins:
-        L += [f"## {m['name']}", ""]
-        if not m["tex"]:
-            L += ["No minutes file yet. See the [guide](../minutes/README.md#new-student).", ""]
-            continue
-        base = f"../minutes/{m['slug']}/{m['stem']}"
-        add = entry_url(m["name"], TASKS)
-        L += [f"[**Date-wise PDF**]({base}-bydate.pdf) &nbsp;·&nbsp; [**Topic-wise PDF**]({base}-bytopic.pdf) &nbsp;·&nbsp; "
-              f"[Source]({base}-bydate.tex) &nbsp;·&nbsp; [**＋ Add entry**]({add})", ""]
-        age = f", {(TODAY - m['last']).days} days ago" if m.get("last") else ""
-        L += [f"**{m['n']}** entries ({m['n_meet']} meetings, {m['n_upd']} updates)" + (f", {m['cancelled']} cancelled" if m["cancelled"] else "") +
-              f" · last on **{m['last_raw'] or '–'}**{age}", ""]
-        if m["topics"]:
-            L += ["Topics: " + " · ".join(f"`{t}` {strip_tex(n)}" for t, n in m["topics"]), ""]
-        if m["keyres"]:
-            L += ["Key results in the last entry: " + "; ".join(m["keyres"]), ""]
-        if m["actions"]:
-            L += [f"**Actions from {m['last_raw']}:**", ""] + [f"- [ ] {md(a)}" for a in m["actions"]] + [""]
+    L = head(P, "Worldvolume", "Each student's record of meetings with Arnab and progress updates in between.")
+    L += ["Since 11 Dec 2026 the Worldvolumes are **private**: each one opens only for that student and Arnab, on "
+          "[the Worldvolume site](https://research-logbook.aiassitantforarnabrudra.workers.dev/) "
+          "(sign in with your IISER email). Entries, topics, actions and both PDFs are there.", ""]
     return P, L + foot(P)
 
 

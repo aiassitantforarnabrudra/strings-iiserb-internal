@@ -22,6 +22,38 @@ TABS = [("Home", "index.html"), ("Calendar", "calendar.html"), ("Notes", "notes.
         ("Mathematica", "mathematica.html"), ("arXivWatch", "arxivwatch.html"), ("Admin", "admin.html"),
         ("How we work", "how-we-work.html"), ("Guide", "guide.html")]
 SECRETARY = "aiassitantforarnabrudra@gmail.com"
+# The Worldvolumes are private (Arnab, 10 Dec 2026): each student's opens only for them and Arnab, on the
+# "research logbook" site (repo research-logbook). This site shows counts only, from data/logbook-summary.json.
+LOGBOOK = "https://research-logbook.aiassitantforarnabrudra.workers.dev"
+KEYS = {"Arnab Rudra": "AR", "Aakash Kumar": "AK", "Rahul Shaw": "RS", "Biswajit Bhowmick": "BB",
+        "Prachiti Prasad Athalye": "PA", "Nihit Agarwal": "NA", "Chiranjeeb Mahato": "CM"}
+LOCK = ('<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
+        'aria-hidden="true" style="vertical-align:-1px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>')
+
+
+def load_logbook():
+    """Counts per student from the private site (no content): {name: {entries, open_actions, last, awaiting, ...}}."""
+    f = S.ROOT / "data" / "logbook-summary.json"
+    try:
+        return json.loads(f.read_text(encoding="utf-8")).get("students", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def lb_line(c):
+    if not c:
+        return "Private Worldvolume"
+    return (f'{c.get("entries", 0)} entries · {c.get("open_actions", 0)} open actions'
+            + (f' · {c["awaiting"]} awaiting approval' if c.get("awaiting") else "")
+            + (f' · {c["overdue"]} overdue' if c.get("overdue") else ""))
+
+
+def lb_row(name, slug, c):
+    return (f'<div class="row"><span class="dot{" done" if c and c.get("entries") else ""}"></span>'
+            f'<div><div class="t"><a href="{LOGBOOK}/s/{slug}/">{LOCK} {E(name)}</a></div><div class="s">{lb_line(c)}</div></div>'
+            f'<div style="text-align:right"><div class="when">{E(c.get("last") or "–") if c else "–"}</div></div></div>')
+
+
 GROUP_CHAT = "https://chat.google.com/room/AAQAitXQEUs"   # Google Chat space "strings@iiserb", created by Arnab (members only)
 CLS = {"🔴": "late", "🟡": "soon", "🔵": "prog", "🟣": "rev", "🟠": "chg", "🟢": "done", "⚪": ""}
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -68,37 +100,23 @@ def task_row(t, who=True):
             f'<div style="text-align:right"><div class="when">{due}</div>{chip(t)}</div></div>')
 
 
-def build_home(tasks, mins, duties):
-    open_t = [t for t in tasks if not t["closed"]]
-    overdue = [t for t in open_t if t["st"][1].startswith("Overdue")]
-    review = [t for t in open_t if t["st"][1] == "Awaiting approval"]
-    week = [t for t in open_t if t["due"] and 0 <= (t["due"] - S.TODAY).days < 7]
-    fresh = [m for m in mins if m.get("last") and (S.TODAY - m["last"]).days <= 7]
-    stats = (f'<div class="stats"><div class="stat"><b>{len(open_t)}</b><span>open actions</span></div>'
-             f'<div class="stat amb"><b>{len(week)}</b><span>due this week</span></div>'
-             f'<div class="stat red"><b>{len(overdue)}</b><span>overdue</span></div>'
-             f'<div class="stat vio"><b>{len(review)}</b><span>awaiting approval</span></div>'
-             f'<div class="stat"><b>{len(fresh)}</b><span>entries this week</span></div></div>'
-             f'<div class="actions"><a class="btn solid" href="{E(S.form_url("minutes.yml"))}">＋ Add a Worldvolume entry</a>'
+def build_home(lb, duties):
+    tot = lambda k: sum(c.get(k, 0) for c in lb.values())
+    stats = (f'<div class="stats"><div class="stat"><b>{tot("open_actions")}</b><span>open actions</span></div>'
+             f'<div class="stat amb"><b>{tot("due_week")}</b><span>due this week</span></div>'
+             f'<div class="stat red"><b>{tot("overdue")}</b><span>overdue</span></div>'
+             f'<div class="stat vio"><b>{tot("awaiting")}</b><span>awaiting approval</span></div>'
+             f'<div class="stat"><b>{tot("entries_week")}</b><span>entries this week</span></div></div>'
+             f'<div class="actions"><a class="btn solid" href="{LOGBOOK}/">{LOCK} My Worldvolume</a>'
              f'<a class="btn" href="{GROUP_CHAT}" target="_blank" rel="noopener">💬 Group chat</a>'
-             f'<a class="btn" href="worldvolume.html">Worldvolume</a>'
              f'<a class="btn" href="guide.html">How it works</a></div>')
     head = pagehead("Group dashboard", f"Everything the group is working on, in one place. {S.fmt(S.TODAY)}.", stats)
-    attn = sorted(overdue + review, key=lambda t: t["due"] or S.TODAY)
-    soon = sorted([t for t in open_t if t["due"] and 0 <= (t["due"] - S.TODAY).days <= 14], key=lambda t: t["due"])
-    mrows = "".join(
-        f'<div class="row"><span class="dot{" done" if m.get("last") and (S.TODAY - m["last"]).days <= 14 else ""}"></span>'
-        f'<div><div class="t"><a href="worldvolume.html#{m["slug"]}">{E(m["name"])}</a></div>'
-        f'<div class="s">{m["n"]} entries · {sum(1 for t in open_t if t["who"] == m["name"])} open actions</div></div>'
-        f'<div style="text-align:right"><div class="when">{E(m["last_raw"] or "–")}</div>'
-        f'<span class="muted">{(str((S.TODAY - m["last"]).days) + " days ago") if m.get("last") else "no entries yet"}</span></div></div>'
-        for m in mins if m["tex"])
+    rows = "".join(lb_row(n, sl, lb.get(n)) for n, _, sl, _ in S.MEMBERS)
     cals = "".join(f'<a class="btn light" href="calendar.html#{c[4]}">{E(c[0])}</a>' for c in S.CALENDARS)
     body = f"""<section class="band"><div class="wrap grid2">
-<div><h2 class="sec">Needs attention</h2><div class="card rows">{"".join(task_row(t) for t in attn) or '<p class="none">Nothing overdue, and nothing waiting for your approval.</p>'}</div>
-<h2 class="sec" style="margin-top:28px">Coming up</h2><div class="card rows">{"".join(task_row(t) for t in soon) or '<p class="none">No deadlines in the next two weeks.</p>'}</div></div>
-<div><h2 class="sec">Latest entries</h2><div class="card rows">{mrows or '<p class="none">No entries yet.</p>'}</div>
-<h2 class="sec" style="margin-top:28px">Administrative works</h2><div class="card rows">{"".join(duty_row(d) for d in duties[:6]) or '<p class="none">No duties listed yet.</p>'}</div>
+<div><h2 class="sec">Worldvolume</h2><div class="card rows">{rows}</div>
+<p class="muted" style="margin:8px 0 0">{LOCK} Each Worldvolume is private: only that student and Arnab can open it. The numbers here are counts only.</p></div>
+<div><h2 class="sec">Administrative works</h2><div class="card rows">{"".join(duty_row(d) for d in duties[:6]) or '<p class="none">No duties listed yet.</p>'}</div>
 <p class="muted" style="margin:8px 0 0">{(f'<a href="admin.html">All {len(duties)} duties</a> · ') if duties else ''}<a href="{admin_mail()}">Add one by email</a></p>
 <h2 class="sec" style="margin-top:28px">Calendars</h2><div class="actions" style="margin-top:0">{cals}</div>
 <p class="muted" style="margin-top:22px">New to the group? Read <a href="how-we-work.html">How we work</a>.</p></div>
@@ -114,53 +132,16 @@ def action_row(t):
             f'<div style="text-align:right"><div class="when">{E(due)}</div>{chip(t)}</div></div>')
 
 
-def build_worldvolume(tasks, mins):
-    legend = " ".join(f'<span class="chip {c}">{l}</span>' for c, l in
-                      [("late", "Overdue"), ("soon", "Due soon"), ("rev", "Awaiting approval"), ("chg", "Changes requested"), ("done", "Done")])
-    head = pagehead("Worldvolume", "Each student's record of meetings with Arnab and progress updates in between, filed by topic, and every action that came out of them. "
-                    "Actions open with @KEY in an entry, close with Done #N, and finish when Arnab approves.",
-                    f'<div class="actions"><a class="btn solid" href="{E(S.form_url("minutes.yml"))}">＋ Add an entry</a>'
+def build_worldvolume(lb):
+    head = pagehead("Worldvolume", "Each student's record of meetings with Arnab and progress updates in between, filed by topic, "
+                    "with the actions that came out of them. Each Worldvolume is private: only that student and Arnab can open it.",
+                    f'<div class="actions"><a class="btn solid" href="{LOGBOOK}/">{LOCK} Open the Worldvolume site</a>'
                     f'<a class="btn" href="guide.html">How it works</a></div>')
-    cards = []
-    names = [m["name"] for m in mins]
-    for m in mins:
-        mine = [t for t in tasks if t["who"] == m["name"]]
-        op = sorted([t for t in mine if not t["closed"] and t["st"][1] != "Awaiting approval"], key=lambda t: (t["due"] or dt.date.max, t["n"]))
-        wait = [t for t in mine if not t["closed"] and t["st"][1] == "Awaiting approval"]
-        done = sorted([t for t in mine if t["closed"]], key=lambda t: t["closed_at"] or dt.date.min, reverse=True)
-        add = S.entry_url(m["name"], tasks)
-        if not m["tex"]:
-            cards.append(f'<div class="mcard" id="{m["slug"]}"><div class="mhead"><h2>{E(m["name"])}</h2></div><p class="none">No Worldvolume file yet.</p></div>')
-            continue
-        base = f'pdf/{m["slug"]}/{m["stem"]}'
-        age = f' · {(S.TODAY - m["last"]).days} days ago' if m.get("last") else ""
-        topics = "".join(f'<span class="tag"><b>{E(t)}</b>{E(S.strip_tex(n))}</span>' for t, n in m["topics"])
-        keys = "".join(f'<div class="key"><b>Key result</b>{E(k)}</div>' for k in m["keyres"])
-        acts = ""
-        if op or wait or done:
-            acts += f'<h3 style="font-size:17px;margin-top:16px">Actions · {len(op)} open{" · " + str(len(wait)) + " awaiting approval" if wait else ""}</h3>'
-            acts += '<div class="rows">' + "".join(action_row(t) for t in wait + op) + "</div>"
-            if done:
-                acts += f'<details><summary>Done ({len(done)})</summary><div class="rows">{"".join(action_row(t) for t in done)}</div></details>'
-        elif m["actions"]:
-            acts = ("<h3 style=\"font-size:17px;margin-top:14px\">Actions from " + E(m["last_raw"]) +
-                    " <span class=\"muted\">(before tracking started)</span></h3><ul class=\"todo\">" +
-                    "".join(f"<li>{E(a)}</li>" for a in m["actions"]) + "</ul>")
-        else:
-            acts = '<p class="muted" style="margin-top:12px">No actions yet.</p>'
-        preview = (f'<details><summary>Show the date-wise PDF here</summary><iframe class="pdf" loading="lazy" '
-                   f'title="Worldvolume of {E(m["name"])}" src="{base}-bydate.pdf"></iframe></details>') if m["n"] else ""
-        cards.append(f"""<div class="mcard" id="{m['slug']}"><div class="mhead"><h2>{E(m['name'])}</h2>
-<span class="muted">{m['n']} entries{' (' + str(m['cancelled']) + ' cancelled)' if m['cancelled'] else ''} · last {E(m['last_raw'] or '–')}{age}</span></div>
-<div class="links"><a class="btn light" href="{E(add)}"><b>＋ Add entry</b></a><a class="btn light" href="{base}-bydate.pdf">Date-wise PDF</a><a class="btn light" href="{base}-bytopic.pdf">Topic-wise PDF</a>
-<a class="btn light" href="{E(S.GH)}/blob/main/minutes/{m['slug']}/{m['stem']}-bydate.tex">Source</a></div>
-{('<div class="topics">' + topics + '</div>') if topics else ''}{keys}{acts}{preview}</div>""")
-    others = sorted({t["who"] for t in tasks if not t["closed"]} - set(names))
-    for who in others:
-        mine = sorted([t for t in tasks if t["who"] == who and not t["closed"]], key=lambda t: (t["due"] or dt.date.max, t["n"]))
-        cards.append(f'<div class="mcard"><div class="mhead"><h2>{E(who)}</h2><span class="muted">{len(mine)} open actions</span></div>'
-                     f'<div class="rows">{"".join(action_row(t) for t in mine)}</div></div>')
-    body = f'<section class="band"><div class="wrap"><p class="muted" style="margin:0 0 16px">{legend}</p>{"".join(cards)}</div></section>'
+    rows = "".join(lb_row(n, sl, lb.get(n)) for n, _, sl, _ in S.MEMBERS)
+    body = (f'<section class="band"><div class="wrap"><div class="card rows">{rows}</div>'
+            f'<p class="muted" style="margin:12px 0 0">Log in with your IISER email; you get a one-time code. '
+            f'On your page you can add entries and topics, switch between by date and by topic, and download both PDFs. '
+            f'Opening someone else\'s page shows "access denied".</p></div></section>')
     return page("worldvolume.html", "Worldvolume", head, body)
 
 
@@ -773,10 +754,9 @@ def minutes_block(m):
 
 
 # ---------------------------------------------------------------- members
-def build_members(tasks, mins, cal, reports, duties, pkgs=(), past=()):
-    keys = keys_by_name(mins)
+def build_members(lb, cal, reports, duties, pkgs=(), past=()):
+    keys = KEYS
     slugs = {n: sl for n, _, sl, _ in S.MEMBERS}
-    mbyname = {m["name"]: m for m in mins}
     notes = all_notes(reports)
     head = pagehead("Members", "Who's in the group, how to reach them, and what each person has put on the site. "
                     "The key (@CM) is what to use for them in Worldvolume entries.")
@@ -799,14 +779,11 @@ def build_members(tasks, mins, cal, reports, duties, pkgs=(), past=()):
             if name in NO_ROLE_YET:
                 role = ""
             parts = []
-            m = mbyname.get(name)
-            if m and m["tex"]:
-                n_open = sum(1 for t in tasks if t["who"] == name and not t["closed"])
-                base = f'pdf/{m["slug"]}/{m["stem"]}'
-                parts.append('<div class="row"><span class="dot done"></span><div><div class="t">'
-                             f'<a href="worldvolume.html#{m["slug"]}">Worldvolume</a></div><div class="s">{m["n"]} entries · {n_open} open actions · '
-                             f'<a href="{base}-bydate.pdf">date-wise</a> · <a href="{base}-bytopic.pdf">topic-wise</a></div></div>'
-                             f'<div style="text-align:right"><div class="s">last {E(m["last_raw"] or "–")}</div></div></div>')
+            if name in slugs:
+                c = lb.get(name)
+                parts.append(f'<div class="row"><span class="dot{" done" if c and c.get("entries") else ""}"></span><div><div class="t">'
+                             f'<a href="{LOGBOOK}/s/{slugs[name]}/">{LOCK} Open Worldvolume</a></div><div class="s">{lb_line(c)}</div></div>'
+                             f'<div style="text-align:right"><div class="s">{("last " + E(c["last"])) if c and c.get("last") else ""}</div></div></div>')
             parts += [note_row(n, who=False) for n in notes if n["who"] == name]
             parts += [duty_row(d, who=False) for d in duties if d.get("who") == name]
             parts += [(f'<div class="row"><span class="dot soon"></span><div><div class="t"><a href="mathematica.html#{E(pk["slug"])}">{E(pk["name"])}</a></div>'
@@ -814,8 +791,6 @@ def build_members(tasks, mins, cal, reports, duties, pkgs=(), past=()):
                        f'<div style="text-align:right"><div class="s">{S.fmt(pk["updated"]) if pk["updated"] else ""}</div></div></div>')
                       for pk in pkgs if name.split()[-1].lower() in pk["author"].lower() and name.split()[0].lower() in pk["author"].lower()]
             contrib = (f'<div class="rows contrib">{"".join(parts)}</div>' if parts else "")
-            if m and m["tex"] and m["n"]:
-                contrib += minutes_block(m)
             mine = [a for a in past if a.get("name") == name]
             if mine:
                 contrib += ('<h3 class="subh">Past leaves <a class="muted" style="font-weight:400" href="calendar.html#travel">(all members)</a></h3>'
@@ -868,10 +843,10 @@ def copy_files(mins, reps):
 
 def main():
     tasks = S.tasks_from(S.load_issues())
-    mins = S.minutes_info()
     reps = S.reports_index()
     WEB.mkdir(exist_ok=True)
-    copy_files(mins, reps)
+    copy_files([], reps)
+    shutil.rmtree(WEB / "pdf", ignore_errors=True)   # the Worldvolume PDFs now live on the private site only
     for old in ("tasks.html", "minutes.html", "calendars.html", "reports.html"):   # renamed or merged
         (WEB / old).unlink(missing_ok=True)
     cal = load_cal()
@@ -880,10 +855,11 @@ def main():
     pkgs = all_packages()
     papers = load_arxiv()
     arxiv_files(papers)
-    out = {"worldvolume.html": build_worldvolume(tasks, mins),
-           "calendar.html": build_calendar(tasks, cal, past), "notes.html": build_notes(reps), "members.html": build_members(tasks, mins, cal, reps, duties, pkgs, past),
+    lb = load_logbook()
+    out = {"worldvolume.html": build_worldvolume(lb),
+           "calendar.html": build_calendar(tasks, cal, past), "notes.html": build_notes(reps), "members.html": build_members(lb, cal, reps, duties, pkgs, past),
            "mathematica.html": build_mathematica(pkgs), "arxivwatch.html": build_arxivwatch(papers),
-           "admin.html": build_admin(duties), "how-we-work.html": build_howwework(), "index.html": build_home(tasks, mins, duties),
+           "admin.html": build_admin(duties), "how-we-work.html": build_howwework(), "index.html": build_home(lb, duties),
            "guide.html": build_guide()}
     for name, text in out.items():
         (WEB / name).write_text(text, encoding="utf-8")

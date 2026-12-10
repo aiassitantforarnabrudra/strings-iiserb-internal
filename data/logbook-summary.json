@@ -1,0 +1,66 @@
+{
+ "updated": "2026-12-11T00:54+05:30",
+ "students": {
+  "Aakash Kumar": {
+   "entries": 0,
+   "open_actions": 0,
+   "last": "",
+   "last_iso": "",
+   "awaiting": 0,
+   "overdue": 0,
+   "due_week": 0,
+   "entries_week": 0
+  },
+  "Rahul Shaw": {
+   "entries": 0,
+   "open_actions": 0,
+   "last": "",
+   "last_iso": "",
+   "awaiting": 0,
+   "overdue": 0,
+   "due_week": 0,
+   "entries_week": 0
+  },
+  "Biswajit Bhowmick": {
+   "entries": 0,
+   "open_actions": 0,
+   "last": "",
+   "last_iso": "",
+   "awaiting": 0,
+   "overdue": 0,
+   "due_week": 0,
+   "entries_week": 0
+  },
+  "Prachiti Prasad Athalye": {
+   "entries": 0,
+   "open_actions": 0,
+   "last": "",
+   "last_iso": "",
+   "awaiting": 0,
+   "overdue": 0,
+   "due_week": 0,
+   "entries_week": 0
+  },
+  "Nihit Agarwal": {
+   "entries": 5,
+   "open_actions": 0,
+   "last": "4 Nov 2026",
+   "last_iso": "2026-11-04",
+   "awaiting": 0,
+   "overdue": 0,
+   "due_week": 0,
+   "entries_week": 0
+  },
+  "Chiranjeeb Mahato": {
+   "entries": 0,
+   "open_actions": 0,
+   "last": "",
+   "last_iso": "",
+   "awaiting": 0,
+   "overdue": 0,
+   "due_week": 0,
+   "entries_week": 0
+  }
+ },
+ "note": "Counts only (no content) from the private Worldvolume site, research-logbook/public/summary.json. Copied here by the secretary. Read by tools/build_web.py."
+}
