@@ -18,11 +18,11 @@ ROOT = S.ROOT
 WEB = ROOT / "web"
 E = html.escape
 TABS = [("Home", "index.html"), ("Calendar", "calendar.html"), ("Notes", "notes.html"),
-        ("Members", "members.html"), ("Worldvolume", "worldvolume.html"),
+        ("Members", "members.html"), ("Research logbook", "worldvolume.html"),
         ("Mathematica", "mathematica.html"), ("arXivWatch", "arxivwatch.html"), ("Admin", "admin.html"),
         ("How we work", "how-we-work.html"), ("Guide", "guide.html")]
 SECRETARY = "aiassitantforarnabrudra@gmail.com"
-# The Worldvolumes are private (Arnab, 10 Dec 2026): each student's opens only for them and Arnab, on the
+# The research logbooks (formerly "Worldvolume") are private (Arnab, 10 Dec 2026): each student's opens only for them and Arnab, on the
 # "research logbook" site (repo research-logbook). This site shows counts only, from data/logbook-summary.json.
 LOGBOOK = "https://research-logbook.aiassitantforarnabrudra.workers.dev"
 KEYS = {"Arnab Rudra": "AR", "Aakash Kumar": "AK", "Rahul Shaw": "RS", "Biswajit Bhowmick": "BB",
@@ -42,7 +42,7 @@ def load_logbook():
 
 def lb_line(c):
     if not c:
-        return "Private Worldvolume"
+        return "Private research logbook"
     return (f'{c.get("entries", 0)} entries · {c.get("open_actions", 0)} open actions'
             + (f' · {c["awaiting"]} awaiting approval' if c.get("awaiting") else "")
             + (f' · {c["overdue"]} overdue' if c.get("overdue") else ""))
@@ -107,15 +107,15 @@ def build_home(lb, duties):
              f'<div class="stat red"><b>{tot("overdue")}</b><span>overdue</span></div>'
              f'<div class="stat vio"><b>{tot("awaiting")}</b><span>awaiting approval</span></div>'
              f'<div class="stat"><b>{tot("entries_week")}</b><span>entries this week</span></div></div>'
-             f'<div class="actions"><a class="btn solid" href="{LOGBOOK}/">{LOCK} My Worldvolume</a>'
+             f'<div class="actions"><a class="btn solid" href="{LOGBOOK}/">{LOCK} My research logbook</a>'
              f'<a class="btn" href="{GROUP_CHAT}" target="_blank" rel="noopener">💬 Group chat</a>'
              f'<a class="btn" href="guide.html">How it works</a></div>')
     head = pagehead("Group dashboard", f"Everything the group is working on, in one place. {S.fmt(S.TODAY)}.", stats)
     rows = "".join(lb_row(n, sl, lb.get(n)) for n, _, sl, _ in S.MEMBERS)
     cals = "".join(f'<a class="btn light" href="calendar.html#{c[4]}">{E(c[0])}</a>' for c in S.CALENDARS)
     body = f"""<section class="band"><div class="wrap grid2">
-<div><h2 class="sec">Worldvolume</h2><div class="card rows">{rows}</div>
-<p class="muted" style="margin:8px 0 0">{LOCK} Each Worldvolume is private: only that student and Arnab can open it. The numbers here are counts only.</p></div>
+<div><h2 class="sec">Research logbooks</h2><div class="card rows">{rows}</div>
+<p class="muted" style="margin:8px 0 0">{LOCK} Each research logbook is private: only that student and Arnab can open it. The numbers here are counts only.</p></div>
 <div><h2 class="sec">Administrative works</h2><div class="card rows">{"".join(duty_row(d) for d in duties[:6]) or '<p class="none">No duties listed yet.</p>'}</div>
 <p class="muted" style="margin:8px 0 0">{(f'<a href="admin.html">All {len(duties)} duties</a> · ') if duties else ''}<a href="{admin_mail()}">Add one by email</a></p>
 <h2 class="sec" style="margin-top:28px">Calendars</h2><div class="actions" style="margin-top:0">{cals}</div>
@@ -133,20 +133,20 @@ def action_row(t):
 
 
 def build_worldvolume(lb):
-    head = pagehead("Worldvolume", "Each student's record of meetings with Arnab and progress updates in between, filed by topic, "
-                    "with the actions that came out of them. Each Worldvolume is private: only that student and Arnab can open it.",
-                    f'<div class="actions"><a class="btn solid" href="{LOGBOOK}/">{LOCK} Open the Worldvolume site</a>'
+    head = pagehead("Research logbook", "Each student's record of meetings with Arnab and progress updates in between, filed by topic, "
+                    "with the actions that came out of them. Each logbook is private: only that student and Arnab can open it.",
+                    f'<div class="actions"><a class="btn solid" href="{LOGBOOK}/">{LOCK} Open the research logbook site</a>'
                     f'<a class="btn" href="guide.html">How it works</a></div>')
     rows = "".join(lb_row(n, sl, lb.get(n)) for n, _, sl, _ in S.MEMBERS)
     body = (f'<section class="band"><div class="wrap"><div class="card rows">{rows}</div>'
             f'<p class="muted" style="margin:12px 0 0">Log in with your IISER email; you get a one-time code. '
             f'On your page you can add entries and topics, switch between by date and by topic, and download both PDFs. '
             f'Opening someone else\'s page shows "access denied".</p></div></section>')
-    return page("worldvolume.html", "Worldvolume", head, body)
+    return page("worldvolume.html", "Research logbook", head, body)
 
 
 # ---------------------------------------------------------------- people
-# Current members for the Members page. Students' keys come from their Worldvolume file.
+# Current members for the Members page. Students' keys are in KEYS.
 PEOPLE = [
     ("Current members", [("Arnab Rudra", "rudra@iiserb.ac.in", "", "https://sites.google.com/iiserb.ac.in/rudra/home"),
                   ("Aakash Kumar", "", "", ""),
@@ -327,7 +327,7 @@ def build_calendar(tasks, cal, past=()):
                    '</div></div><div><h3 class="sumh">Next 30 days</h3><div class="card rows">' + ("".join(away_row(a, False) for a in later) or '<p class="none">No trips planned.</p>') + "</div></div></div>" + upd +
                    '<h3 class="sumh" id="past-leaves" style="margin-top:26px">Past leaves</h3>' + past_leaves_html(list(past))),
         "tasks": '<h3 class="sumh">Next three weeks</h3><div class="card rows">' + ("".join(task_row(t) for t in dl) or '<p class="none">No deadlines in the next three weeks.</p>') +
-                 '</div><p class="muted" style="margin:10px 0 0">Actions without a deadline are on the <a href="worldvolume.html">Worldvolume</a> page.</p>',
+                 '</div><p class="muted" style="margin:10px 0 0">Actions without a deadline are in each student\'s <a href="worldvolume.html">research logbook</a>.</p>',
     }
     panels = []
     for i, (name, calname, desc, cid, anchor) in enumerate(S.CALENDARS):
@@ -759,7 +759,7 @@ def build_members(lb, cal, reports, duties, pkgs=(), past=()):
     slugs = {n: sl for n, _, sl, _ in S.MEMBERS}
     notes = all_notes(reports)
     head = pagehead("Members", "Who's in the group, how to reach them, and what each person has put on the site. "
-                    "The key (@CM) is what to use for them in Worldvolume entries.")
+                    "The key (@CM) is what to use for them in research logbook entries.")
     sections = []
     for group, people in PEOPLE:
         cards = []
@@ -782,7 +782,7 @@ def build_members(lb, cal, reports, duties, pkgs=(), past=()):
             if name in slugs:
                 c = lb.get(name)
                 parts.append(f'<div class="row"><span class="dot{" done" if c and c.get("entries") else ""}"></span><div><div class="t">'
-                             f'<a href="{LOGBOOK}/s/{slugs[name]}/">{LOCK} Open Worldvolume</a></div><div class="s">{lb_line(c)}</div></div>'
+                             f'<a href="{LOGBOOK}/s/{slugs[name]}/">{LOCK} Open research logbook</a></div><div class="s">{lb_line(c)}</div></div>'
                              f'<div style="text-align:right"><div class="s">{("last " + E(c["last"])) if c and c.get("last") else ""}</div></div></div>')
             parts += [note_row(n, who=False) for n in notes if n["who"] == name]
             parts += [duty_row(d, who=False) for d in duties if d.get("who") == name]
@@ -846,7 +846,7 @@ def main():
     reps = S.reports_index()
     WEB.mkdir(exist_ok=True)
     copy_files([], reps)
-    shutil.rmtree(WEB / "pdf", ignore_errors=True)   # the Worldvolume PDFs now live on the private site only
+    shutil.rmtree(WEB / "pdf", ignore_errors=True)   # the logbook PDFs now live on the private site only
     for old in ("tasks.html", "minutes.html", "calendars.html", "reports.html"):   # renamed or merged
         (WEB / old).unlink(missing_ok=True)
     cal = load_cal()

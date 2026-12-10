@@ -19,7 +19,7 @@ GH = f"https://github.com/{REPO}"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 TODAY = dt.datetime.now(IST).date()
 
-# Everyone the site knows about. Add new students here (and to the Worldvolume form).
+# Everyone the site knows about. Add new students here (and to research-logbook/tools/members.py).
 MEMBERS = [
     # name, github, folder slug, role (in joining order)
     ("Aakash Kumar", "", "aakash-kumar", "iPhD"),
@@ -46,7 +46,7 @@ CALENDARS = [
 PUBLIC_SITE = "https://aiassitantforarnabrudra.github.io/strings-iiserb"
 INTERNAL_SITE = "https://strings-iiserb-internal.aiassitantforarnabrudra.workers.dev"
 
-PAGES = [("Home", "README.md"), ("Actions", "site/tasks.md"), ("Worldvolume", "site/minutes.md"),
+PAGES = [("Home", "README.md"), ("Actions", "site/tasks.md"), ("Research logbook", "site/minutes.md"),
          ("Calendars", "site/calendars.md"), ("Notes", "site/reports.md"), ("Guide", "site/guide.md")]
 
 
@@ -249,7 +249,7 @@ def page_home(tasks, mins, reports):
           f'<td align="center"><h2>{len(fresh)}</h2>entries this week</td>',
           "</tr></table>", ""]
     L += ["## Quick actions", "",
-          f"[**🔒 Worldvolume (private)**](https://research-logbook.aiassitantforarnabrudra.workers.dev/) &nbsp;·&nbsp; "
+          f"[**🔒 Research logbook (private)**](https://research-logbook.aiassitantforarnabrudra.workers.dev/) &nbsp;·&nbsp; "
           f"[Report template](reports/_template.md) &nbsp;·&nbsp; "
           f"[How it works](site/guide.md)", ""]
     attn = sorted(overdue + review, key=lambda t: t["due"] or TODAY)
@@ -273,7 +273,7 @@ def page_home(tasks, mins, reports):
 def page_tasks(tasks):
     P = "site/tasks.md"
     L = head(P, "Tasks", "Open tasks per person, nearest deadline first. Click a task to open its issue.")
-    L += ["Actions come from the Worldvolume entries: `@CM to …` in an entry opens one. "
+    L += ["Actions come from the research logbook entries: `@CM to …` in an entry opens one. "
           "🔴 overdue · 🟡 due within 2 days · 🔵 in progress · 🟣 in review · 🟠 changes requested · ⚪ to do · 🟢 done", ""]
     people = [n for n, *_ in MEMBERS] + sorted({t["who"] for t in tasks} - {n for n, *_ in MEMBERS})
     any_task = False
@@ -300,9 +300,9 @@ def page_tasks(tasks):
 
 def page_minutes(mins):
     P = "site/minutes.md"
-    L = head(P, "Worldvolume", "Each student's record of meetings with Arnab and progress updates in between.")
-    L += ["Since 11 Dec 2026 the Worldvolumes are **private**: each one opens only for that student and Arnab, on "
-          "[the Worldvolume site](https://research-logbook.aiassitantforarnabrudra.workers.dev/) "
+    L = head(P, "Research logbook", "Each student's record of meetings with Arnab and progress updates in between.")
+    L += ["Since 11 Dec 2026 the research logbooks (formerly "Worldvolume") are **private**: each one opens only for that student and Arnab, on "
+          "[the research logbook site](https://research-logbook.aiassitantforarnabrudra.workers.dev/) "
           "(sign in with your IISER email). Entries, topics, actions and both PDFs are there.", ""]
     return P, L + foot(P)
 

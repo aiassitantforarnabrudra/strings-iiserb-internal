@@ -1,37 +1,38 @@
 <img src="assets/banner.svg" alt="pointless@iiserb" width="100%">
 
-<p align="center"><a href="../README.md">Home</a> &nbsp;·&nbsp; <a href="tasks.md">Actions</a> &nbsp;·&nbsp; <a href="minutes.md">Worldvolume</a> &nbsp;·&nbsp; <a href="calendars.md">Calendars</a> &nbsp;·&nbsp; <a href="reports.md">Notes</a> &nbsp;·&nbsp; <b>Guide</b></p>
+<p align="center"><a href="../README.md">Home</a> &nbsp;·&nbsp; <a href="tasks.md">Actions</a> &nbsp;·&nbsp; <a href="minutes.md">Research logbook</a> &nbsp;·&nbsp; <a href="calendars.md">Calendars</a> &nbsp;·&nbsp; <a href="reports.md">Notes</a> &nbsp;·&nbsp; <b>Guide</b></p>
 
 # Guide
 
-The shared workspace of the strings group at IISER Bhopal. Everyone in the group can see everyone's Worldvolume, actions and reports, so you can read each other's notes, summaries and calculations. Arnab's feedback on your work comes to you privately by email.
+The shared workspace of the strings group at IISER Bhopal. Notes, Mathematica packages, arXivWatch and the calendars are shared with the whole group. Each student's **research logbook** is private: only that student and Arnab can open it. Arnab's feedback on your work comes to you privately by email.
 
 ## The internal website
 
-Everything here is also on the **[internal website](https://strings-iiserb-internal.aiassitantforarnabrudra.workers.dev)**: the dashboard, each student's Worldvolume with PDFs and actions, the calendars and the reports. Only group members can open it. Enter your IISER email and type the code that's emailed to you. If your address isn't accepted, ask Arnab to add it.
+Everything here is also on the **[internal website](https://strings-iiserb-internal.aiassitantforarnabrudra.workers.dev)**: the dashboard, the calendars, notes, packages and arXivWatch. Only group members can open it. Enter your IISER email and type the code that's emailed to you. If your address isn't accepted, ask Arnab to add it.
 
-## How it works
+## Your research logbook
 
-Your **Worldvolume** is the record of your work with Arnab: the minutes of every meeting, and the actions that come out of them.
+Your **research logbook** (formerly "Worldvolume") is the record of your work with Arnab: every meeting, the progress updates in between, filed by topic, and the actions that come out of them. It lives on its own private site, **[research logbook](https://research-logbook.aiassitantforarnabrudra.workers.dev/)**, and opens only for you and Arnab (same IISER email login).
 
 | Step | What happens |
 | --- | --- |
-| 1. Meeting | After each meeting, add a Worldvolume entry: **＋ Add entry** on your card on the website. It already lists your open actions. |
-| 2. Actions | Each `@KEY to …` line becomes a tracked action with a number (`#21`). Add `due 20 Dec` for a deadline and `report` if a write-up is needed. Actions with a deadline go on the Deadlines calendar and you're invited. |
+| 1. Entry | After each meeting (or for an update in between), click **＋ New entry** on your logbook page: pick the type and date, then one row per point with its topic. **＋ New topic** adds a topic. |
+| 2. Actions | A point starting `@KEY to …` becomes a tracked action with a number (`#21`). Add `due 20 Dec` for a deadline and `report` if a write-up is needed. Actions with a deadline go on the Deadlines calendar and you're emailed. |
 | 3. Reminders | Actions with a deadline get a reminder 2 days before, and a nudge every few days when overdue. Actions without one stay open until you mark them done. |
 | 4. Done | In your next entry, write `Done #21`. For a `report` action, hand in the report too (see below). |
-| 5. Approval | Arnab approves it, or asks for changes. **His feedback is private:** the details come to you by email, and GitHub only shows `approved` or `changes-requested`. |
-| 6. Closed | When approved, the action closes everywhere: website, GitHub and calendar. |
+| 5. Approval | Arnab approves it, or asks for changes. **His feedback is private:** the details come to you by email. |
+| 6. Closed | When approved, the action closes on your logbook page and on the calendar. |
 
-Only Arnab approves and closes actions. When he assigns something outside a meeting, it appears in your Worldvolume as a short note written by him.
+**Changing an entry:** use **Edit** or **Delete** on the entry. Nothing is ever lost: the original stays, crossed out and marked "replaced" or "deleted". The page has two views, **By date** and **By topic**, with the matching PDF.
 
-The full guide to writing entries is in [the Worldvolume guide](../minutes/README.md).
+**By email:** you can also email the secretary with the subject `Logbook <date>` (a meeting) or `Update <date>` (a progress update) and your points as plain lines.
+
+Only Arnab approves and closes actions. When he assigns something outside a meeting, it appears in your logbook as a short note written by him.
 
 ## Handing in a report
 
 1. **On GitHub:** copy `reports/_template.md` into your folder, e.g. `reports/rahul-shaw/2026-12-15-jc-slides.md`, fill it in, and add any PDFs or notebooks beside it. Mention the action number (`#21`) in the report.
-2. **On the action:** drag the PDF into a comment on the action's issue.
-3. **By email:** reply to the email about the action with the report attached. PointlessClaude files it in your folder and links it on the action.
+2. **By email:** reply to the email about the action with the report attached. PointlessClaude files it in your folder and links it on the action.
 
 ## Notes
 
@@ -54,13 +55,13 @@ The **Admin** tab lists group duties and who holds them, such as journal club or
 
 | Label | Use |
 | --- | --- |
-| `action` | An action from a Worldvolume entry |
+| `action` | An action from a research logbook entry (in the private logbook repository) |
 | `report` | The action needs a write-up |
 | `review` | Marked done, waiting for Arnab's approval |
 | `changes-requested` | Arnab asked for changes (details by email) |
 | `approved` | Approved by Arnab |
 | `in-progress` · `blocked` | Optional, if you want to show it |
-| `minutes` | A Worldvolume form (closed automatically once it's added) |
+| `minutes` | A research logbook entry (closed automatically once it's added) |
 
 ## Links
 
