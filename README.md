@@ -1,6 +1,6 @@
 <img src="site/assets/banner.svg" alt="pointless@iiserb" width="100%">
 
-<p align="center"><b>Home</b> &nbsp;·&nbsp; <a href="site/tasks.md">Actions</a> &nbsp;·&nbsp; <a href="site/minutes.md">Worldvolume</a> &nbsp;·&nbsp; <a href="site/calendars.md">Calendars</a> &nbsp;·&nbsp; <a href="site/reports.md">Notes</a> &nbsp;·&nbsp; <a href="site/guide.md">Guide</a></p>
+<p align="center"><b>Home</b> &nbsp;·&nbsp; <a href="site/tasks.md">Actions</a> &nbsp;·&nbsp; <a href="site/minutes.md">Research logbook</a> &nbsp;·&nbsp; <a href="site/calendars.md">Calendars</a> &nbsp;·&nbsp; <a href="site/reports.md">Notes</a> &nbsp;·&nbsp; <a href="site/guide.md">Guide</a></p>
 
 # Group dashboard
 
@@ -16,7 +16,7 @@ Everything the group is working on, in one place. Updated 11 Dec. **Open the [in
 
 ## Quick actions
 
-[**🔒 Worldvolume (private)**](https://research-logbook.aiassitantforarnabrudra.workers.dev/) &nbsp;·&nbsp; [Report template](reports/_template.md) &nbsp;·&nbsp; [How it works](site/guide.md)
+[**🔒 Research logbook (private)**](https://research-logbook.aiassitantforarnabrudra.workers.dev/) &nbsp;·&nbsp; [Report template](reports/_template.md) &nbsp;·&nbsp; [How it works](site/guide.md)
 
 ## Needs attention
 
@@ -33,4 +33,4 @@ No deadlines in the next two weeks.
 
 ---
 
-<sub>Built automatically from this repository on 11 Dec 2026, 00:54 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
+<sub>Built automatically from this repository on 11 Dec 2026, 00:57 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>

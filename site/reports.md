@@ -1,6 +1,6 @@
 <img src="assets/banner.svg" alt="pointless@iiserb" width="100%">
 
-<p align="center"><a href="../README.md">Home</a> &nbsp;·&nbsp; <a href="tasks.md">Actions</a> &nbsp;·&nbsp; <a href="minutes.md">Worldvolume</a> &nbsp;·&nbsp; <a href="calendars.md">Calendars</a> &nbsp;·&nbsp; <b>Notes</b> &nbsp;·&nbsp; <a href="guide.md">Guide</a></p>
+<p align="center"><a href="../README.md">Home</a> &nbsp;·&nbsp; <a href="tasks.md">Actions</a> &nbsp;·&nbsp; <a href="minutes.md">Research logbook</a> &nbsp;·&nbsp; <a href="calendars.md">Calendars</a> &nbsp;·&nbsp; <b>Notes</b> &nbsp;·&nbsp; <a href="guide.md">Guide</a></p>
 
 # Notes
 
@@ -13,4 +13,4 @@ See an [example of a finished report](../reports/_example/) for the expected lev
 
 ---
 
-<sub>Built automatically from this repository on 11 Dec 2026, 00:54 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
+<sub>Built automatically from this repository on 11 Dec 2026, 00:57 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>

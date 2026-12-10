@@ -301,7 +301,7 @@ def page_tasks(tasks):
 def page_minutes(mins):
     P = "site/minutes.md"
     L = head(P, "Research logbook", "Each student's record of meetings with Arnab and progress updates in between.")
-    L += ["Since 11 Dec 2026 the research logbooks (formerly "Worldvolume") are **private**: each one opens only for that student and Arnab, on "
+    L += ["Since 11 Dec 2026 the research logbooks (formerly 'Worldvolume') are **private**: each one opens only for that student and Arnab, on "
           "[the research logbook site](https://research-logbook.aiassitantforarnabrudra.workers.dev/) "
           "(sign in with your IISER email). Entries, topics, actions and both PDFs are there.", ""]
     return P, L + foot(P)
