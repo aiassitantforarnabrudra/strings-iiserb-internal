@@ -239,7 +239,96 @@ def away_row(a, now):
             f'<div class="s">{E(a.get("where") or "Away from IISER Bhopal")}</div></div><div style="text-align:right">{right}</div></div>')
 
 
-def build_calendar(tasks, cal):
+# ---------------------------------------------------------------- past leaves (Arnab, 10 Dec 2026)
+# data/leaves.json keeps every trip from the Travel calendar once it has ended (the daily run appends to it;
+# calendar.json only holds current and future trips). Ended trips still in calendar.json are merged in too.
+ACADEMIC = re.compile(r"academic|conference|school|workshop|seminar|symposium|colloquium|lecture|talk|visit|collaborat|meeting|NSM", re.I)
+KIND_LABEL = {"leave": "Leave", "academic": "Academic", "other": "Not specified"}
+
+
+def leave_kind(a):
+    k = (a.get("kind") or "").strip().lower()
+    if k in KIND_LABEL:
+        return k
+    w = (a.get("where") or "").strip()
+    return "academic" if ACADEMIC.search(w) else ("leave" if w else "other")
+
+
+def load_past(cal):
+    try:
+        logged = json.loads((ROOT / "data" / "leaves.json").read_text()).get("leaves", [])
+    except Exception:
+        logged = []
+    seen, out = set(), []
+    for a in list(logged) + list(cal["away"]):
+        st, en = iso(a.get("start", "")), iso(a.get("end", ""))
+        k = (a.get("name"), a.get("start"), a.get("end"))
+        if st and en and en < S.TODAY and k not in seen:
+            seen.add(k)
+            out.append(dict(a, kind=leave_kind(a)))
+    return sorted(out, key=lambda a: (a["start"], a["name"]), reverse=True)
+
+
+def days_in(a, year=None):
+    st, en = iso(a["start"]), iso(a["end"])
+    if year is not None:
+        st, en = max(st, dt.date(year, 1, 1)), min(en, dt.date(year, 12, 31))
+    return max(0, (en - st).days + 1)
+
+
+def split_days(trips, year):
+    d = {k: 0 for k in KIND_LABEL}
+    for a in trips:
+        d[a["kind"]] += days_in(a, year)
+    return d
+
+
+def split_text(d):
+    return " · ".join(f"{KIND_LABEL[k]} {n}" for k, n in d.items() if n)
+
+
+def past_row(a, who=True, year=None):
+    st, en = iso(a["start"]), iso(a["end"])
+    n, full = (days_in(a, year) if year else days_in(a)), days_in(a)
+    chipcls = {"academic": "prog", "leave": "", "other": ""}[a["kind"]]
+    when = S.fmt(st) if st == en else f"{S.fmt(st)} – {S.fmt(en)}"
+    title = E(a.get("name", "")) if who else E(a.get("where") or "Away from IISER Bhopal")
+    sub = E(a.get("where") or "Away from IISER Bhopal") if who else ""
+    return (f'<div class="row"><span class="dot {chipcls}"></span><div><div class="t">{title}</div>'
+            + (f'<div class="s">{sub}</div>' if sub else "") +
+            f'</div><div style="text-align:right"><div class="when">{when}</div>'
+            f'<span class="chip {chipcls}">{KIND_LABEL[a["kind"]]}</span> <span class="muted">{n} day{"s" if n != 1 else ""}{f" of {full}" if n != full else ""}</span></div></div>')
+
+
+def past_leaves_html(past, who=None):
+    """Past leaves grouped by year, newest first. who=None: everyone, with days per person; else one person's."""
+    if not past:
+        return '<div class="card rows"><p class="none">No past leaves recorded yet.</p></div>' if who is None else ""
+    years = sorted({y for a in past for y in range(iso(a["start"]).year, iso(a["end"]).year + 1)}, reverse=True)
+    blocks = []
+    for i, y in enumerate(years):
+        touching = [a for a in past if days_in(a, y)]
+        tot = split_days(touching, y)
+        head = (f'<span class="d">{y}</span> <span class="muted">· {len(touching)} trip{"s" if len(touching) != 1 else ""} · '
+                f'{sum(tot.values())} days away{(" (" + split_text(tot) + ")") if who else ""}</span>')
+        inner = ""
+        if who is None:
+            people = by_surname({a["name"] for a in touching})
+            rows = []
+            for p in people:
+                d = split_days([a for a in touching if a["name"] == p], y)
+                rows.append(f'<div class="row"><span class="dot"></span><div><div class="t">{E(p)}</div><div class="s">{E(split_text(d))}</div></div>'
+                            f'<div style="text-align:right"><div class="when">{sum(d.values())} days</div></div></div>')
+            inner += f'<h4 class="subh" style="font-size:14px">Days away in {y}, per person</h4><div class="card rows">{"".join(rows)}</div>'
+            inner += f'<h4 class="subh" style="font-size:14px">Trips</h4>'
+        inner += '<div class="card rows">' + "".join(past_row(a, who is None, y) for a in touching) + "</div>"
+        blocks.append(f'<details class="mtg"{" open" if i == 0 else ""}><summary>{head}</summary>{inner}</details>')
+    note = ('<p class="muted" style="margin:8px 0 0">A trip over New Year appears under both years, with its days split between them. '
+            'Leave = personal leave; Academic = conferences, schools, visits and talks.</p>')
+    return "".join(blocks) + note
+
+
+def build_calendar(tasks, cal, past=()):
     tabs = "".join(f'<button role="tab" id="t-{c[4]}" aria-selected="{"true" if i == 0 else "false"}" aria-controls="p-{c[4]}">{E(c[0])}</button>'
                    for i, c in enumerate(S.CALENDARS))
     head = pagehead("Calendar", "Talks, who's away, and deadlines: a summary first, the full calendar below. "
@@ -254,7 +343,8 @@ def build_calendar(tasks, cal):
     summary = {
         "talks": '<h3 class="sumh">Next talks</h3><div class="card rows">' + ("".join(talk_card(t) for t in talks) or '<p class="none">No talks scheduled yet.</p>') + "</div>" + upd,
         "travel": ('<div class="grid2"><div><h3 class="sumh">Away now</h3><div class="card rows">' + ("".join(away_row(a, True) for a in now) or '<p class="none">Everyone is at IISER Bhopal.</p>') +
-                   '</div></div><div><h3 class="sumh">Next 30 days</h3><div class="card rows">' + ("".join(away_row(a, False) for a in later) or '<p class="none">No trips planned.</p>') + "</div></div></div>" + upd),
+                   '</div></div><div><h3 class="sumh">Next 30 days</h3><div class="card rows">' + ("".join(away_row(a, False) for a in later) or '<p class="none">No trips planned.</p>') + "</div></div></div>" + upd +
+                   '<h3 class="sumh" id="past-leaves" style="margin-top:26px">Past leaves</h3>' + past_leaves_html(list(past))),
         "tasks": '<h3 class="sumh">Next three weeks</h3><div class="card rows">' + ("".join(task_row(t) for t in dl) or '<p class="none">No deadlines in the next three weeks.</p>') +
                  '</div><p class="muted" style="margin:10px 0 0">Actions without a deadline are on the <a href="worldvolume.html">Worldvolume</a> page.</p>',
     }
@@ -683,7 +773,7 @@ def minutes_block(m):
 
 
 # ---------------------------------------------------------------- members
-def build_members(tasks, mins, cal, reports, duties, pkgs=()):
+def build_members(tasks, mins, cal, reports, duties, pkgs=(), past=()):
     keys = keys_by_name(mins)
     slugs = {n: sl for n, _, sl, _ in S.MEMBERS}
     mbyname = {m["name"]: m for m in mins}
@@ -726,6 +816,10 @@ def build_members(tasks, mins, cal, reports, duties, pkgs=()):
             contrib = (f'<div class="rows contrib">{"".join(parts)}</div>' if parts else "")
             if m and m["tex"] and m["n"]:
                 contrib += minutes_block(m)
+            mine = [a for a in past if a.get("name") == name]
+            if mine:
+                contrib += ('<h3 class="subh">Past leaves <a class="muted" style="font-weight:400" href="calendar.html#travel">(all members)</a></h3>'
+                            + past_leaves_html(mine, who=name))
             cards.append(f'<div class="mcard" id="{E(slugs.get(name, ""))}"><div class="mhead"><div><h2>{E(name)}</h2>'
                          f'<span class="muted">{" · ".join(E(x) for x in [role, ("Joined " + JOINED[name]) if name in JOINED else "", MILESTONE.get(name, "")] if x)}</span></div><div class="topics" style="margin:0">{badges}</div></div>'
                          f'<p class="contact">{" · ".join(contact) or "<span class=muted>No contact details yet.</span>"}</p>{contrib}</div>')
@@ -781,12 +875,13 @@ def main():
     for old in ("tasks.html", "minutes.html", "calendars.html", "reports.html"):   # renamed or merged
         (WEB / old).unlink(missing_ok=True)
     cal = load_cal()
+    past = load_past(cal)
     duties = load_admin()
     pkgs = all_packages()
     papers = load_arxiv()
     arxiv_files(papers)
     out = {"worldvolume.html": build_worldvolume(tasks, mins),
-           "calendar.html": build_calendar(tasks, cal), "notes.html": build_notes(reps), "members.html": build_members(tasks, mins, cal, reps, duties, pkgs),
+           "calendar.html": build_calendar(tasks, cal, past), "notes.html": build_notes(reps), "members.html": build_members(tasks, mins, cal, reps, duties, pkgs, past),
            "mathematica.html": build_mathematica(pkgs), "arxivwatch.html": build_arxivwatch(papers),
            "admin.html": build_admin(duties), "how-we-work.html": build_howwework(), "index.html": build_home(tasks, mins, duties),
            "guide.html": build_guide()}

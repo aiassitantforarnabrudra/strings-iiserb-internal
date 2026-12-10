@@ -1,0 +1,4 @@
+{
+  "note": "Past leaves: every trip from the Travel calendar once it has ended, kept permanently (calendar.json only holds current and future trips). Appended by PointlessClaude's daily run, never rewritten. kind is \"leave\" (personal leave), \"academic\" (conference, school, workshop, visit, talk) or \"other\" (purpose not given). end is the last day away, inclusive. Read by tools/build_web.py.",
+  "leaves": []
+}
