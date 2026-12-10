@@ -18,7 +18,7 @@ ROOT = S.ROOT
 WEB = ROOT / "web"
 E = html.escape
 TABS = [("Home", "index.html"), ("Calendar", "calendar.html"), ("Notes", "notes.html"),
-        ("Members", "members.html"), ("Research logbook", "worldvolume.html"),
+        ("Members", "members.html"),
         ("Mathematica", "mathematica.html"), ("arXivWatch", "arxivwatch.html"), ("Admin", "admin.html"),
         ("How we work", "how-we-work.html"), ("Guide", "guide.html")]
 SECRETARY = "aiassitantforarnabrudra@gmail.com"
@@ -327,7 +327,7 @@ def build_calendar(tasks, cal, past=()):
                    '</div></div><div><h3 class="sumh">Next 30 days</h3><div class="card rows">' + ("".join(away_row(a, False) for a in later) or '<p class="none">No trips planned.</p>') + "</div></div></div>" + upd +
                    '<h3 class="sumh" id="past-leaves" style="margin-top:26px">Past leaves</h3>' + past_leaves_html(list(past))),
         "tasks": '<h3 class="sumh">Next three weeks</h3><div class="card rows">' + ("".join(task_row(t) for t in dl) or '<p class="none">No deadlines in the next three weeks.</p>') +
-                 '</div><p class="muted" style="margin:10px 0 0">Actions without a deadline are in each student\'s <a href="worldvolume.html">research logbook</a>.</p>',
+                 '</div><p class="muted" style="margin:10px 0 0">Actions without a deadline are in each student\'s research logbook (🔒 links on <a href="members.html">Members</a>).</p>',
     }
     panels = []
     for i, (name, calname, desc, cid, anchor) in enumerate(S.CALENDARS):
