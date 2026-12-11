@@ -434,6 +434,15 @@ TALK_STEPS = (
     '<li><b>Booking:</b> email the physics office, for a classroom or for discussion room 111.</li>'
     '<li><b>Announcement:</b> once everything is fixed, email the assistant with the speaker, topic, time and venue.</li>'
     f'<li><b>Contacts and reminders:</b> ask <a href="mailto:{SECRETARY}?subject=Talk%3A%20">the AI assistant</a> whom to email and when to send reminders.</li>'
+    '</ol></div>'
+    # Arnab, 12 Dec 2026: an external speaker needs everything above, plus the invitation and the visitor hostel.
+    '<div class="card checklist"><h2 class="sec">Group coordinator: inviting an external speaker</h2><ol>'
+    '<li><b>Everything above:</b> all the steps for an internal speaker.</li>'
+    '<li><b>Invitation:</b> send the invitation to the speaker. Say that we will take care of local hospitality; '
+    'say nothing about travel.</li>'
+    '<li><b>Dates:</b> once the invitation is accepted, confirm the dates with the speaker.</li>'
+    '<li><b>Visitor hostel:</b> book the visitor hostel (VH) through CAR. Filling in the form is not enough: '
+    'follow it up until the booking is confirmed, so that the paper does not get stuck somewhere.</li>'
     '</ol></div>')
 
 
