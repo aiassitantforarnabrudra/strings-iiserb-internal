@@ -4,7 +4,7 @@
 
 # Group dashboard
 
-Everything the group is working on, in one place. Updated 11 Dec. **Open the [internal website](https://strings-iiserb-internal.aiassitantforarnabrudra.workers.dev)** for the nicer view (sign in with your IISER email).
+Everything the group is working on, in one place. Updated 12 Dec. **Open the [internal website](https://strings-iiserb-internal.aiassitantforarnabrudra.workers.dev)** for the nicer view (sign in with your IISER email).
 
 <table><tr>
 <td align="center"><h2>0</h2>open tasks</td>
@@ -33,4 +33,4 @@ No deadlines in the next two weeks.
 
 ---
 
-<sub>Built automatically from this repository on 11 Dec 2026, 21:53 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
+<sub>Built automatically from this repository on 12 Dec 2026, 00:12 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
