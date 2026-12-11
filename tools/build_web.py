@@ -425,6 +425,19 @@ def admin_mail():
     return f"mailto:{SECRETARY}?subject=" + "Admin%3A%20"
 
 
+# Arnab, 11 Dec 2026: the group coordinator's checklist for a talk by an internal speaker.
+TALK_STEPS = (
+    '<div class="card checklist"><h2 class="sec">Group coordinator: organising a talk by an internal speaker</h2><ol>'
+    '<li><b>Class times:</b> confirm the class times of the faculty members, so the talk does not clash with their teaching.</li>'
+    '<li><b>Audience:</b> check the audience size, so the room is big enough.</li>'
+    '<li><b>Room:</b> check which rooms are free at that time.</li>'
+    '<li><b>Booking:</b> for a classroom, send one email to Hari\'s office and the physics office together. '
+    'For discussion room 111, email only the physics office.</li>'
+    '<li><b>Announcement:</b> once everything is fixed, email the assistant with the speaker, topic, time and venue.</li>'
+    f'<li><b>Contacts and reminders:</b> ask <a href="mailto:{SECRETARY}?subject=Talk%3A%20">the secretary</a> whom to email and when to send reminders.</li>'
+    '</ol></div>')
+
+
 def build_admin(duties):
     head = pagehead("Administrative works", "Duties people in the group hold: committees, coordination, organising. Not everyone has one. "
                     "To add, change or end a duty, email the secretary with the subject “Admin: …”.",
@@ -434,7 +447,8 @@ def build_admin(duties):
     body = (f'<section class="band"><div class="wrap"><div class="card rows">'
             f'{"".join(duty_row(d) for d in ds) or "<p class=\"none\">No duties listed yet.</p>"}</div>'
             '<p class="muted" style="margin-top:14px">Example email: <b>Admin: Rahul Shaw, journal club coordinator from January 2027</b>. '
-            'To end one: <b>Admin: remove Rahul Shaw, journal club coordinator</b>. Changes from Arnab appear the next morning; others are checked with him first.</p></div></section>')
+            'To end one: <b>Admin: remove Rahul Shaw, journal club coordinator</b>. Changes from Arnab appear the next morning; others are checked with him first.</p>'
+            f'{TALK_STEPS}</div></section>')
     return page("admin.html", "Administrative works", head, body)
 
 

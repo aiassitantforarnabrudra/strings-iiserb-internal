@@ -188,3 +188,9 @@ pre.code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 .pagehead .pkrules li{margin:3px 0}
 .pagehead .pkrules b{color:var(--chalk)}
 .mcard .links .btn.solid{background:light-dark(var(--slate),var(--chalk));color:light-dark(var(--chalk),var(--slate));border-color:light-dark(var(--slate),var(--chalk))}
+
+/* Admin: the coordinator's checklist (11 Dec 2026) */
+.checklist{margin-top:28px;padding:18px 22px}
+.checklist .sec{font-size:clamp(18px,2.2vw,22px);margin-bottom:8px}
+.checklist ol{margin:0;padding-left:22px}
+.checklist li{margin:6px 0}
