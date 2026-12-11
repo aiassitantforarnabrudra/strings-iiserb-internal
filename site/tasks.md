@@ -13,4 +13,4 @@ No tasks yet. When Arnab assigns one, it appears here, on the Deadlines calendar
 
 ---
 
-<sub>Built automatically from this repository on 11 Dec 2026, 13:51 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
+<sub>Built automatically from this repository on 11 Dec 2026, 14:04 IST. Don't edit this page: it's regenerated. Public site: [aiassitantforarnabrudra.github.io/strings-iiserb](https://aiassitantforarnabrudra.github.io/strings-iiserb). Questions: aiassitantforarnabrudra@gmail.com</sub>
