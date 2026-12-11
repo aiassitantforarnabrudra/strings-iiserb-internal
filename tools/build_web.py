@@ -425,6 +425,30 @@ def admin_mail():
     return f"mailto:{SECRETARY}?subject=" + "Admin%3A%20"
 
 
+# Arnab, 12 Dec 2026: the invitation, sent by the coordinator in their own name; local hospitality only, nothing on travel.
+INVITE = """Subject: Invitation to visit IISER Bhopal
+
+Dear Prof. [Name],
+
+We are happy to invite you to visit the Indian Institute of Science Education and Research Bhopal (IISERB) for scientific collaboration and interactions with the members of the strings@iiserb group, between [start date] and [end date], [year]. We would also be glad if you could give a talk, or a series of lectures, during your visit.
+
+We will take care of your local hospitality during your stay in Bhopal.
+
+We look forward to welcoming you to the Institute.
+
+With best regards,
+[Your name]
+strings@iiserb group, Department of Physics
+Indian Institute of Science Education and Research Bhopal
+Bhopal Bypass Road, Bhauri, Bhopal 462 066, Madhya Pradesh, India"""
+
+COPY_JS = """<script>document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){
+var el=document.getElementById(b.dataset.copy),t=el?el.textContent:'',old=b.textContent;
+function done(){b.textContent='Copied';setTimeout(function(){b.textContent=old},1500)}
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');done()}
+})})</script>"""
+
+
 # Arnab, 11 Dec 2026: the group coordinator's checklist for a talk by an internal speaker.
 TALK_STEPS = (
     '<div class="card checklist"><h2 class="sec">Group coordinator: organising a talk by an internal speaker</h2><ol>'
@@ -438,12 +462,16 @@ TALK_STEPS = (
     # Arnab, 12 Dec 2026: an external speaker needs everything above, plus the invitation and the visitor hostel.
     '<div class="card checklist"><h2 class="sec">Group coordinator: inviting an external speaker</h2><ol>'
     '<li><b>Everything above:</b> all the steps for an internal speaker.</li>'
-    '<li><b>Invitation:</b> send the invitation to the speaker. Say that we will take care of local hospitality; '
-    'say nothing about travel.</li>'
+    '<li><b>Invitation:</b> send the invitation to the speaker, in your own name. Say that we will take care of '
+    'local hospitality; say nothing about travel. Use the template below.</li>'
     '<li><b>Dates:</b> once the invitation is accepted, confirm the dates with the speaker.</li>'
     '<li><b>Visitor hostel:</b> book the visitor hostel (VH) through CAS. Filling in the form is not enough: '
     'follow it up until the booking is confirmed, so that the paper does not get stuck somewhere.</li>'
-    '</ol></div>')
+    '</ol>'
+    '<h3 class="tplh">Invitation template</h3>'
+    '<pre class="tpl" id="invite">' + E(INVITE) + '</pre>'
+    '<button type="button" class="btn ghost copy" data-copy="invite">Copy the template</button>'
+    '</div>')
 
 
 def build_admin(duties):
@@ -457,7 +485,7 @@ def build_admin(duties):
             '<p class="muted" style="margin-top:14px">Example email: <b>Admin: Rahul Shaw, journal club coordinator from January 2027</b>. '
             'To end one: <b>Admin: remove Rahul Shaw, journal club coordinator</b>. Changes from Arnab appear the next morning; others are checked with him first.</p>'
             f'{TALK_STEPS}</div></section>')
-    return page("admin.html", "Administrative works", head, body)
+    return page("admin.html", "Administrative works", head, body, COPY_JS)
 
 
 # ---------------------------------------------------------------- Mathematica packages

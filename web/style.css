@@ -194,3 +194,6 @@ pre.code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 .checklist .sec{font-size:clamp(18px,2.2vw,22px);margin-bottom:8px}
 .checklist ol{margin:0;padding-left:22px}
 .checklist li{margin:6px 0}
+.checklist .tplh{font-size:16px;margin:18px 0 8px}
+.checklist .tpl{white-space:pre-wrap;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 12px;color:var(--ink)}
+.checklist .btn.ghost.copy{color:var(--ink);border-color:var(--line);background:transparent;cursor:pointer}
