@@ -427,6 +427,7 @@ def admin_mail():
 
 # Arnab, 12 Dec 2026: the invitation, sent by the coordinator in their own name; local hospitality only, nothing on travel.
 INVITE = """Subject: Invitation to visit IISER Bhopal
+Cc: rudra@iiserb.ac.in
 
 Dear Prof. [Name],
 
@@ -462,7 +463,7 @@ TALK_STEPS = (
     # Arnab, 12 Dec 2026: an external speaker needs everything above, plus the invitation and the visitor hostel.
     '<div class="card checklist"><h2 class="sec">Group coordinator: inviting an external speaker</h2><ol>'
     '<li><b>Everything above:</b> all the steps for an internal speaker.</li>'
-    '<li><b>Invitation:</b> send the invitation to the speaker, in your own name. Say that we will take care of '
+    '<li><b>Invitation:</b> send the invitation to the speaker, in your own name, with Arnab in cc. Say that we will take care of '
     'local hospitality; say nothing about travel. Use the template below.</li>'
     '<li><b>Dates:</b> once the invitation is accepted, confirm the dates with the speaker.</li>'
     '<li><b>Visitor hostel:</b> book the visitor hostel (VH) through CAS. Filling in the form is not enough: '
