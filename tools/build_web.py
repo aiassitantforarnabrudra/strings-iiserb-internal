@@ -431,8 +431,7 @@ TALK_STEPS = (
     '<li><b>Class times:</b> confirm the class times of the faculty members, so the talk does not clash with their teaching.</li>'
     '<li><b>Audience:</b> check the audience size, so the room is big enough.</li>'
     '<li><b>Room:</b> check which rooms are free at that time.</li>'
-    '<li><b>Booking:</b> for a classroom, send one email to Hari\'s office and the physics office together. '
-    'For discussion room 111, email only the physics office.</li>'
+    '<li><b>Booking:</b> email the physics office, for a classroom or for discussion room 111.</li>'
     '<li><b>Announcement:</b> once everything is fixed, email the assistant with the speaker, topic, time and venue.</li>'
     f'<li><b>Contacts and reminders:</b> ask <a href="mailto:{SECRETARY}?subject=Talk%3A%20">the secretary</a> whom to email and when to send reminders.</li>'
     '</ol></div>')
