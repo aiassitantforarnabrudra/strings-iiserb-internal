@@ -1,5 +1,5 @@
-/* strings@iiserb internal: same slate noticeboard look as the public site */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1314);--ink:light-dark(#111618,#e9eeee);--mute:light-dark(#56626a,#93a0a3);--slate:#1d2427;--chalk:#eef2f1;--chalk2:#b7c3c4;--line:light-dark(#dfe5e6,#2a3437);--panel:light-dark(#f3f6f6,#141a1c);--card:light-dark(#ffffff,#182023);--red:#e4002b;--amber:#f0a63a;--amberText:light-dark(#9a5a00,#f0a63a);--violet:light-dark(#4b3fb0,#afa9ec);--coral:light-dark(#a8411d,#f0997b);--ok:light-dark(#1f7a4d,#5cc98f);--blue:light-dark(#185fa5,#85b7eb)}
+/* strings@iiserb internal: maroon and cream (Arnab chose option C, 11 Dec 2026) */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#140b0e);--ink:light-dark(#111618,#e9eeee);--mute:light-dark(#56626a,#93a0a3);--slate:#4a1525;--chalk:#fbf5ec;--chalk2:#dcc3c3;--line:light-dark(#ece2d8,#3a242a);--panel:light-dark(#f8f2ec,#1b1013);--card:light-dark(#ffffff,#221418);--red:#e4002b;--amber:#f2c078;--amberText:light-dark(#8a4b00,#f2c078);--violet:light-dark(#4b3fb0,#afa9ec);--coral:light-dark(#a8411d,#f0997b);--ok:light-dark(#1f7a4d,#5cc98f);--blue:light-dark(#185fa5,#85b7eb)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -9,7 +9,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .wrap{max-width:1140px;margin:auto;padding:0 max(5vw,16px)}
 
 /* header with tabs */
-.top{background:var(--slate);color:var(--chalk);position:sticky;top:0;z-index:5;border-bottom:1px solid #2c373a}
+.top{background:var(--slate);color:var(--chalk);position:sticky;top:0;z-index:5;border-bottom:1px solid #5e2233}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 24px;padding-top:12px}
 .brand{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:20px;text-decoration:none;white-space:nowrap;padding:8px 0 14px}
 .brand small{font-family:Inter,sans-serif;font-weight:600;font-size:12px;color:var(--slate);background:var(--amber);border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:3px;letter-spacing:0}
@@ -27,9 +27,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px 24px;margin-top:22px}
 .stat b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(30px,4vw,42px);line-height:1}
 .stat span{font-size:13px;color:var(--chalk2)}
-.stat.red b{color:#ff5a6e}.stat.amb b{color:var(--amber)}.stat.vio b{color:#afa9ec}
+.stat.red b{color:#ffb3c1}.stat.amb b{color:var(--amber)}.stat.vio b{color:#afa9ec}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid #4a585c;color:var(--chalk)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid #7a3a4a;color:var(--chalk)}
 .btn.solid{background:var(--chalk);color:var(--slate);border-color:var(--chalk)}
 .btn.light{border-color:var(--line);color:var(--ink)}
 .btn.light:hover{border-color:var(--ink)}

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T01:17+05:30",
+ "updated": "2026-12-11T15:23+05:30",
  "students": {
   "Aakash Kumar": {
    "entries": 0,
@@ -32,34 +32,34 @@
    "entries_week": 0
   },
   "Prachiti Prasad Athalye": {
-   "entries": 12,
-   "open_actions": 0,
-   "last": "8 Dec 2026",
-   "last_iso": "2026-12-08",
+   "entries": 13,
+   "open_actions": 3,
+   "last": "9 Dec 2026",
+   "last_iso": "2026-12-09",
+   "awaiting": 0,
+   "overdue": 0,
+   "due_week": 0,
+   "entries_week": 2
+  },
+  "Nihit Agarwal": {
+   "entries": 7,
+   "open_actions": 4,
+   "last": "11 Dec 2026",
+   "last_iso": "2026-12-11",
+   "awaiting": 0,
+   "overdue": 0,
+   "due_week": 0,
+   "entries_week": 2
+  },
+  "Chiranjeeb Mahato": {
+   "entries": 8,
+   "open_actions": 8,
+   "last": "7 Dec 2026",
+   "last_iso": "2026-12-07",
    "awaiting": 0,
    "overdue": 0,
    "due_week": 0,
    "entries_week": 1
-  },
-  "Nihit Agarwal": {
-   "entries": 5,
-   "open_actions": 0,
-   "last": "4 Nov 2026",
-   "last_iso": "2026-11-04",
-   "awaiting": 0,
-   "overdue": 0,
-   "due_week": 0,
-   "entries_week": 0
-  },
-  "Chiranjeeb Mahato": {
-   "entries": 6,
-   "open_actions": 0,
-   "last": "30 Oct 2026",
-   "last_iso": "2026-10-30",
-   "awaiting": 0,
-   "overdue": 0,
-   "due_week": 0,
-   "entries_week": 0
   }
  },
  "note": "Counts only (no content) from the private Worldvolume site, research-logbook/public/summary.json. Copied here by the secretary. Read by tools/build_web.py."
