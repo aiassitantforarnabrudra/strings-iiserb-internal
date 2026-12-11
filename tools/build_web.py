@@ -441,7 +441,7 @@ TALK_STEPS = (
     '<li><b>Invitation:</b> send the invitation to the speaker. Say that we will take care of local hospitality; '
     'say nothing about travel.</li>'
     '<li><b>Dates:</b> once the invitation is accepted, confirm the dates with the speaker.</li>'
-    '<li><b>Visitor hostel:</b> book the visitor hostel (VH) through CAR. Filling in the form is not enough: '
+    '<li><b>Visitor hostel:</b> book the visitor hostel (VH) through CAS. Filling in the form is not enough: '
     'follow it up until the booking is confirmed, so that the paper does not get stuck somewhere.</li>'
     '</ol></div>')
 
