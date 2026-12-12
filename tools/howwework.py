@@ -7,6 +7,7 @@ SECTIONS = [
     ("Research integrity", ["<strong>Check your calculations,</strong> and keep notebooks and code in the group repository, clean enough for someone else to rerun.",
                             "<strong>Report a mistake as soon as you find it.</strong> A wrong result caught early is a good thing."]),
     ("Meetings", ["<strong>Always come prepared to present at the blackboard,</strong> even if you're stuck: then present where you're stuck.",
+                  "<strong>Members are strongly encouraged to attend all talks and seminars.</strong>",
                   "<strong>Be on time,</strong> and let everyone know early if you can't make it.",
                   "<strong>Disagree boldly about the physics,</strong> but never let it become personal.",
                   "<strong>Update your minutes right after the meeting:</strong> record what was decided and the new actions."]),
