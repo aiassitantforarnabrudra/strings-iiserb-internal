@@ -110,6 +110,35 @@
       "issue": 12,
       "abstract": "An $(n+2)$-point Compton amplitude has $n$ massless (gluon/photon/graviton) external legs and two massive external legs with the same mass. The structure of all-plus Yang--Mills Compton amplitudes is known at tree level. We present a general form of tree-level all-multiplicity single-minus spin-exponentiated Compton amplitudes without any unphysical spurious poles in the spinor-helicity formalism. This result is valid for massive spin $s \\leq 1$ in gauge theory and $s \\leq 2$ in gravity. We use massless-massless BCFW shifts to calculate the Compton amplitudes in Yang--Mills theory. Then we perform a sum over permutations of the gluon legs of the Yang--Mills Compton amplitudes to get the QED Compton amplitudes. We also use the KLT double copy formalism to get the Compton amplitudes in gravity from the Yang--Mills Compton amplitudes. We further derive the Compton amplitudes in the aforementioned helicity sectors with exponentiated soft factors that encode the information about the massive spin in gauge theory and gravity. This exponentiated soft factor encodes the infinite-spin limit in gauge theory, whereas we constrain the calculation in the gravity case to finite-multipole projection.",
       "summary": "Compact all-multiplicity tree-level Compton amplitudes for a massive spinning particle with one negative-helicity gluon, photon or graviton, free of spurious poles, from Yang–Mills to gravity by double copy. Close to the group's massive spinor-helicity work (PointlessSmash)."
+    },
+    {
+      "id": "2612.18881",
+      "title": "scone: a cone solver for the S-matrix bootstrap",
+      "authors": [
+        "Andrea Guerrieri"
+      ],
+      "category": "hep-th",
+      "published": "2026-12-11",
+      "abstract": "The non-perturbative S-matrix bootstrap carves out the space of scattering amplitudes compatible with causality, crossing and unitarity. In practice, this program can be translated into a convex optimization problem with two difficulties: its constraints come in many forms, and the ansatz for the amplitude is so ill-conditioned that hundreds of digits are needed to solve it. We present scone, a cone solver designed around both. Each constraint is stated in its natural form, and one change of variables, computed once in high precision, removes the ill-conditioning, so that the iterations run in double-double arithmetic. Every answer comes with a certificate, checked in high precision, that nothing compatible with the constraints does better, to the accuracy asked. On five families of problems, from one massive scalar to ten-dimensional supergravity, scone is typically 10 to 26 times faster than SDPB, the standard solver of the field. A pion problem that took 6 h 40 min in 2020 now takes one minute.",
+      "added": "2026-12-14",
+      "by": "Arnab Rudra",
+      "why": "",
+      "issue": 15
+    },
+    {
+      "id": "2612.19003",
+      "title": "Summing up superstring scattering",
+      "authors": [
+        "Lorenz Eberhardt",
+        "Sebastian Mizera"
+      ],
+      "category": "hep-th",
+      "published": "2026-12-11",
+      "abstract": "String theory's perturbative S-matrix is defined as a sum over worldsheet geometries, yet explicit scattering amplitudes beyond tree level at finite energies had remained out of reach until recently. We build on recent methods that convert moduli-space integrals into convergent sums, making the resonance structure of string amplitudes manifest and avoiding the exponential cancellations that plague direct numerical evaluation. This allows us to compute resummed partial waves and quantify inelasticity of the resonances. As a benchmark of our understanding of string perturbation theory, we present the four-graviton amplitude in type II superstring theory with its resonance poles resummed, connecting the low-energy effective field theory regime to high energies. In the high-energy fixed-angle regime, we classify all the dominant complex saddle points which produce increasingly erratic oscillations.",
+      "added": "2026-12-14",
+      "by": "Arnab Rudra",
+      "why": "",
+      "issue": 15
     }
   ]
 }
