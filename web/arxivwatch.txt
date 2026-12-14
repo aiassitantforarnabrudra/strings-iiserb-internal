@@ -1,4 +1,4 @@
-arXivWatch: papers recommended in pointless@iiserb (10), newest first
+arXivWatch: papers recommended in pointless@iiserb (11), newest first
 
 1. scone: a cone solver for the S-matrix bootstrap
    Andrea Guerrieri
@@ -15,43 +15,48 @@ arXivWatch: papers recommended in pointless@iiserb (10), newest first
    https://arxiv.org/abs/2612.17554
    Nominated by Arnab Rudra on 14 Dec 2026: Very interesting AI declaration
 
-4. All-Multiplicity Single-Minus Compton Amplitudes for Spinning Matter
+4. Classical Observables in Scalar Yukawa Theory from Scattering Amplitudes
+   Brijanshi, Lalit Singh Bhandari, Akavoor Manu, Subhendra Mohanty, Arun M. Thalapillil
+   https://arxiv.org/abs/2612.17540
+   Nominated by Arnab Rudra on 14 Dec 2026
+
+5. All-Multiplicity Single-Minus Compton Amplitudes for Spinning Matter
    Raikhik Das
    https://arxiv.org/abs/2612.16933
    Nominated by Arnab Rudra on 11 Dec 2026
    In short: Compact all-multiplicity tree-level Compton amplitudes for a massive spinning particle with one negative-helicity gluon, photon or graviton, free of spurious poles, from Yang–Mills to gravity by double copy. Close to the group's massive spinor-helicity work (PointlessSmash).
 
-5. Spinor-Valued Measure on Punctured Supermoduli
+6. Spinor-Valued Measure on Punctured Supermoduli
    Ron Donagi
    https://arxiv.org/abs/2612.13909
    Nominated by Arnab Rudra on 10 Dec 2026
    In short: A holomorphic measure on the moduli space of super Riemann surfaces with both NS and Ramond punctures, carrying spacetime spinors and obeying Spin(10) Ward identities. A step towards a fully geometric definition of superstring amplitudes with fermions.
 
-6. Opening the Black Box of Feynman Integral Reduction
+7. Opening the Black Box of Feynman Integral Reduction
    Ziwen Wang, Li Lin Yang
    https://arxiv.org/abs/2612.13822
    Nominated by Arnab Rudra on 10 Dec 2026
    In short: A new algebraic structure (a critical-point quotient ring) that picks good master-integral bases and makes integral-reduction coefficients simpler, with big speed-ups on hard multiloop problems. Useful for anyone doing loop computations.
 
-7. Exact Gravitational Bremsstrahlung of a High-Energy Massless--Massive Particle Collision
+8. Exact Gravitational Bremsstrahlung of a High-Energy Massless--Massive Particle Collision
    Lara Bohnenblust, Carl Jordan Eriksen, Jitze Hoogeveen, Gustav Uhre Jakobsen, Jan Plefka
    https://arxiv.org/abs/2612.11900
    Nominated by Arnab Rudra on 10 Dec 2026
    In short: The gravitational waveform of a very energetic massless particle scattering off a light compact body, exact in Newton's constant; its post-Minkowskian series diverges but is Borel summable. A rare all-orders check of the methods used for gravitational waves.
 
-8. Gravitational Path Integral and String Theory
+9. Gravitational Path Integral and String Theory
    Ashoke Sen
    https://arxiv.org/abs/2610.27073
    Nominated by Arnab Rudra on 9 Dec 2026
    In short: A review arguing, through the supersymmetric index, that the gravitational path integral needs stringy input (a string-scale cut-off and the right integration variables) to stay consistent beyond low orders. A good entry point to Sen's recent programme.
 
-9. A New Term in Type II Effective Action
+10. A New Term in Type II Effective Action
    Ashoke Sen
    https://arxiv.org/abs/2607.12031
    Nominated by Arnab Rudra on 9 Dec 2026
    In short: A one-loop term in the type IIA/IIB effective action, the dilaton times the Euler density, that seems to break the soft dilaton theorem; it comes from superconformal ghost zero modes, and it settles a puzzle in black-hole index counting on Calabi–Yau spaces.
 
-10. Extended Supergravity Needs String Scale Cut-off
+11. Extended Supergravity Needs String Scale Cut-off
    Ashoke Sen
    https://arxiv.org/abs/2606.17149
    Nominated by Arnab Rudra on 9 Dec 2026
