@@ -8,6 +8,7 @@ import json
 import pathlib
 import re
 import shutil
+import urllib.parse
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -679,7 +680,12 @@ def arxiv_files(papers):
                    f"  primaryClass  = {{{p.get('category', '')}}},\n"
                    f"  note          = {{{esc(note)}}}\n}}\n")
         txt += [f"{k}. {p['title']}", f"   {authors_short(p.get('authors', []), 8)}",
-                f"   https://arxiv.org/abs/{p['id']}", f"   {note}", ""]
+                f"   https://arxiv.org/abs/{p['id']}", f"   {note}"]
+        if p.get("summary"):
+            txt.append(f"   In short: {p['summary']}")
+        if p.get("volunteers"):
+            txt.append(f"   Presenting: {' and '.join(p['volunteers'])}")
+        txt.append("")
     (WEB / "arxivwatch.bib").write_text("\n".join(bib), encoding="utf-8")
     (WEB / "arxivwatch.txt").write_text("\n".join(txt), encoding="utf-8")
 
@@ -707,6 +713,17 @@ def build_arxivwatch(papers):
         aid = E(p["id"])
         why = f'<p style="margin:6px 0 0"><span class="muted">Nominated by</span> <b>{E(p.get("by", ""))}</b>' + \
               (f': {E(p["why"])}' if p.get("why") else "") + "</p>"
+        # the secretary's 1-2 line summary from the abstract (Arnab, 14 Dec 2026), and who volunteered to present it
+        if p.get("summary"):
+            why += (f'<p style="margin:8px 0 0"><span class="muted">In short</span> {E(p["summary"])} '
+                    f'<span class="muted" style="font-size:12px">(summary by PointlessClaude)</span></p>')
+        vols = [v for v in p.get("volunteers", []) if v]
+        if vols:
+            why += f'<p style="margin:8px 0 0"><span class="chip done">Presenting: {E(" and ".join(vols))}</span></p>'
+        else:
+            subj = urllib.parse.quote(f"Volunteer to present {p['id']}")
+            why += (f'<p style="margin:8px 0 0"><a class="muted" href="mailto:{SECRETARY}?subject={subj}">'
+                    f'🙋 Would you like to present this paper?</a></p>')
         rows.append(f'<div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">'
                     f'<h3 style="margin:0;font-size:18px"><a href="https://arxiv.org/abs/{aid}">{E(p["title"])}</a></h3>'
                     f'<span class="chip">{E(nice_date(p.get("added")))}</span></div>'

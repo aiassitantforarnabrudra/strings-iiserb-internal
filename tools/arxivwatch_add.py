@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Adds papers from an arXivWatch form (an issue labelled "arxivwatch") to data/arxivwatch.json.
 
-Reads ISSUE_BODY and ISSUE (the issue number); fetches each paper's title, authors and category
-from the arXiv API; writes a summary for the issue comment to SUMMARY (default /tmp/arxiv_summary.md).
+Reads ISSUE_BODY and ISSUE (the issue number); fetches each paper's title, authors, category and
+abstract from the arXiv API; writes a summary for the issue comment to SUMMARY (default /tmp/arxiv_summary.md).
 Exits 1 with a one-line message on stderr if the form can't be used.
+Every run also fills in the abstract of any listed paper that has none yet (the secretary writes each
+paper's short "summary" from it). `--backfill` does only that, without a form.
 For local tests without network: ARXIV_META_JSON='{"2606.27928": {"title": ..., "authors": [...], "category": ..., "published": "2026-06-26"}}'"""
 import datetime as dt
 import json
@@ -114,11 +116,36 @@ def fetch(ids):
         out[base] = {"title": title,
                      "authors": [" ".join((a.findtext("a:name", "", ATOM) or "").split()) for a in entry.findall("a:author", ATOM)],
                      "category": cat.get("term") if cat is not None else "",
-                     "published": (entry.findtext("a:published", "", ATOM) or "")[:10]}
+                     "published": (entry.findtext("a:published", "", ATOM) or "")[:10],
+                     "abstract": " ".join((entry.findtext("a:summary", "", ATOM) or "").split())}
     return out
 
 
+def backfill(data):
+    """Fill in missing abstracts; never fails the run (a nomination matters more than an abstract)."""
+    need = [p["id"] for p in data.get("papers", []) if not p.get("abstract")]
+    if not need:
+        return []
+    try:
+        meta = fetch(need)
+    except SystemExit:
+        return []
+    done = []
+    for p in data["papers"]:
+        a = meta.get(p["id"], {}).get("abstract")
+        if a and not p.get("abstract"):
+            p["abstract"] = a
+            done.append(p["id"])
+    return done
+
+
 def main():
+    if "--backfill" in sys.argv:
+        data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {"papers": []}
+        done = backfill(data)
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(json.dumps({"abstracts_added": done}))
+        return
     f = sections(os.environ.get("ISSUE_BODY", ""))
     issue = os.environ.get("ISSUE", "")
     raw = clean(f.get("arxiv paper", ""))
@@ -147,8 +174,10 @@ def main():
         m = meta[i]
         data.setdefault("papers", []).append({"id": i, "title": m["title"], "authors": m["authors"],
                                               "category": m.get("category", ""), "published": m.get("published", ""),
+                                              "abstract": m.get("abstract", ""),
                                               "added": today, "by": who, "why": why, "issue": int(issue) if issue.isdigit() else None})
         lines.append(f"- Added [arXiv:{i}](https://arxiv.org/abs/{i}): {m['title']}")
+    backfill(data)
     DATA.parent.mkdir(exist_ok=True)
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     summary = "\n".join(lines) + "\n\nIt's on the arXivWatch tab of the internal website once the site rebuilds (a minute or two)."

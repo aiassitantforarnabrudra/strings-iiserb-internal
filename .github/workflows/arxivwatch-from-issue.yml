@@ -4,9 +4,11 @@ name: arXivWatch from the form
 # look the paper up on arXiv, add it to data/arxivwatch.json with the date and
 # who nominated it, rebuild the internal site, and close the form with a summary.
 # If something is wrong, it comments what to fix: editing the issue runs this again.
+# Run by hand (workflow_dispatch) it only fills in missing abstracts (tools/arxivwatch_add.py --backfill).
 on:
   issues:
     types: [opened, edited, reopened]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,8 +21,9 @@ concurrency:
 jobs:
   add-paper:
     if: >-
-      github.event.issue.state == 'open' &&
-      contains(github.event.issue.labels.*.name, 'arxivwatch')
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'arxivwatch'))
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -33,7 +36,12 @@ jobs:
         with:
           ref: main
 
+      - name: Fill in missing abstracts (run by hand)
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 tools/arxivwatch_add.py --backfill
+
       - name: Look the paper up and add it to the list
+        if: github.event_name != 'workflow_dispatch'
         run: |
           set +e
           python3 tools/arxivwatch_add.py > /tmp/out.txt 2> /tmp/err.txt
@@ -55,7 +63,19 @@ jobs:
           python3 tools/build_site.py
           python3 tools/build_web.py
 
+      - name: Commit (run by hand)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "PointlessClaude"
+          git config user.email "aiassitantforarnabrudra@gmail.com"
+          git add data/arxivwatch.json README.md site web _redirects
+          if ! git diff --cached --quiet; then
+            git commit -m "arXivWatch: abstracts filled in"
+            for i in 1 2 3; do git pull --rebase --autostash -X theirs && git push && break; sleep 5; done
+          fi
+
       - name: Commit and close the form
+        if: github.event_name != 'workflow_dispatch'
         run: |
           git config user.name "PointlessClaude"
           git config user.email "aiassitantforarnabrudra@gmail.com"
