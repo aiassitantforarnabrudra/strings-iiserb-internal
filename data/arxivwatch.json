@@ -12,7 +12,8 @@
       "added": "2026-12-09",
       "by": "Arnab Rudra",
       "why": "",
-      "issue": 7
+      "issue": 7,
+      "abstract": "Gravitational path integral has had many applications in recent years. Using the example of supersymmetric index, which provides one of the most controlled tests of gravitational path integral, we argue that even in this controlled case, naive gravitational path integral cannot produce consistent results beyond low orders. However one can go further using stringy inputs, e.g. the choice of UV cut-off and the choice of correct path integration variable, without having to do full fledged string calculation. We also discuss to what extent we are led to string scale UV cut-off even if we begin with a supergravity theory without an a priori bias towards string theory. This is a review of mostly published results, but we clarify several details."
     },
     {
       "id": "2607.12031",
@@ -25,7 +26,8 @@
       "added": "2026-12-09",
       "by": "Arnab Rudra",
       "why": "",
-      "issue": 7
+      "issue": 7,
+      "abstract": "We show that the one loop effective action of type IIA and IIB string theories in ten dimensions have terms proportional to the dilaton times the ten dimensional Euler density, in apparent violation of the soft dilaton theorem. This can be traced to the existence of the zero modes of the world-sheet superconformal ghost fields and resolves a puzzle that arose recently in the analysis of black hole index when we compactify these theories on Calabi-Yau manifolds of non-zero Euler number."
     },
     {
       "id": "2606.17149",
@@ -38,7 +40,8 @@
       "added": "2026-12-09",
       "by": "Arnab Rudra",
       "why": "",
-      "issue": 7
+      "issue": 7,
+      "abstract": "Many string compactifications down to four non-compact space-time dimensions with N=8, N=6 and N=4 supersymmetry have BPS black holes carrying pure D-brane charges and preserving four supersymmetries. The string coupling does not flow in these backgrounds and can be set to any arbitrary value. Therefore the supersymmetric index of these black holes must be independent of the string coupling. On the other hand, explicit computation of one loop correction to the index from gravitational path integral is sensitive to the choice of ultraviolet cut-off. We show that if the cut-off scale is chosen to be the string scale in accordance with the rules of string theory, then the dependence of the index on the string coupling disappears in accordance with the expectation from supersymmetry. Similar results are obtained for type II string theories compactified on Calabi-Yau manifolds with zero Euler number. For non-zero Euler number we encounter a puzzle that we discuss but do not fully resolve."
     },
     {
       "id": "2612.11900",
@@ -55,7 +58,8 @@
       "added": "2026-12-10",
       "by": "Arnab Rudra",
       "why": "",
-      "issue": 8
+      "issue": 8,
+      "abstract": "Using resummed worldline quantum field theory, we compute the classical gravitational waveform emitted by the scattering of a high-energy $E$ massless particle off a compact body of mass $m\\ll E$ exactly in Newton's constant $G$ and at leading order in $m/E$ -- the analogue of the first-order self-force waveform. It takes the form of a two-dimensional integral that is readily evaluated numerically after absorbing the infrared divergence into the retarded time. Its post-Minkowskian expansion, which we control at any order, is asymptotic with factorially growing coefficients. Yet, it is Borel summable to the exact waveform. Finally, we compute the total radiated four-momentum of the encounter, confirming recent results for the high-energy limit of two-body scattering."
     },
     {
       "id": "2612.13822",
@@ -69,7 +73,8 @@
       "added": "2026-12-10",
       "by": "Arnab Rudra",
       "why": "",
-      "issue": 9
+      "issue": 9,
+      "abstract": "We uncover a new mathematical structure for Feynman integral reduction based on the critical-point quotient ring. It provides a constructive route to ``good bases'' in which the reduction coefficients take a simpler form. It also organizes these coefficients recursively, making their extensive shared structure explicit. We demonstrate substantial gains in computational efficiency on state-of-the-art multiloop reduction problems. We believe this approach will enable new results in collider phenomenology and deepen our understanding of scattering amplitudes."
     },
     {
       "id": "2612.13909",
@@ -82,7 +87,8 @@
       "added": "2026-12-10",
       "by": "Arnab Rudra",
       "why": "",
-      "issue": 10
+      "issue": 10,
+      "abstract": "We construct a geometric measure for smooth super Riemann surfaces with Ramond and Neveu-Schwarz punctures, whenever the underlying bosonic marked curve is stable. It is holomorphic on the moduli of pairs of super Riemann surfaces with a symplectic matching of their integral homologies. The spin structures and the assignment of NS or Ramond type to each label on the two sides are independent. Ramond punctures carry spacetime spinor coefficients. Undecorated NS markings contribute inverse insertion lines, to be paired with external data. Ramond derivative constraints define perfect matter complexes. Pairing their reduced- constant parts through ordinary topological cohomology produces a shifted cone. For equal total quotient charges, this cone has a local presentation by purely odd bundles of equal rank; its determinant defines a section that is holomorphic everywhere, including at fermion-cohomology jump loci. Matching ordinary periods on the good locus produces a maximal isotropic subbundle of the combined Ramond residue space. A comparison of complexes identifies quotient determinants with the complementary minors of the top exterior tensor. The equal-charge completion is Spin(10)-invariant: it satisfies the full spacetime spin Ward identities, including odd moduli directions. The Ward identities preserve each choice of puncture chiralities. Restricting the construction to the separately balanced sector is insufficient: in a genus-two counterexample we find a nonzero quartic Ward obstruction. We also treat unequal Ramond counts by matching charges relative to their chiral zero-mode values. The coefficients remain regular on the full cover, and the Ward identities hold on components with dense joint good locus."
     },
     {
       "id": "2612.16933",
@@ -95,7 +101,8 @@
       "added": "2026-12-11",
       "by": "Arnab Rudra",
       "why": "",
-      "issue": 12
+      "issue": 12,
+      "abstract": "An $(n+2)$-point Compton amplitude has $n$ massless (gluon/photon/graviton) external legs and two massive external legs with the same mass. The structure of all-plus Yang--Mills Compton amplitudes is known at tree level. We present a general form of tree-level all-multiplicity single-minus spin-exponentiated Compton amplitudes without any unphysical spurious poles in the spinor-helicity formalism. This result is valid for massive spin $s \\leq 1$ in gauge theory and $s \\leq 2$ in gravity. We use massless-massless BCFW shifts to calculate the Compton amplitudes in Yang--Mills theory. Then we perform a sum over permutations of the gluon legs of the Yang--Mills Compton amplitudes to get the QED Compton amplitudes. We also use the KLT double copy formalism to get the Compton amplitudes in gravity from the Yang--Mills Compton amplitudes. We further derive the Compton amplitudes in the aforementioned helicity sectors with exponentiated soft factors that encode the information about the massive spin in gauge theory and gravity. This exponentiated soft factor encodes the infinite-spin limit in gauge theory, whereas we constrain the calculation in the gravity case to finite-multipole projection."
     }
   ]
 }
