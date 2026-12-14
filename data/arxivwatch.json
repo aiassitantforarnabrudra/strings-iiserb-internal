@@ -139,6 +139,21 @@
       "by": "Arnab Rudra",
       "why": "",
       "issue": 15
+    },
+    {
+      "id": "2612.17554",
+      "title": "A bulk Hamiltonian approach to the analytic conformal bootstrap",
+      "authors": [
+        "R Loganayagam",
+        "Avi Wadhwa"
+      ],
+      "category": "hep-th",
+      "published": "2026-12-10",
+      "abstract": "We develop a bulk Hamiltonian approach to the analytic conformal bootstrap by organizing the anomalous dimensions of double-twist primary operators in a bulk non-relativistic expansion. After decoupling the centroid motion, the underlying two-body dynamics in AdS is described by an effective Hamiltonian with a small number of Wilson coefficients. Classical orbital dynamics and quantum perturbation theory then determine the spectrum across radial families in terms of these coefficients. Using existing results from Lorentzian inversion, we determine the single-exchange Wilson coefficients for general spin exchange and show that these few coefficients account for all the available spectral data through second post-Newtonian order, including quantum corrections. The Hamiltonian thus efficiently encodes the spectral information across Regge trajectories in a systematic expansion. Our approach provides a systematic framework for organizing holographic CFT data even beyond single exchange.",
+      "added": "2026-12-14",
+      "by": "Arnab Rudra",
+      "why": "Very interesting AI declaration",
+      "issue": 14
     }
   ]
 }
