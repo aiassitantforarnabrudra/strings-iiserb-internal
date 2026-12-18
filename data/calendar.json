@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T14:30:00+05:30",
+ "updated": "2026-12-18T15:00:00+05:30",
  "note": "Written by PointlessClaude from the Talks and Travel calendars (daily, and when a talk or trip is added). Read by tools/build_web.py.",
  "talks": [],
  "away": [
@@ -32,6 +32,12 @@
    "start": "2026-12-14",
    "end": "2026-12-20",
    "where": "NSM, IIT Kanpur (academic leave)"
+  },
+  {
+   "name": "Chiranjeeb Mahato",
+   "start": "2026-12-19",
+   "end": "2027-01-04",
+   "where": "Home (leave)"
   },
   {
    "name": "Nihit Agarwal",
