@@ -206,6 +206,20 @@
       "by": "Arnab Rudra",
       "why": "",
       "issue": 19
+    },
+    {
+      "id": "2612.28047",
+      "title": "Worldsheet Factorisation and String Scattering in AdS",
+      "authors": [
+        "Luis F. Alday"
+      ],
+      "category": "hep-th",
+      "published": "2026-12-17",
+      "abstract": "We propose a new organisation of the curvature expansion of the $AdS$ Virasoro-Shapiro amplitude. Central to our proposal is a bosonic worldsheet model which can be solved recursively and which we argue captures the highest transcendental weights of the full superstring integrand. The resulting factorisation reduces the maximal transcendental weight to be bootstrapped at order $k$ from $3k$ to $2k$. We exploit this simplification to determine the third curvature correction to the $AdS$ Virasoro-Shapiro amplitude on $AdS_5 \\times S^5$. The result passes highly non-trivial checks against integrability data and yields analytic predictions for the structure constants of the leading Regge trajectory at arbitrary spin, as well as a conjecture for the spectrum of the first subleading trajectory. Finally, we uncover a connection between degeneration limits of the worldsheet and non-perturbative effects in the curvature expansion, which first become relevant at precisely this order.",
+      "added": "2026-12-18",
+      "by": "Arnab Rudra",
+      "why": "",
+      "issue": 17
     }
   ]
 }
