@@ -220,6 +220,23 @@
       "by": "Arnab Rudra",
       "why": "",
       "issue": 17
+    },
+    {
+      "id": "2612.28263",
+      "title": "Global Structures in Spontaneously Broken Gauge Theories",
+      "authors": [
+        "Youngho Go",
+        "Sungwoo Hong",
+        "Sung Mook Lee",
+        "Lian-Tao Wang"
+      ],
+      "category": "hep-th",
+      "published": "2026-12-17",
+      "abstract": "The global structure of a gauge group contains information beyond its Lie algebra and can have important consequences for the spectrum of particles and topological defects. In a spontaneously broken gauge theory, this structure is determined by the precise embedding of the unbroken gauge group into the ultraviolet (UV) gauge group. This is particularly relevant in the context of UV completion of the Standard Model into Grand Unification Theories (GUTs). We develop a systematic framework for determining the global structure of the infrared (IR) gauge group from this UV information. We also show how nontrivial quotients can arise from overlaps among the centers of different IR group factors. Several complementary methods are presented for extracting the global structure, using branching rules, projection matrices, and Smith normal form, and are applied to a variety of symmetry-breaking patterns relevant for GUTs. We further generalize the analysis to UV gauge groups with nontrivial global structure and determine which part of the UV quotient descends to the IR. This leads to constraints on the allowed IR particle spectrum, including an all-or-none rule for the branches of a UV irreducible representation. Finally, we relate the UV and IR global structures to the topology of the vacuum manifold and show how they control the topological charge sectors of magnetic monopoles and cosmic strings for connected stabilizers. These results provide a systematic way to connect discrete global information in UV completions to potentially observable low-energy particle spectra and topological defects.",
+      "added": "2026-12-18",
+      "by": "Arnab Rudra",
+      "why": "",
+      "issue": 18
     }
   ]
 }
