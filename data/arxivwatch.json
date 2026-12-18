@@ -190,6 +190,22 @@
       "by": "Arnab Rudra",
       "why": "",
       "issue": 16
+    },
+    {
+      "id": "2612.29257",
+      "title": "Superradiance from Scattering Amplitudes",
+      "authors": [
+        "Rafael Aoude",
+        "Panagiotis Marinellis",
+        "Alexander Ochirov"
+      ],
+      "category": "hep-th",
+      "published": "2026-12-17",
+      "abstract": "We present a quantum-field-theoretic description of charged and rotational superradiance using on-shell scattering amplitudes. We focus on dissipative massive-massless scattering and work in an effective theory valid at wavelengths much larger than the size of the compact object, encoding its internal-mode transitions through mass-changing amplitudes and spectral functions. We show how electrostatic and rotational energy shifts enter these transitions and determine the competition between absorption and stimulated emission. We first study a simple model of a massless charged scalar partial wave that scatters off a massive particle and match the leading net absorption cross section to the Reissner-Nordström black hole, demonstrating the main features of our approach. We then develop the corresponding description of rotational superradiance for electromagnetic and gravitational waves in general relativity, matching the net graviton absorption probability to the Kerr black hole. Furthermore, we compute the associated leading-order energy, charge and angular-momentum transfer within the Kosower-Maybee-O'Connell framework and check consistency with the black-hole area law. Our framework separates the kinematics responsible for superradiance from the internal response of the target, allowing its application to other dissipative systems that allow for a point-particle description within our approximations.",
+      "added": "2026-12-18",
+      "by": "Arnab Rudra",
+      "why": "",
+      "issue": 19
     }
   ]
 }
