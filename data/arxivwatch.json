@@ -172,6 +172,24 @@
       "by": "Arnab Rudra",
       "why": "",
       "issue": 13
+    },
+    {
+      "id": "2612.27340",
+      "title": "On-shell Reorganization of Scalar EFT Renormalization",
+      "authors": [
+        "Nathan Wayne Ariston",
+        "Mathieu Giroux",
+        "Daniel McLoughlin",
+        "Sebastian Mizera",
+        "John Staunton"
+      ],
+      "category": "hep-th",
+      "published": "2026-12-16",
+      "abstract": "We continue investigating the interplay between unitarity and renormalization, focusing on scalar effective field theories (EFTs). We demonstrate that the Callan--Symanzik equations can be derived from unitarity through at least subleading logarithmic order. This result is achieved with the use of Unitarity Flow Equations, which state that derivatives of scattering amplitudes are equal to polynomial functions of these same amplitudes. We put these insights into practice by studying renormalization flow of generic couplings in scalar EFTs, including the non-linear sigma model. We combine these techniques with positivity constraints, giving novel sharp bounds on their Wilson coefficients.",
+      "added": "2026-12-18",
+      "by": "Arnab Rudra",
+      "why": "",
+      "issue": 16
     }
   ]
 }
