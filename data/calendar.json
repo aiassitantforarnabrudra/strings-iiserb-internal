@@ -1,61 +1,70 @@
 {
- "updated": "2026-12-18T15:00:00+05:30",
- "note": "Written by PointlessClaude from the Talks and Travel calendars (daily, and when a talk or trip is added). Read by tools/build_web.py.",
- "talks": [],
- "away": [
-  {
-   "name": "Biswajit Bhowmick",
-   "start": "2026-12-13",
-   "end": "2026-12-21",
-   "where": "NSM 2026"
-  },
-  {
-   "name": "Prachiti Prasad Athalye",
-   "start": "2026-12-13",
-   "end": "2026-12-20",
-   "where": "NSM 2026, IIT Kanpur"
-  },
-  {
-   "name": "Rahul Shaw",
-   "start": "2026-12-13",
-   "end": "2026-12-21",
-   "where": "NSM 2026"
-  },
-  {
-   "name": "Arnab Rudra",
-   "start": "2026-12-14",
-   "end": "2027-01-03",
-   "where": ""
-  },
-  {
-   "name": "Nihit Agarwal",
-   "start": "2026-12-14",
-   "end": "2026-12-20",
-   "where": "NSM, IIT Kanpur (academic leave)"
-  },
-  {
-   "name": "Chiranjeeb Mahato",
-   "start": "2026-12-19",
-   "end": "2027-01-04",
-   "where": "Home (leave)"
-  },
-  {
-   "name": "Nihit Agarwal",
-   "start": "2026-12-21",
-   "end": "2026-12-31",
-   "where": "On leave (home)"
-  },
-  {
-   "name": "Rahul Shaw",
-   "start": "2026-12-27",
-   "end": "2027-01-02",
-   "where": "Holiday (out of campus)"
-  },
-  {
-   "name": "Rahul Shaw",
-   "start": "2027-01-11",
-   "end": "2027-01-22",
-   "where": "AWS2027, KAIST Daejeon (Korea)"
-  }
- ]
+  "updated": "2026-12-22T21:06:33+05:30",
+  "note": "Written by PointlessClaude from the Talks and Travel calendars (daily, and when a talk or trip is added). Read by tools/build_web.py.",
+  "talks": [
+    {
+      "date": "2026-12-24",
+      "time": "11:30 AM",
+      "title": "Journal club: Prachiti Prasad Athalye – Feynman Integral Reduction using Syzygy-Constrained Symbolic Reduction Rules",
+      "speaker": "Prachiti Prasad Athalye",
+      "venue": "A2 classroom",
+      "agenda": "Prachiti presents arXiv:2507.11140 (Sid Smith and Mao Zeng)."
+    }
+  ],
+  "away": [
+    {
+      "name": "Biswajit Bhowmick",
+      "start": "2026-12-13",
+      "end": "2026-12-21",
+      "where": "NSM 2026"
+    },
+    {
+      "name": "Prachiti Prasad Athalye",
+      "start": "2026-12-13",
+      "end": "2026-12-20",
+      "where": "NSM 2026, IIT Kanpur"
+    },
+    {
+      "name": "Rahul Shaw",
+      "start": "2026-12-13",
+      "end": "2026-12-21",
+      "where": "NSM 2026"
+    },
+    {
+      "name": "Arnab Rudra",
+      "start": "2026-12-14",
+      "end": "2027-01-03",
+      "where": ""
+    },
+    {
+      "name": "Nihit Agarwal",
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "where": "NSM, IIT Kanpur (academic leave)"
+    },
+    {
+      "name": "Chiranjeeb Mahato",
+      "start": "2026-12-19",
+      "end": "2027-01-04",
+      "where": "Home (leave)"
+    },
+    {
+      "name": "Nihit Agarwal",
+      "start": "2026-12-21",
+      "end": "2026-12-31",
+      "where": "On leave (home)"
+    },
+    {
+      "name": "Rahul Shaw",
+      "start": "2026-12-27",
+      "end": "2027-01-02",
+      "where": "Holiday (out of campus)"
+    },
+    {
+      "name": "Rahul Shaw",
+      "start": "2027-01-11",
+      "end": "2027-01-22",
+      "where": "AWS2027, KAIST Daejeon (Korea)"
+    }
+  ]
 }
