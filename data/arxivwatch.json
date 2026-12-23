@@ -279,6 +279,21 @@
       "by": "Arnab Rudra",
       "why": "",
       "issue": 21
+    },
+    {
+      "id": "2612.36879",
+      "title": "Supersymmetry in the Lowest Landau Level",
+      "authors": [
+        "Apratim Kaviraj",
+        "Philine van Vliet"
+      ],
+      "category": "hep-th",
+      "published": "2026-12-22",
+      "abstract": "We consider a theory of $d$-dimensional charged particles moving in a background magnetic field and interacting with a disorder potential, and show that it maps onto a supersymmetric (SUSY) theory - a magnetic Parisi-Sourlas theory. This construction is closely related to the Parisi-Sourlas SUSY that emerges at the critical point of random-field disorder models. In the strong magnetic field limit, the model is described by an effective field theory of the lowest Landau levels. Here the SUSY has remarkable consequences: it implies dimensional reduction for a large class of observables. We further extend the analysis to a nonrelativistic version of the charged particle system relevant to the quantum Hall effect. We show the presence of SUSY Ward identities among physical observables, which lead to new types of transport coefficients.",
+      "added": "2026-12-23",
+      "by": "Arnab Rudra",
+      "why": "",
+      "issue": 22
     }
   ]
 }
