@@ -263,6 +263,22 @@
       "by": "Arnab Rudra",
       "why": "",
       "issue": 20
+    },
+    {
+      "id": "2612.35624",
+      "title": "Hadron masses from the lattice bootstrap",
+      "authors": [
+        "Andrea Guerrieri",
+        "Alessio Miscioscia",
+        "Leonardo Rastelli"
+      ],
+      "category": "hep-th",
+      "published": "2026-12-21",
+      "abstract": "We show that the spectrum of a lattice gauge theory can be bounded from its Hamiltonian Schwinger-Dyson equations. A hypothetical mass gap implies a positivity condition on vacuum expectation values of commutators; excluding it gives rigorous upper bounds on masses at fixed lattice spacing, in infinite volume, at finite $N$ or directly at $N=\\infty$. The same method estimates decay constants and cubic hadron couplings. In the 't Hooft model the bounds on the four lowest mesons lie close to the exact lattice levels and extrapolate to 't Hooft's spectrum. We also bound the two lightest bosons of adjoint QCD$_2$ at large $N$, and present first results for large $N$ mesons and glueballs in $2+1$ dimensions.",
+      "added": "2026-12-23",
+      "by": "Arnab Rudra",
+      "why": "",
+      "issue": 21
     }
   ]
 }
