@@ -245,6 +245,24 @@
       "why": "",
       "issue": 18,
       "summary": "Gives practical methods (branching rules, projection matrices, Smith normal form) for finding which quotient of the unbroken gauge group survives symmetry breaking, with GUT examples. Useful whenever the global form of a gauge group matters, e.g. for monopole and cosmic-string charges."
+    },
+    {
+      "id": "2612.35619",
+      "title": "Counting of BPS Black Hole Microstates in N=6 String Compactification",
+      "authors": [
+        "Priyadarshi Paul",
+        "Ashoke Sen",
+        "Shivam K. Sharma",
+        "Omkar Shetye",
+        "Amitabh Virmani"
+      ],
+      "category": "hep-th",
+      "published": "2026-12-21",
+      "abstract": "We compute the index of 1/6 BPS dyons in N=6 supersymmetric string theory and find its asymptotic expansion. The leading order result for the logarithm of the index is consistent with the Bekenstein-Hawking formula for the entropy and logarithmic corrections are consistent with the predictions of the semiclassical gravitational path integral. Our results also provide tests of string string duality conjecture for this theory.",
+      "added": "2026-12-23",
+      "by": "Arnab Rudra",
+      "why": "",
+      "issue": 20
     }
   ]
 }
