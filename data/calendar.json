@@ -1,14 +1,22 @@
 {
-  "updated": "2026-12-22T21:06:33+05:30",
+  "updated": "2026-12-23T17:21:11+05:30",
   "note": "Written by PointlessClaude from the Talks and Travel calendars (daily, and when a talk or trip is added). Read by tools/build_web.py.",
   "talks": [
     {
       "date": "2026-12-24",
       "time": "11:30 AM",
+      "title": "Journal club: Jitesh Kumar Singh – Microcausality and Hyperbolicity",
+      "speaker": "Jitesh Kumar Singh",
+      "venue": "A2 classroom",
+      "agenda": "Based on arXiv:2504.16992 (Cintia, Piazza, Ramos) and arXiv:0708.0561 (Babichev, Mukhanov, Vikman)."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "11:30 AM",
       "title": "Journal club: Prachiti Prasad Athalye – Feynman Integral Reduction using Syzygy-Constrained Symbolic Reduction Rules",
       "speaker": "Prachiti Prasad Athalye",
       "venue": "A2 classroom",
-      "agenda": "Prachiti presents arXiv:2507.11140 (Sid Smith and Mao Zeng)."
+      "agenda": "Prachiti presents arXiv:2507.11140 (Sid Smith and Mao Zeng). Time and room to be confirmed."
     }
   ],
   "away": [
