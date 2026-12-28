@@ -4,21 +4,25 @@ arXivWatch: papers recommended in pointless@iiserb (19), newest first
    Wen Yin
    https://arxiv.org/abs/2612.39697
    Nominated by Arnab Rudra on 25 Dec 2026
+   In short: Asks whether the Standard Model's charges single out four dimensions through anomaly cancellation. If a generation's fermions share one chirality, only 4D works; with freer chirality choices and Green–Schwarz fields it need not, and among minimal grand unified models only SO(10) picks out 4D.
 
 2. Supersymmetry in the Lowest Landau Level
    Apratim Kaviraj, Philine van Vliet
    https://arxiv.org/abs/2612.36879
    Nominated by Arnab Rudra on 23 Dec 2026
+   In short: Shows that charged particles in a magnetic field with a random disorder potential map onto a Parisi–Sourlas-type supersymmetric theory. In the lowest Landau level this supersymmetry implies dimensional reduction for many observables and Ward identities relating transport coefficients, also in a nonrelativistic quantum-Hall setting.
 
 3. Hadron masses from the lattice bootstrap
    Andrea Guerrieri, Alessio Miscioscia, Leonardo Rastelli
    https://arxiv.org/abs/2612.35624
    Nominated by Arnab Rudra on 23 Dec 2026
+   In short: Uses Hamiltonian Schwinger–Dyson equations and positivity to put rigorous upper bounds on hadron masses in lattice gauge theories. The bounds nearly match the exact 't Hooft-model spectrum, and are then applied to two-dimensional adjoint QCD and to large-N mesons and glueballs in 2+1 dimensions.
 
 4. Counting of BPS Black Hole Microstates in N=6 String Compactification
    Priyadarshi Paul, Ashoke Sen, Shivam K. Sharma, Omkar Shetye, Amitabh Virmani
    https://arxiv.org/abs/2612.35619
    Nominated by Arnab Rudra on 23 Dec 2026
+   In short: Computes the index of 1/6-BPS dyons in N=6 string theory and its asymptotic growth. The leading term reproduces the Bekenstein–Hawking entropy and the logarithmic correction matches the gravitational path integral, which also tests string–string duality. Close to the group's black-hole index work.
 
 5. Superradiance from Scattering Amplitudes
    Rafael Aoude, Panagiotis Marinellis, Alexander Ochirov
