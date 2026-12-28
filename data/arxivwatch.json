@@ -262,7 +262,8 @@
       "added": "2026-12-23",
       "by": "Arnab Rudra",
       "why": "",
-      "issue": 20
+      "issue": 20,
+      "summary": "Computes the index of 1/6-BPS dyons in N=6 string theory and its asymptotic growth. The leading term reproduces the Bekenstein–Hawking entropy and the logarithmic correction matches the gravitational path integral, which also tests string–string duality. Close to the group's black-hole index work."
     },
     {
       "id": "2612.35624",
@@ -278,7 +279,8 @@
       "added": "2026-12-23",
       "by": "Arnab Rudra",
       "why": "",
-      "issue": 21
+      "issue": 21,
+      "summary": "Uses Hamiltonian Schwinger–Dyson equations and positivity to put rigorous upper bounds on hadron masses in lattice gauge theories. The bounds nearly match the exact 't Hooft-model spectrum, and are then applied to two-dimensional adjoint QCD and to large-N mesons and glueballs in 2+1 dimensions."
     },
     {
       "id": "2612.36879",
@@ -293,7 +295,8 @@
       "added": "2026-12-23",
       "by": "Arnab Rudra",
       "why": "",
-      "issue": 22
+      "issue": 22,
+      "summary": "Shows that charged particles in a magnetic field with a random disorder potential map onto a Parisi–Sourlas-type supersymmetric theory. In the lowest Landau level this supersymmetry implies dimensional reduction for many observables and Ward identities relating transport coefficients, also in a nonrelativistic quantum-Hall setting."
     },
     {
       "id": "2612.39697",
@@ -307,7 +310,8 @@
       "added": "2026-12-25",
       "by": "Arnab Rudra",
       "why": "",
-      "issue": 23
+      "issue": 23,
+      "summary": "Asks whether the Standard Model's charges single out four dimensions through anomaly cancellation. If a generation's fermions share one chirality, only 4D works; with freer chirality choices and Green–Schwarz fields it need not, and among minimal grand unified models only SO(10) picks out 4D."
     }
   ]
 }
