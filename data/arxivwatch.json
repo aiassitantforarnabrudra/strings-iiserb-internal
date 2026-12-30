@@ -312,6 +312,23 @@
       "why": "",
       "issue": 23,
       "summary": "Asks whether the Standard Model's charges single out four dimensions through anomaly cancellation. If a generation's fermions share one chirality, only 4D works; with freer chirality choices and Green–Schwarz fields it need not, and among minimal grand unified models only SO(10) picks out 4D."
+    },
+    {
+      "id": "2612.45423",
+      "title": "AdS$_3\\times \\text{S}^3$ Virasoro-Shapiro amplitudes with mixed NSNS-RR flux",
+      "authors": [
+        "Luis F. Alday",
+        "Shai M. Chester",
+        "Kiarash Naderi",
+        "De-liang Zhong"
+      ],
+      "category": "hep-th",
+      "published": "2026-12-28",
+      "abstract": "We compute scattering of closed string modes in tree level type IIB string theory on AdS$_3\\times \\text{S}^3\\times \\text{M}_4$ for general mixed NSNS-RR flux in an expansion around flat space. For both $\\text{M}_4=\\text{K}3$ and $\\mathbb{T}^4$, we consider the full Kaluza-Klein (KK) tower of the half-BPS multiplets containing the dilaton, whose tree-level amplitudes coincide. For $\\mathbb{T}^4$, we consider correlators of all five half-BPS multiplets that together contain the 20 moduli (as well as their higher KK towers), which transform as $\\mathbf{1}\\oplus\\mathbf{4}$ under an $\\text{SO}(4)$ flavor symmetry that emerges in the planar limit. In all cases, we combine the block expansion with a novel worldsheet ansatz, that includes insertions of the NSNS $B$-field, to compute the first AdS correction. We then extract CFT data at strong coupling and mixed flux, which we verify against independent pure NSNS and string field theory calculations. Lastly, we provide evidence for our worldsheet ansatz from the pure spinor formalism.",
+      "added": "2026-12-30",
+      "by": "Arnab Rudra",
+      "why": "",
+      "issue": 24
     }
   ]
 }
