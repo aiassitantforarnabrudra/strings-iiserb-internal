@@ -329,6 +329,23 @@
       "by": "Arnab Rudra",
       "why": "",
       "issue": 24
+    },
+    {
+      "id": "2612.49063",
+      "title": "Kerr black-hole higher-spin Lagrangians",
+      "authors": [
+        "Felipe Figueroa",
+        "Henrik Johansson",
+        "Alexander Ochirov",
+        "Evgeny Skvortsov"
+      ],
+      "category": "hep-th",
+      "published": "2026-12-30",
+      "abstract": "We construct effective Lagrangians for massive higher-spin fields describing the interactions of Kerr black holes, as well as their gauge-theory $\\sqrt{\\mathrm{Kerr}}$ counterparts, through quartic order in the fields. We employ the chiral-field formulation, in which a massive spin-$s$ field carries precisely $2s+1$ components, at the expense of manifest parity invariance. While the chiral minimal coupling reproduces the all-plus Compton-like amplitudes at arbitrary multiplicity, restoring parity requires a tower of non-minimal interactions. Similarly, ensuring that the classical limit is well behaved (non-divergent) imposes constraints on the opposite-helicity interactions, where we match interactions to the Compton amplitude given in arXiv:2312.14913. We determine the interactions through quadratic order in the Weyl curvature and the Yang-Mills field strength, respectively, and present compact generating functions valid for arbitrary integer and half-integer spin.",
+      "added": "2026-12-31",
+      "by": "Arnab Rudra",
+      "why": "",
+      "issue": 25
     }
   ]
 }
